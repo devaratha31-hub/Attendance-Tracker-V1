@@ -12,7 +12,7 @@ import Year from "../Components/Year";
 import Pdfs from "../Components/Pdfs";
 import Form from "../Components/Form";
 import Subject from "../Components/Subject";
-
+import WaterSortPuzzle from "../Components/WaterSortPuzzle";
 
 
 const router = createBrowserRouter([
@@ -55,6 +55,12 @@ const router = createBrowserRouter([
       {
         path : "material/:branch/:year/:subject",
         element : <Subject/>
+      },
+      {
+
+        path: 'game',
+        element: <WaterSortPuzzle />
+
       }
     ],
   },
