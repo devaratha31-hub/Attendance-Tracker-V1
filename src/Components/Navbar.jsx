@@ -23,12 +23,16 @@ const Navbar = () => {
                 <FaCloud size={20} className='text-emerald-500' />
             </button>
             <button className=" h-full w-full border-r border-[#222528] flex flex-col items-center justify-center gap-0.4" onClick={() => navigate('/subjectwise')}>
-                <p className='text-slate-200'>Subject wise</p>
+                <p className='text-slate-200 text-nowrap'>Subject wise</p>
                 <ImBooks size={20} className='text-emerald-500' />
             </button>
             <button className=" h-full w-full border-r border-[#222528] flex flex-col items-center justify-center gap-0.4" onClick={() => navigate('/material')}>
                 <p className='text-slate-200'>Material</p>
                 <IoBookSharp size={20} className='text-emerald-500' />
+            </button>
+            <button className= "h-full w-full flex flex-col items-center justify-center gap-0.4" onClick={() => navigate('/game')}>
+                <p className='text-slate-200'>Game</p>
+                <IoGameController size={20} className='text-emerald-500' />
             </button>
         </div>
     )
