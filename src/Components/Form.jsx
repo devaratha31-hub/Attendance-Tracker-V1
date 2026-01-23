@@ -14,6 +14,9 @@ const Form = ({ close }) => {
     const branch = params.branch;
     const year = params.year;
     const subject = params.subject;
+    
+    const allBranches = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVL', 'IT', 'AIDS', 'CS-AI', 'CS-D', 'CS-C', 'ECM'];
+    
     const [data, setData] = useState({
         branch: branch ? [branch] : [],
         year: year,
@@ -33,7 +36,13 @@ const Form = ({ close }) => {
 
     const handleBranchChange = (e) => {
         const selectedBranch = e.target.value;
-        if (selectedBranch && !data.branch.includes(selectedBranch)) {
+        
+        if (selectedBranch === 'ALL') {
+            setData((prev) => ({
+                ...prev,
+                branch: [...allBranches]
+            }));
+        } else if (selectedBranch && !data.branch.includes(selectedBranch)) {
             setData((prev) => ({
                 ...prev,
                 branch: [...prev.branch, selectedBranch]
@@ -80,7 +89,10 @@ const Form = ({ close }) => {
         try {
             e.preventDefault();
             
-            
+            if (data.branch.length === 0) {
+                toast.error('Please select at least one branch');
+                return;
+            }
 
             const promises = data.branch.map(selectedBranch =>
                 axios.post("https://database-9qqy.onrender.com/pdf/submit", {
@@ -133,6 +145,7 @@ const Form = ({ close }) => {
                                     value=""
                                 >
                                     <option className='text-xs font-bold' value="" disabled>Select Branch</option>
+                                    <option className='text-xs font-bold' value="ALL">All Branches</option>
                                     <option className='text-xs font-bold' value="CSE">CSE</option>
                                     <option className='text-xs font-bold' value="ECE">ECE</option>
                                     <option className='text-xs font-bold' value="EEE">EEE</option>
