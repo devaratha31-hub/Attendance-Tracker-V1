@@ -102,15 +102,12 @@ const Home = () => {
 
 
   const attendanceArray = useMemo(() => {
-    if (!attendanceRaw || !data.present || !data.held) return [];
-
-
     const leavesArray = [...data.leaves]; // Date[]
     const holidaysArray = [...data.holidays];
     return attendenceCalculator(
       holidaysArray,
       leavesArray,
-      28,
+      60,
       data.present - (tempCnt + cnt),
       data.held - cnt,
       new Date(),
@@ -127,7 +124,7 @@ const Home = () => {
     cnt,
     sundayArray
   ]);
-  // console.log(attendanceArray);
+ 
 
   const handleOnChange = (e) => {
     const { name, value } = e.target
