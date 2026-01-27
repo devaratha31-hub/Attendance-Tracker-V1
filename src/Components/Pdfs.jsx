@@ -40,14 +40,14 @@ const Pdfs = () => {
         loading ? (
           <LoadingSpinner/>
         ) : (
-          <div className=' flex justify-between gap-5 flex-wrap bg-black'>
+          <div className='flex flex-wrap justify-evenly gap-3 pb-4 bg-black'>
          {
           subjects.length > 0 ? (
             subjects.map(subject => (
             <div
               onClick={() => navigate(`/material/${branch}/${year}/${subject}`)}
               key={subject} className='text-white font-extrabold  w-41 h-20 flex flex-col items-center justify-center gap-2 rounded-lg'>
-                <FaFolder size={40} />
+                <FaFolder size={60} />
                 <p className='text-center text-xs'>
 
               {subject}
