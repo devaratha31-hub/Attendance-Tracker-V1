@@ -513,7 +513,7 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500)
-      showToast("Failed to fetch attendance");
+      // showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
       const lastFetchTime = localStorage.getItem("lastFetchTime");
@@ -581,7 +581,7 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500)
-      showToast("Failed to fetch attendance");
+      // showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
       const lastFetchTime = localStorage.getItem("lastFetchTime");
@@ -634,7 +634,7 @@ const Home = () => {
       localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(response.data.total_info?.total_percentage));
 
     } catch (error) {
-      showToast("Failed to fetch frnd attendance");
+      // showToast("Failed to fetch frnd attendance");
       return;
 
     }
