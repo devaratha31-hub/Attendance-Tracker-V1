@@ -775,7 +775,7 @@ const Home = () => {
                     item.message ? (
                       <p key={index} className='text-xs text-center'>{item.message}</p>
                     ) : (
-                      <div key={index} className={`${item.attendance_today?.trim().toUpperCase().includes("A") ? 'bg-red-500 ' : 'bg-[#00ce86] '} text-black rounded flex gap-1 font-extrabold px-1 text-sm`}>
+                      <div key={index} className={`${item.attendance_today?.trim().toUpperCase().includes("A") ? 'bg-red-500 ' : 'bg-[#03ff81] '} text-black rounded flex gap-1 font-extrabold px-1 text-sm`}>
                         <span>{item.subject}:</span>
                         <span>{item.attendance_today}</span>
                       </div>
@@ -796,7 +796,7 @@ const Home = () => {
                         ? "Login to fetch"
                         : loading
                           ? "Fetching..."
-                          : <div className='flex flex-col items-center justify-center'><p>Fetch Attendance 1</p><p className='text-2xs text-slate-800'>Fastest Server</p></div>
+                          : <div className='flex flex-col items-center justify-center'><p>Fetch Attendance</p><p className='text-2xs text-slate-800'>Fastest Server</p></div>
                     }
                   </span>
                 </button>
@@ -812,7 +812,7 @@ const Home = () => {
                         ? "Login to fetch"
                         : loading2
                           ? "Fetching..."
-                          : <div className='flex flex-col items-center justify-center'><p>Fetch Attendance 2</p><p className='text-2xs text-slate-800'>Flexible Server</p></div>
+                          : <div className='flex flex-col items-center justify-center'><p>Fetch Attendance</p><p className='text-2xs text-slate-800'>Flexible Server</p></div>
                     }
                   </span>
                 </button>
