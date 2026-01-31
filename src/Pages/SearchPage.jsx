@@ -14,7 +14,7 @@ const SearchPage = () => {
         setSearch(e.target.value);
     }
     const handleFetchMore = () => {
-        if (totalPage > page) {
+        if (totalPages > page) {
             setPage(preve => preve + 1)
         }
     }
@@ -22,11 +22,16 @@ const SearchPage = () => {
         try {
             setLoading(true);
             if (!search) {
+                setLoading(false);
                 return;
             }
-            const response = await axios.get(`https://database-9qqy.onrender.com/pdf/?search=${search}`);
-            setData(response.data.data);
-            setTotalPages(response.data.data.totalPages);
+            const response = await axios.get(`https://database-9qqy.onrender.com/pdf/?search=${search}&page=${page}`);
+            setData(prev =>
+                page === 1
+                    ? response.data.data
+                    : [...prev, ...response.data.data]
+            );
+            setTotalPages(response.data.totalPages);
 
         }
         catch (error) {
@@ -68,7 +73,9 @@ const SearchPage = () => {
     const closePreview = () => {
         setPreviewPdf(null);
     };
-
+    useEffect(() => {
+        handleSearch();
+    }, [page]);
     return (
         <section className='bg-black min-h-screen'>
 
@@ -84,8 +91,8 @@ const SearchPage = () => {
                     loading ? (
                         <LoadingSpinner />
                     ) : (
-                         <InfiniteScroll dataLength={data.length} hasMore={true} next={handleFetchMore}>
-                            <div className='grid grid-cols-2 gap-2'>
+                        <InfiniteScroll dataLength={data.length} hasMore={page < totalPages} next={handleFetchMore}>
+                            <div className='grid grid-cols-2 px-3 gap-4'>
                                 {
                                     data.map((pdf, index) => {
                                         return (
@@ -111,7 +118,7 @@ const SearchPage = () => {
                     //no data 
                     !data[0] && !loading && (
                         <div className='flex flex-col justify-center items-center w-full mx-auto'>
-                            
+
                             <p className='font-semibold my-25 text-sm text-slate-200'>No Data found</p>
                         </div>
                     )
