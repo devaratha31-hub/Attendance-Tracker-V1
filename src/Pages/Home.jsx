@@ -464,7 +464,7 @@ const Home = () => {
   const url =
     code === "VIEW"
       ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-      : `https://viit-main-api-teal.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+      : `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
 
   const sendLog = async (status) => {
     try {
@@ -474,13 +474,13 @@ const Home = () => {
     }
   };
 
-  const fetchAttendance2 = async () => {
+  const fetchAttendance = async () => {
     try {
       setLoading(true);
       setState(false);
       const urx = code === "VIEW"
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-        : `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+        : `https://viit-main-api-teal.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
       sendLog(200);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
@@ -545,7 +545,7 @@ const Home = () => {
     }
   }
 
-  const fetchAttendance = async () => {
+  const fetchAttendance2 = async () => {
     try {
       setLoading2(true);
       setState(false);
