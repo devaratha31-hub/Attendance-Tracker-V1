@@ -474,7 +474,7 @@ const Home = () => {
     }
   };
 
-  const fetchAttendance = async () => {
+  const fetchAttendance2 = async () => {
     try {
       setLoading(true);
       setState(false);
@@ -545,7 +545,7 @@ const Home = () => {
     }
   }
 
-  const fetchAttendance2 = async () => {
+  const fetchAttendance = async () => {
     try {
       setLoading2(true);
       setState(false);
