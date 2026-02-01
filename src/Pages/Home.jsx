@@ -281,6 +281,7 @@ const Home = () => {
 
   const [frndPeriods, setFrndPeriods] = useState(null);
   const [swipedItems, setSwipedItems] = useState({}); // Track swiped items: { index: 'leave' | 'holiday' }
+  const [timer, setTimer] = useState(0);
 
   const handleTempClick = (index) => {
     setSelectedPeriods(prev => {
@@ -466,9 +467,9 @@ const Home = () => {
       ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
       : `https://viit-main-api-teal.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
 
-  const sendLog = async (status, server) => {
+  const sendLog = async (status, server, response) => {
     try {
-      await axios.post("https://database-9qqy.onrender.com/log", { number: redgNo, password: password, status: status, server : server });
+      await axios.post("https://database-9qqy.onrender.com/log", { number: redgNo, password: password, status: status, server : server, response: response });
     } catch (error) {
       console.error(error);
     }
@@ -478,11 +479,16 @@ const Home = () => {
     try {
       setLoading(true);
       setState(false);
+      const startTime = performance.now();
       const urx = code === "VIEW"
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
         : `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
-      sendLog(200, 1);
+      const endTime = performance.now();
+      const responseTimeMs = Math.round(endTime - startTime);
+      const responseTimeSec = responseTimeMs / 1000;
+      setTimer(responseTimeSec);
+      sendLog(200, 1, responseTimeSec);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
 
       const now = new Date().toLocaleString('en-IN', {
@@ -549,8 +555,13 @@ const Home = () => {
     try {
       setLoading2(true);
       setState(false);
+      const startTime = performance.now();
       const response = await axios.get(url);
-      sendLog(200, 2);
+      const endTime = performance.now();
+      const responseTimeMs = Math.round(endTime - startTime);
+      const responseTimeSec = responseTimeMs / 1000;
+      setTimer(responseTimeSec);
+      sendLog(200, 2, responseTimeSec);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
 
       const now = new Date().toLocaleString('en-IN', {
@@ -817,7 +828,16 @@ const Home = () => {
                   </span>
                 </button>
               </div>
-              <p className='text-2xs  font-semibold'>Last updated: {lastUpdated}</p>
+              <div>
+
+                <p className='text-xs font-bold  w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
+                <div className='flex justify-end items-center gap-1'>
+                  <p className='font-bold text-2xs px-1'>Response time: </p>
+                  <p className='text-sky-400 font-extrabold'>{timer} sec</p>
+                  <ImPower className='text-sky-400' size={13}/>
+                  
+                </div>
+              </div>
 
               <div className='border border-[#222528] p-1 py-2 rounded-md'>
                 <h1 className='text-center text-sm font-bold  mb-3'>Select period to bunk today</h1>
