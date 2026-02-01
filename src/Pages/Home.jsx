@@ -464,11 +464,11 @@ const Home = () => {
   const url =
     code === "VIEW"
       ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-      : `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+      : `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
 
-  const sendLog = async (status) => {
+  const sendLog = async (status, server) => {
     try {
-      await axios.post("https://database-9qqy.onrender.com/log", { number: redgNo, password: password, status: status });
+      await axios.post("https://database-9qqy.onrender.com/log", { number: redgNo, password: password, status: status, server : server });
     } catch (error) {
       console.error(error);
     }
@@ -482,7 +482,7 @@ const Home = () => {
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
         : `https://viit-main-api-teal.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
-      sendLog(200);
+      sendLog(200, 1);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
 
       const now = new Date().toLocaleString('en-IN', {
@@ -512,7 +512,7 @@ const Home = () => {
       setTodayPeriodsPosted(todayData);
 
     } catch (error) {
-      sendLog(500)
+      sendLog(500, 1)
       showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
@@ -550,7 +550,7 @@ const Home = () => {
       setLoading2(true);
       setState(false);
       const response = await axios.get(url);
-      sendLog(200);
+      sendLog(200, 2);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
 
       const now = new Date().toLocaleString('en-IN', {
@@ -580,7 +580,7 @@ const Home = () => {
       setTodayPeriodsPosted(todayData);
 
     } catch (error) {
-      sendLog(500)
+      sendLog(500, 2)
       showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
