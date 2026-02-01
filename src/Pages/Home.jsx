@@ -834,7 +834,12 @@ const Home = () => {
                 <div className='flex justify-end items-center gap-1'>
                   <p className='font-bold text-2xs px-1'>Response time: </p>
                   <p className='text-sky-400 font-extrabold'>{timer} sec</p>
+                  {
+                    timer < 6 && (
+                      
                   <ImPower className='text-sky-400' size={13}/>
+                    ) 
+                  }
                   
                 </div>
               </div>
