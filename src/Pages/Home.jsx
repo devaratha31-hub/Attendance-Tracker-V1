@@ -482,7 +482,7 @@ const Home = () => {
       const startTime = performance.now();
       const urx = code === "VIEW"
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-        : `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+        : `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
       const endTime = performance.now();
       const responseTimeMs = Math.round(endTime - startTime);
@@ -831,7 +831,7 @@ const Home = () => {
               <div>
 
                 <p className='text-xs font-bold  w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
-                <div className='flex justify-end items-center gap-1'>
+                {/* <div className='flex justify-end items-center gap-1'>
                   <p className='font-bold text-2xs px-1'>Response time: </p>
                   <p className='text-sky-400 font-extrabold'>{timer} sec</p>
                   {
@@ -841,7 +841,7 @@ const Home = () => {
                     ) 
                   }
                   
-                </div>
+                </div> */}
               </div>
 
               <div className='border border-[#222528] p-1 py-2 rounded-md'>
