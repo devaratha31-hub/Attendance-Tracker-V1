@@ -282,7 +282,7 @@ const Home = () => {
   const [frndPeriods, setFrndPeriods] = useState(null);
   const [swipedItems, setSwipedItems] = useState({}); // Track swiped items: { index: 'leave' | 'holiday' }
   const [timer, setTimer] = useState(0);
-
+  const [server, setServer] = useState(localStorage.getItem("server") || 1);
   const handleTempClick = (index) => {
     setSelectedPeriods(prev => {
       if (prev.includes(index)) {
@@ -482,7 +482,7 @@ const Home = () => {
       const startTime = performance.now();
       const urx = code === "VIEW"
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-        : `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+        : server === 2 ?  `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}` : `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
       const endTime = performance.now();
       const responseTimeMs = Math.round(endTime - startTime);
@@ -519,20 +519,9 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500, 1)
-      // showToast("Failed to fetch attendance");
+      server === 1 && showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
-            const now = new Date().toLocaleString('en-IN', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      })
-      localStorage.setItem("lastFetchTime", now);
-      setLastUpdated(now)
       const lastFetchTime = localStorage.getItem("lastFetchTime");
 
       if (storedData && lastFetchTime) {
@@ -603,20 +592,9 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500, 2)
-      // showToast("Failed to fetch attendance");
+      server === 1 && showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
-            const now = new Date().toLocaleString('en-IN', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      })
-      localStorage.setItem("lastFetchTime", now);
-      setLastUpdated(now)
       const lastFetchTime = localStorage.getItem("lastFetchTime");
 
       if (storedData && lastFetchTime) {
@@ -667,7 +645,7 @@ const Home = () => {
       localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(response.data.total_info?.total_percentage));
 
     } catch (error) {
-      // showToast("Failed to fetch frnd attendance");
+      showToast("Failed to fetch frnd attendance");
       return;
 
     }
@@ -676,9 +654,21 @@ const Home = () => {
       setMiniLoading(false);
     }
   }
+  const fetchServer = async () => {
+    try {
+      const response = await axios.get("https://database-9qqy.onrender.com/getServer");
+      
+      setServer(response.data.data.server);
+      localStorage.setItem("server", response.data.data.server);
+    } catch (error) {
+      
+    }
+  }
 
   useEffect(() => {
+
     setAnimate(true);
+    fetchServer();
     setSelectedPeriods([]);
     if (getState()) fetchAttendance();
     const storedData = JSON.parse(localStorage.getItem("latestAttendanceData"))?.total_info || {};
@@ -853,7 +843,7 @@ const Home = () => {
               <div>
 
                 <p className='text-xs font-bold  w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
-                {/* <div className='flex justify-end items-center gap-1'>
+                <div className='flex justify-end items-center gap-1'>
                   <p className='font-bold text-2xs px-1'>Response time: </p>
                   <p className='text-sky-400 font-extrabold'>{timer} sec</p>
                   {
@@ -863,7 +853,7 @@ const Home = () => {
                     ) 
                   }
                   
-                </div> */}
+                </div>
               </div>
 
               <div className='border border-[#222528] p-1 py-2 rounded-md'>
