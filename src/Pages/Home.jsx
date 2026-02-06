@@ -865,7 +865,9 @@ const Home = () => {
               <div>
 
                 <p className='text-xs font-bold  w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
-                <div className='flex justify-end items-center gap-1'>
+                {
+                  timer != 0 && (
+                    <div className='flex justify-end items-center gap-1'>
                   <p className='font-bold text-2xs px-1'>Response time: </p>
                   <p className='text-sky-400 font-extrabold'>{timer} sec</p>
                   {
@@ -876,6 +878,10 @@ const Home = () => {
                   }
                   
                 </div>
+                  )
+                }
+                
+                
               </div>
 
               <div className='border border-[#222528] p-1 py-2 rounded-md'>
