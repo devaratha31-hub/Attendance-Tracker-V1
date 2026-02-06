@@ -519,7 +519,7 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500, 1)
-      server === 1 && showToast("Failed to fetch attendance");
+      Number(server) === 1 && showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
       const now = new Date().toLocaleString('en-IN', {
