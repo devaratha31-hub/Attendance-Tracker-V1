@@ -20,12 +20,6 @@ const Login = () => {
   const [show, setShow] = useState(false);
   const searchResults = [
     {
-      title: 'Vercel',
-      url: 'https://attendancetracker-six.vercel.app',
-      heading: 'Attendance Tracker',
-      description: 'Track student attendance instantly. View daily attendance, summaries, and reports with a fast, simple attendance tracking system.'
-    },
-    {
       title: 'attendancetracker.co.in',
       url: 'https://attendancetracker.co.in',
       heading: 'Attendance Tracker',
@@ -272,59 +266,7 @@ const Login = () => {
         </div>
       </div>
 
-      <div className="w-full max-w-4xl px-4 py-12 mb-20 text-slate-600 text-2xs">
-        <div className="border-t border-[#222528] pt-10">
-          <h2 className=" font-bold mb-6">Comprehensive Student Attendance Management for VIIT & VIEW</h2>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <section>
-              <h3 className="text-white font-bold mb-3 uppercase tracking-wider ">Why Track Your Attendance?</h3>
-              <p className=" leading-relaxed mb-4">
-                At <strong>Vignan's Institute of Information Technology (VIIT)</strong> and <strong>VIEW</strong>, maintaining a 75% attendance threshold is a mandatory academic requirement. Our platform provides a seamless way for students to monitor their daily presence, laboratory sessions, and theory classes in real-time.
-              </p>
-            </section>
-
-            <section>
-              <h3 className="text-slate-100 font-bold mb-3 uppercase tracking-wider">Predictive Analytics</h3>
-              <p className=" leading-relaxed mb-4">
-                Don't just view your percentage—manage it. Our system calculates how many more classes you need to attend to reach your goal or how many you can afford to miss while staying in the "Safe Zone" for mid-term and end-term examinations.
-              </p>
-            </section>
-          </div>
-
-          <div className="bg-[#111] border border-[#222528] rounded-xl p-6 mt-8">
-            <h3 className="font-bold mb-4 text-center">Platform Features & Resources</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div className="p-2">
-                <div className="text-slate-100 font-bold text-lg">Real-Time</div>
-                <div className="  uppercase">Data Sync</div>
-              </div>
-              <div className="p-2">
-                <div className="text-slate-100 font-bold text-lg">Branch-Wise</div>
-                <div className="  uppercase">Material</div>
-              </div>
-              <div className="p-2">
-                <div className="text-slate-100 font-bold text-lg">Time Table</div>
-
-              </div>
-              <div className="p-2">
-                <div className="text-slate-100 font-bold text-lg">Exam</div>
-                <div className="  uppercase">Preparation</div>
-              </div>
-            </div>
-          </div>
-
-          <article className="mt-10">
-            <h3 className="text-white font-bold mb-4">Academic Resources for Engineering Students</h3>
-            <p className=" leading-relaxed">
-              Beyond tracking, we host a dedicated repository of study materials for all major branches including
-              <strong> CSE, ECE, EEE, MECH, and IT</strong>. Students can access semester-wise PDFs, previous year
-              question papers, and subject-specific notes to enhance their academic performance. This integrated
-              approach ensures that attendance management and exam preparation go hand-in-hand.
-            </p>
-          </article>
-        </div>
-      </div>
+     
 
 
       <div className='fixed bottom-0 flex items-center justify-evenly bg-black text-slate-400 text-2xs w-full py-2'>
