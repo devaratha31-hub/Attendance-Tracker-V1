@@ -22,7 +22,7 @@ import { RiRefreshLine } from "react-icons/ri";
 import SubjectWiseComponent from '../Components/SubjectWiseComponent';
 import { ImPower } from "react-icons/im";
 import AdUnit2 from '../Components/AdUnit2'
-import AdUnit4 from '../Components/AdUnit4'
+import AdUnit1 from '../Components/AdUnit1'
 import Table from '../Components/Table';
 import Navbar from '../Components/Navbar';
 let state = false
@@ -976,7 +976,7 @@ const Home = () => {
         </div>
       </div>
       <div className='flex justify-center items-center'>
-        <AdUnit4/>
+        <AdUnit1/>
       </div>
       <div className=' sm:105  mt-5 rounded-md'>
         <div className='my-5'>
@@ -1006,7 +1006,7 @@ const Home = () => {
         </div>
       </div>
       <div className='flex justify-center items-center'>
-        <AdUnit4/>
+        <AdUnit1/>
       </div>
       <div className='flex justify-center mt-4 mb-15'>
         <div className='w-105 text-slate-200 bg-black border  border-[#222528]  p-2 rounded'>
