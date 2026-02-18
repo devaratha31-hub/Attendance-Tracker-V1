@@ -283,7 +283,7 @@ const WaterSortPuzzle = () => {
   return (
     <div className="min-h-screen bg-black text-xs font-bold">
         <Navbar/>
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-white mb-2">Water Sort Puzzle</h1>
           <div className="flex justify-center items-center gap-6 text-lg">
@@ -291,7 +291,22 @@ const WaterSortPuzzle = () => {
             <span className="px-4 py-2 text-sm bg-[#222528] opacity-80 text-white rounded-lg shadow">Moves: {moveCount}</span>
           </div>
         </div>
-
+        <div className="flex justify-center gap-2 mb-5">
+          <button
+            onClick={undo}
+            disabled={history.length === 0}
+            className="px-3 py-1 bg-[#03ff81] text-black rounded font-extrabold hover:bg-yellow-600 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+          >
+            
+          <RotateCcw className="w-5 h-5" />
+            Undo
+          </button>
+          <button
+            onClick={resetLevel}
+            className="px-3 py-1 bg-[#03ff81] text-black rounded font-extrabold hover:bg-red-600 transition flex items-center gap-2"
+          >
+            Reset Level
+          </button>
         {isComplete && (
           <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
             <div className="bg-black border border-[#222528] text-slate-200 rounded-2xl p-8 text-center shadow-2xl max-w-md">
