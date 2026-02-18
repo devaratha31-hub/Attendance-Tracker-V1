@@ -2,6 +2,7 @@ import React from 'react'
 import logo from '../assets/logo.png'
 import { MdAccountCircle } from "react-icons/md";
 import { MdArrowBack } from "react-icons/md";
+import AdUnit3 from './AdUnit3'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 const Header = () => {
   const navigate = useNavigate();
@@ -12,6 +13,7 @@ const Header = () => {
   }
 
   return (
+    <>
     <section className='h-15 border-b border-[#222528] w-full  flex items-center justify-between bg-black px-2'>
       <Link to='/' className='flex items-center lg:justify-center lg:gap-2 bg-gradient-to-r  py-2  '>
         <div>
@@ -36,6 +38,8 @@ const Header = () => {
         }
       </>
     </section>
+      <AdUnit3/>
+    </>
   )
 }
 
