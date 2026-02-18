@@ -2,7 +2,7 @@ import React from 'react'
 import logo from '../assets/logo.png'
 import { MdAccountCircle } from "react-icons/md";
 import { MdArrowBack } from "react-icons/md";
-import AdUnit3 from './AdUnit3'
+import AdUnit2 from './AdUnit2'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 const Header = () => {
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ const Header = () => {
         }
       </>
     </section>
-      <AdUnit3/>
+      <AdUnit2/>
     </>
   )
 }
