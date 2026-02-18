@@ -4,6 +4,7 @@ import { FaRegFaceSadCry } from "react-icons/fa6";
 import { FaArrowLeft } from "react-icons/fa";
 import { useLocation, useNavigate } from 'react-router-dom';
 import Header from './Header';
+import AdUnit4 from './AdUnit4';
 import Navbar from './Navbar';
 import AttendanceStreakCalculator from './AttendanceStreakCalculator';
 const Table = () => {
@@ -115,6 +116,7 @@ const Table = () => {
 
                             <p className="text-xs font-bold mb-15">No Data Available</p>
                             <FaRegFaceSadCry size={80} color="grey" />
+                            <AdUnit4/>
                         </div>
 
                     )
@@ -166,7 +168,7 @@ const Table = () => {
                     )
                 }
             </div>
-
+            <AdUnit4/>
             <div>
                 <AttendanceStreakCalculator response={heatmap} />
             </div>
