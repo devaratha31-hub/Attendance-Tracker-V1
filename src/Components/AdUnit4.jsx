@@ -13,7 +13,7 @@ export default function AdUnit4() {
     s.async = true;
     s.referrerPolicy = "no-referrer-when-downgrade";
     containerRef.current.appendChild(s);
-  }, []);
+  });
 
   return <div ref={containerRef} />;
 }
