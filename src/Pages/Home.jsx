@@ -975,7 +975,9 @@ const Home = () => {
           </form>
         </div>
       </div>
-      <AdUnit4/>
+      <div className='flex justify-center items-center'>
+        <AdUnit4/>
+      </div>
       <div className=' sm:105  mt-5 rounded-md'>
         <div className='my-5'>
           <h1 className='text-center text-2xl font-bold text-slate-200'>Attendance as per data</h1>
@@ -1004,7 +1006,7 @@ const Home = () => {
         </div>
       </div>
       <div className='flex justify-center items-center'>
-        <AdUnit2/>
+        <AdUnit4/>
       </div>
       <div className='flex justify-center mt-4 mb-15'>
         <div className='w-105 text-slate-200 bg-black border  border-[#222528]  p-2 rounded'>
