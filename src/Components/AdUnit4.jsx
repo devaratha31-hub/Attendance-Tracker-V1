@@ -9,7 +9,7 @@ export default function AdUnit4() {
     initialized.current = true;
 
     const s = document.createElement("script");
-    s.src = "//rapid-university.com/bXXzV.s/daGdln0/YjW/cz/oeemT9rugZAU_lok/PTTjYT4fMhTWEV4nN-TBcItxN/jqgqxhMfTqg/2/M/Ql";
+    s.src = "//rapid-university.com/bvXDV/sqd.Gvlb0fYPWbcb/yetml9Iu/ZcUKl/kGPvTeYU4DMST/E/4yNJziM-tCNCjXgkx/MuTrg/3WNFwL";
     s.async = true;
     s.referrerPolicy = "no-referrer-when-downgrade";
     containerRef.current.appendChild(s);
