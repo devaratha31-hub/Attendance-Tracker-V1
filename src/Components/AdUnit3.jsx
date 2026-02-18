@@ -31,7 +31,7 @@ export default function AdUnit3() {
   return (
     <div
       ref={containerRef}
-      style={{ width: '468px', height: '60px' }}
+      style={{ width: '400px', height: '60px' }}
       className="my-4 mx-auto"
     />
   );
