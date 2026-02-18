@@ -114,7 +114,7 @@ const Login = () => {
   return (
     <section className='bg-black min-h-screen text-slate-200 flex flex-col items-center'>
         <AdUnit2/>
-      <div className='flex mt-2 flex-col items-center justify-center'>
+      <div className='flex mt-10 flex-col items-center justify-center'>
         <p className='font-bold text-3xl'>Attendance</p>
         <p className='font-bold text-4xl text-emerald-500'>Tracker</p>
       </div>
@@ -176,7 +176,7 @@ const Login = () => {
           </form>
         </div>
       </div>
-      <AdUnit3/>
+      {/* <AdUnit3/> */}
       {/* WhatsApp Share Section */}
       <div className='flex flex-col items-center gap-2 my-4'>
         <p className='font-extrabold'>Share to your friends</p>
