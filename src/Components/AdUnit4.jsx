@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-export default function AdUnit3() {
+export default function AdUnit4() {
   const containerRef = useRef(null);
 
   useEffect(() => {
