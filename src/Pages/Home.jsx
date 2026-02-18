@@ -1003,7 +1003,9 @@ const Home = () => {
           ))}
         </div>
       </div>
-      <AdUnit2/>
+      <div className='flex justify-center items-center'>
+        <AdUnit2/>
+      </div>
       <div className='flex justify-center mt-4 mb-15'>
         <div className='w-105 text-slate-200 bg-black border  border-[#222528]  p-2 rounded'>
           <label className=' flex flex-col py-1 px-2'>
