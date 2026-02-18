@@ -5,6 +5,7 @@ import { FaArrowLeft } from "react-icons/fa";
 import { useLocation, useNavigate } from 'react-router-dom';
 import Header from './Header';
 import AdUnit4 from './AdUnit4';
+import AdUnit2 from './AdUnit2';
 import Navbar from './Navbar';
 import AttendanceStreakCalculator from './AttendanceStreakCalculator';
 const Table = () => {
@@ -123,6 +124,7 @@ const Table = () => {
                     :
                     (
                         <div className="w-full overflow-x-auto px-4">
+                            <AdUnit2/>
                             <div className="bg-black rounded-lg shadow-lg">
 
                                 <h2 className="text-xl font-bold mb-1 text-center">Attendance Record:</h2>
