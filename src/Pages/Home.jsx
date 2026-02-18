@@ -21,7 +21,8 @@ import ChartComponent from '../Components/ChartComponent'
 import { RiRefreshLine } from "react-icons/ri";
 import SubjectWiseComponent from '../Components/SubjectWiseComponent';
 import { ImPower } from "react-icons/im";
-import AdUnit2 from '../Components/AdUnit2'
+import AdUnit3 from '../Components/AdUnit2'
+import AdUnit4 from '../Components/AdUnit4'
 import Table from '../Components/Table';
 import Navbar from '../Components/Navbar';
 let state = false
@@ -974,7 +975,7 @@ const Home = () => {
           </form>
         </div>
       </div>
-
+      <AdUnit4/>
       <div className=' sm:105  mt-5 rounded-md'>
         <div className='my-5'>
           <h1 className='text-center text-2xl font-bold text-slate-200'>Attendance as per data</h1>
