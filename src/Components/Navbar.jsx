@@ -6,7 +6,7 @@ import { IoBookSharp } from "react-icons/io5";
 import { IoGameController } from "react-icons/io5";
 import { ImBooks } from "react-icons/im";
 import { useNavigate } from 'react-router-dom';
-import AdUnit1 from '../AdUnit1'
+import AdUnit1 from './AdUnit1'
 const Navbar = () => {
     const navigate = useNavigate();
     return (
