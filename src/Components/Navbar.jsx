@@ -6,9 +6,12 @@ import { IoBookSharp } from "react-icons/io5";
 import { IoGameController } from "react-icons/io5";
 import { ImBooks } from "react-icons/im";
 import { useNavigate } from 'react-router-dom';
+import AdUnit1 from '../AdUnit1'
 const Navbar = () => {
     const navigate = useNavigate();
     return (
+        <div className='flex flex-col item-center justify-center'>
+            <AdUnit1/>
         <div className='bg-black fixed bottom-0 z-50 w-full   flex justify-between items-center  text-slate-200 text-2xs h-15 font-bold'>
             <button className="h-full w-full flex flex-col items-center justify-center gap-1" onClick={()=> navigate('/home')}>
                 <FaHome  size={20} className='text-[#03ff81]'/>
@@ -37,6 +40,7 @@ const Navbar = () => {
             </button>
             
         </div>
+            <div/>
     )
 }
 export default Navbar
