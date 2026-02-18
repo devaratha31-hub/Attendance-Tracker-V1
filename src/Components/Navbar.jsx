@@ -40,7 +40,7 @@ const Navbar = () => {
             </button>
             
         </div>
-            <div/>
+        </div>
     )
 }
 export default Navbar
