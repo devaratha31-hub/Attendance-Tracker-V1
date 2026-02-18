@@ -321,7 +321,7 @@ const WaterSortPuzzle = () => {
           </div>
         )}
 
-        <div className="flex flex-wrap justify-center gap-4 mb-6">
+        <div className="flex flex-wrap justify-center gap-4 mt-30 mb-6">
           {tubes.map((tube, index) => (
             <div
               key={index}
@@ -338,7 +338,7 @@ const WaterSortPuzzle = () => {
                 {tube.map((color, colorIndex) => (
                   <div
                     key={colorIndex}
-                    className="absolute w-full transition-all duration-300"
+                    className="absolute w-full rounded-2xl transition-all duration-300"
                     style={{
                       height: `${100 / TUBE_CAPACITY}%`,
                       bottom: `${(colorIndex * 100) / TUBE_CAPACITY}%`,
@@ -367,12 +367,7 @@ const WaterSortPuzzle = () => {
           >
             Reset Level
           </button>
-          <button
-            onClick={clearProgress}
-            className="px-3 py-1 bg-[#03ff81] text-black rounded font-extrabold hover:bg-purple-600 transition"
-          >
-            Start from Level 1
-          </button>
+          
         </div>
       </div>
     </div>
