@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { FaFilePdf } from "react-icons/fa";
 import axios from 'axios'
 import Add from './Add';
+import AdUnit4 from './AdUnit4';
 import Navbar from './Navbar';
 import LoadingSpinner from './LoadingSpinner';
 import Search from './Search';
@@ -108,6 +109,7 @@ const Subject = () => {
             <Search />
             <Add />
             <Navbar />
+            <AdUnit4/>
             <h2 className='text-slate-200 font-extrabold text-center mb-2 text-2xl'>{subject}</h2>
             {
                 loading ? (
