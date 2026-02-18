@@ -2,34 +2,18 @@ import React, { useEffect, useRef } from 'react';
 
 export default function AdUnit4() {
   const containerRef = useRef(null);
+  const initialized = useRef(false);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (initialized.current || !containerRef.current) return;
+    initialized.current = true;
 
-    window.atOptions = {
-      key: '7aa75e7f81acf968a8b7566c45d376d6',
-      format: 'iframe',
-      height: 250,
-      width: 300,
-      params: {}
-    };
-
-    const script = document.createElement('script');
-    script.src = 'https://www.highperformanceformat.com/7aa75e7f81acf968a8b7566c45d376d6/invoke.js';
-    script.async = true;
-    containerRef.current.appendChild(script);
-
-    return () => {
-      if (containerRef.current) containerRef.current.innerHTML = '';
-      delete window.atOptions;
-    };
+    const s = document.createElement("script");
+    s.src = "//rapid-university.com/beXmV/s.ddGhlb0PY/WycR/_eGm/9KuOZAUKlckhP/TvYS4/M/TcE/3sOCTdcttfNSjZgMxrMOTwgHwMMMQw";
+    s.async = true;
+    s.referrerPolicy = "no-referrer-when-downgrade";
+    containerRef.current.appendChild(s);
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      style={{ width: '300px', height: '250px' }}
-      className="my-4 mx-auto"
-    />
-  );
+  return <div ref={containerRef} />;
 }
