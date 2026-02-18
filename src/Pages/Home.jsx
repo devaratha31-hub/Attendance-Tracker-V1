@@ -21,7 +21,7 @@ import ChartComponent from '../Components/ChartComponent'
 import { RiRefreshLine } from "react-icons/ri";
 import SubjectWiseComponent from '../Components/SubjectWiseComponent';
 import { ImPower } from "react-icons/im";
-import AdUnit3 from '../Components/AdUnit2'
+import AdUnit2 from '../Components/AdUnit2'
 import AdUnit4 from '../Components/AdUnit4'
 import Table from '../Components/Table';
 import Navbar from '../Components/Navbar';
