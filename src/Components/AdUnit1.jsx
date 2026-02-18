@@ -2,29 +2,18 @@ import React, { useEffect, useRef } from 'react';
 
 export default function AdUnit1() {
   const containerRef = useRef(null);
+  const initialized = useRef(false);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (initialized.current || !containerRef.current) return;
+    initialized.current = true;
 
-    const script = document.createElement('script');
-    script.src = 'https://pl28738821.effectivegatecpm.com/5ce8d8822bdb964efa61b8e6dd635c40/invoke.js';
-    script.async = true;
-    script.setAttribute('data-cfasync', 'false');
-
-    containerRef.current.appendChild(script);
-
-    return () => {
-      if (containerRef.current) {
-        containerRef.current.innerHTML = '';
-      }
-    };
+    const s = document.createElement("script");
+    s.src = "//rapid-university.com/b.XTVesadlGulo0UYaWkcw/Fe-mu9-uLZAUqlskUPgTJYg4/MgTGEK4/Mzjck/tGNKjygbxOMJTTgBz/MzwR";
+    s.async = true;
+    s.referrerPolicy = "no-referrer-when-downgrade";
+    containerRef.current.appendChild(s);
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      id="container-5ce8d8822bdb964efa61b8e6dd635c40"
-      className="w-full my-4"
-    />
-  );
+  return <div ref={containerRef} />;
 }
