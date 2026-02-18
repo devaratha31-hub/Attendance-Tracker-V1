@@ -113,7 +113,7 @@ const Login = () => {
 
   return (
     <section className='bg-black min-h-screen text-slate-200 flex flex-col items-center'>
-      <div className='flex mt-1 flex-col items-center justify-center'>
+      <div className='flex mt-6 flex-col items-center justify-center'>
         <AdUnit3/>
         <p className='font-bold text-3xl'>Attendance</p>
         <p className='font-bold text-4xl text-emerald-500'>Tracker</p>
