@@ -176,7 +176,7 @@ const Login = () => {
           </form>
         </div>
       </div>
-      
+      <AdUnit2/>
       {/* WhatsApp Share Section */}
       <div className='flex flex-col items-center gap-2 my-4'>
         <p className='font-extrabold'>Share to your friends</p>
