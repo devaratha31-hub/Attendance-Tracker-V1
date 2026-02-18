@@ -338,7 +338,7 @@ const WaterSortPuzzle = () => {
                 {tube.map((color, colorIndex) => (
                   <div
                     key={colorIndex}
-                    className="absolute w-full rounded-2xl  transition-all duration-300"
+                    className="absolute w-full rounded-3xl  transition-all duration-300"
                     style={{
                       height: `${100 / TUBE_CAPACITY}%`,
                       bottom: `${(colorIndex * 100) / TUBE_CAPACITY}%`,
