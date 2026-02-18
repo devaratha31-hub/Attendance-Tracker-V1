@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Header from '../Components/Header'
 import AdUnit1 from '../Components/AdUnit1'
 import AdUnit2 from '../Components/AdUnit2'
+import AdUnit3 from '../Components/AdUnit3'
 import { useLocation, useNavigate, Link } from 'react-router-dom'
 // import ToastNotification, { showToast } from '../Components/ToastNotification';
 import { MdAccountBox } from "react-icons/md"
@@ -112,7 +113,7 @@ const Login = () => {
 
   return (
     <section className='bg-black min-h-screen text-slate-200 flex flex-col items-center'>
-      <div className='flex mt-10 flex-col items-center justify-center'>
+      <div className='flex mt-3 flex-col items-center justify-center'>
         <AdUnit2/>
         <p className='font-bold text-3xl'>Attendance</p>
         <p className='font-bold text-4xl text-emerald-500'>Tracker</p>
@@ -175,7 +176,7 @@ const Login = () => {
           </form>
         </div>
       </div>
-
+      <AdUnit3/>
       {/* WhatsApp Share Section */}
       <div className='flex flex-col items-center gap-2 my-4'>
         <p className='font-extrabold'>Share to your friends</p>
