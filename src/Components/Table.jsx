@@ -117,14 +117,14 @@ const Table = () => {
 
                             <p className="text-xs font-bold mb-15">No Data Available</p>
                             <FaRegFaceSadCry size={80} color="grey" />
-                            <AdUnit1/>
+                            {/* <AdUnit1/> */}
                         </div>
 
                     )
                     :
                     (
                         <div className="w-full overflow-x-auto px-4">
-                            <AdUnit2/>
+                            {/* <AdUnit2/> */}
                             <div className="bg-black rounded-lg shadow-lg">
 
                                 <h2 className="text-xl font-bold mb-1 text-center">Attendance Record:</h2>
@@ -170,7 +170,7 @@ const Table = () => {
                     )
                 }
             </div>
-            <AdUnit1/>
+            {/* <AdUnit1/> */}
             <div>
                 <AttendanceStreakCalculator response={heatmap} />
             </div>
