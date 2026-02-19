@@ -109,7 +109,7 @@ const Subject = () => {
             <Search />
             <Add />
             <Navbar />
-            <AdUnit1/>
+            {/* <AdUnit1/> */}
             <h2 className='text-slate-200 font-extrabold text-center mb-2 text-2xl'>{subject}</h2>
             {
                 loading ? (
