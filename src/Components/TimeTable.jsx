@@ -201,7 +201,7 @@ const TimeTable = () => {
 
 
             </div>
-            <AdUnit1/>
+            {/* <AdUnit1/> */}
           </div>
         </div>
 
