@@ -264,7 +264,7 @@ const WaterSortPuzzle = () => {
         </div>
 
         {/* Ad Unit */}
-        <AdUnit4 />
+        {/* <AdUnit4 /> */}
 
         {/* Tubes */}
         <div className="flex flex-wrap justify-center gap-4 my-6">
