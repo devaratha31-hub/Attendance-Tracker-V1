@@ -273,12 +273,7 @@ const Login = () => {
      
 
 
-      <div className='fixed bottom-0 flex items-center justify-evenly bg-black text-slate-400 text-2xs w-full py-2'>
-        <button onClick={() => navigate('/privacy-policy')}>Privacy Policy</button>
-        <button onClick={() => navigate('/terms-and-conditions')}>Terms & Conditions</button>
-        <button onClick={() => navigate('/about')}>About Us</button>
-        <button onClick={() => navigate('/contact')}>Contact Us</button>
-      </div>
+      
     </section>
   )
 }
