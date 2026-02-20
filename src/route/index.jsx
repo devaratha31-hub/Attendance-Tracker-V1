@@ -7,6 +7,10 @@ import Table from "../Components/Table";
 import SubjectWiseComponent from "../Components/SubjectWiseComponent";
 
 import App from "../App";
+import PrivacyPolicy from "../Components/PrivacyPolicy";
+import TermandConditions from "../Components/TermandConditions";
+import Aboutus from "../Components/Aboutus";
+import ContactUs from "../Components/ContactUs";
 import Material from "../Components/Material";
 import Year from "../Components/Year";
 import Pdfs from "../Components/Pdfs";
@@ -42,6 +46,22 @@ const router = createBrowserRouter([
         element: <SubjectWiseComponent />,
       },
       {
+        path : "privacy-policy",
+        element: <PrivacyPolicy/>,
+      },
+      {
+        path: "terms-and-conditions",
+        element : <TermandConditions/>,
+      },
+      {
+        path : 'about',
+        element: <Aboutus/>,
+      },
+      {
+        path: 'contact',
+        element: <ContactUs/>
+      },
+      {
         path : "material",
         element : <Material/>
       },
@@ -58,10 +78,8 @@ const router = createBrowserRouter([
         element : <Subject/>
       },
       {
-
         path: 'game',
-        element: <WaterSortPuzzle />
-
+        element: <WaterSortPuzzle/>
       },
       {
         path: 'search',
