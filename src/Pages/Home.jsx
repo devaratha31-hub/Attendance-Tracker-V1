@@ -729,7 +729,7 @@ const Home = () => {
     <section className={` bg-black min-h-screen`}>
       <Header />
       <Navbar />
-
+<p className='text-xs font-bold text-yellow-400'>Kindly close the app and reopen it will work</p>
       <div className=' mt-5 mx-1 flex items-center justify-around'>
         <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"}  pt-2   h-40 w-40 rounded-3xl py-1 text-sm `}>
           {
