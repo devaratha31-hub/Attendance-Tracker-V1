@@ -457,7 +457,7 @@ const Home = () => {
   const url =
     code === "VIEW"
       ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-      : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+      : `https://viit-main-api-teal.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
 
   const sendLog = async (status, server, response) => {
     try {
@@ -559,16 +559,20 @@ const Home = () => {
   }
 
   const fetchAttendance2 = async () => {
+
     try {
       setLoading2(true);
       setState(false);
       const startTime = performance.now();
       const response = await axios.get(url);
+      const result = typeof response.data === 'string'
+        ? JSON.parse(response.data)
+        : response.data;
       const endTime = performance.now();
       const responseTimeMs = Math.round(endTime - startTime);
       const responseTimeSec = responseTimeMs / 1000;
       setTimer(responseTimeSec);
-      sendLog(200, 2, responseTimeSec);
+      sendLog(200, 1, responseTimeSec);
       localStorage.setItem("latestAttendanceData", JSON.stringify(response.data));
 
       const now = new Date().toLocaleString('en-IN', {
@@ -586,21 +590,20 @@ const Home = () => {
       setAttendanceData(result);
       setData(prev => ({
         ...prev,
-        present: response.data.total_info?.total_attended || '',
-        held: response.data.total_info?.total_held || '',
-        hours_can_skip: response.data.total_info?.hours_can_skip || '',
-        hours_needed: response.data.total_info?.additional_hours_needed || '',
-        total_percentage: response.data.total_info?.total_percentage || '',
-        subjectwiseSummary: response.data?.subjectwise_summary || [],
+        present: result.total_info?.total_attended || '',
+        held: result.total_info?.total_held || '',
+        hours_can_skip: result.total_info?.hours_can_skip ?? '',
+        hours_needed: result.total_info?.additional_hours_needed ?? '',
+        total_percentage: result.total_info?.total_percentage || '',
+        subjectwiseSummary: result.subjectwise_summary || [],
       }));
-
       const todayData = getAttendanceTodayArray(response.data);
       console.log(todayData);
       setTodayPeriodsPosted(todayData);
 
     } catch (error) {
-      sendLog(500, 2)
-      server === 1 && showToast("Failed to fetch attendance");
+      sendLog(500, 1)
+      Number(server) === 1 && showToast("Failed to fetch attendance");
 
       const storedData = localStorage.getItem("latestAttendanceData");
       const now = new Date().toLocaleString('en-IN', {
@@ -642,7 +645,7 @@ const Home = () => {
       setLoading2(false);
     }
   }
-
+  
   const fetch_frnd_Attendance = async () => {
     try {
       setMiniLoading(true);
