@@ -548,10 +548,11 @@ const Home = () => {
         : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(frnd_num)}&password=${encodeURIComponent(frnd_pass)}`
 
       const response = await axios.get(url)
-      setFrndAttendanceData(response.data.total_info?.total_percentage || '')
-      const todayData = getAttendanceTodayArray(response.data)
+      const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      setFrndAttendanceData(result.total_info?.total_percentage || '')
+      localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(result.total_info?.total_percentage))
+      const todayData = getAttendanceTodayArray(result)
       setFrndPeriods(todayData)
-      localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(response.data.total_info?.total_percentage))
 
     } catch (error) {
       showToast("Failed to fetch frnd attendance")
