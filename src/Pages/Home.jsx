@@ -5,6 +5,7 @@ import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import { FaHourglassEnd } from "react-icons/fa";
 import { MdBatteryAlert } from "react-icons/md";
+import alert from '../assets/alert.png'
 import { BsCalendarDateFill } from "react-icons/bs";
 import ToastNotification from '../Components/ToastNotification';
 import { showToast } from '../Components/ToastNotification';
@@ -779,6 +780,8 @@ const Home = () => {
         <div className=' w-105 text-slate-200'>
           <form className='grid gap-5'>
             <div className=' grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
+              <img src={alert} alt='logo' className=' rounded-md' />
+              
               <div className='font-bold flex gap-2 items-center justify-center'>
                 Hi, {localStorage.getItem("redgNo")}
               </div>
