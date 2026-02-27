@@ -48,8 +48,8 @@ const Table = () => {
                     code === "VIEW"
                         ? `https://women-register-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
                         : Number(currentServer) === 2
-                            ? `https://viit-main-api.onrender.com/register?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-                            : `https://viit-main-api.onrender.com/register?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+                            ? `https://vignan-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
+                            : `https://vignan-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
                 const registerData = await axios.get(register_api);
                 setData(registerData.data.attendance_table.rows);
                 setHeatmap(registerData.data)
