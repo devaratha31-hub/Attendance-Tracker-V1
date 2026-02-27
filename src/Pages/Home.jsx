@@ -781,7 +781,7 @@ const Home = () => {
           <form className='grid gap-5'>
             <div className=' grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
               <img src={alert} alt='logo' className=' rounded-md' />
-              
+              <p className='text-xs text-green-500'>There is no academic register in collge website, so site wont be worked, but you can still access by clicking academic register button below</p>
               <div className='font-bold flex gap-2 items-center justify-center'>
                 Hi, {localStorage.getItem("redgNo")}
               </div>
