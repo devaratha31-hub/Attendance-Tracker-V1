@@ -32,7 +32,7 @@ const Login = () => {
 
   const handleWhatsAppShare = () => {
     const title = 'Attendance Tracker';
-    const url = 'https://attendancetracker.co.in';
+    const url = 'https://attendancetracker-six.vercel.app';
     const description = 'Track student attendance instantly with this simple tracking system!';
 
     const text = encodeURIComponent(`${title}\n\n${description}\n\n${url}`);
