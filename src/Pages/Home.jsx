@@ -484,8 +484,11 @@ const Home = () => {
       const startTime = performance.now();
       const urx = code === "VIEW"
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-        : server === 2 ?  `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}` : `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+        : server === 2 ? `https://4qyf43var7olxe26bth5mvy2wu0clbnd.lambda-url.ap-south-1.on.aws/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}` : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
       const response = await axios.get(urx);
+      const result = typeof response.data === 'string' 
+        ? JSON.parse(response.data) 
+        : response.data;
       const endTime = performance.now();
       const responseTimeMs = Math.round(endTime - startTime);
       const responseTimeSec = responseTimeMs / 1000;
@@ -508,14 +511,13 @@ const Home = () => {
       setAttendanceData(response.data)
       setData(prev => ({
         ...prev,
-        present: response.data.total_info?.total_attended || '',
-        held: response.data.total_info?.total_held || '',
-        hours_can_skip: response.data.total_info?.hours_can_skip || '',
-        hours_needed: response.data.total_info?.additional_hours_needed || '',
-        total_percentage: response.data.total_info?.total_percentage || '',
-        subjectwiseSummary: response.data?.subjectwise_summary || [],
+        present: result.total_info?.total_attended || '',
+        held: result.total_info?.total_held || '',
+        hours_can_skip: result.total_info?.hours_can_skip || '',
+        hours_needed: result.total_info?.additional_hours_needed || '',
+        total_percentage: result.total_info?.total_percentage || '',
+        subjectwiseSummary: result.subjectwise_summary || [],
       }));
-
       const todayData = getAttendanceTodayArray(response.data);
       setTodayPeriodsPosted(todayData);
 
@@ -563,7 +565,6 @@ const Home = () => {
       setLoading(false);
     }
   }
-
   const fetchAttendance2 = async () => {
     try {
       setLoading2(true);
@@ -768,10 +769,10 @@ const Home = () => {
         <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center text-[#e6fdff]'>
           <div className=' rounded-2xl px-1 text-green-300'>Present attendance</div>
           <div>
-            {data.total_percentage
-              ? <ChartComponent progress={data.total_percentage} />
-              : <ChartComponent progress={JSON.parse(localStorage.getItem("latestAttendanceData"))?.total_info?.total_percentage || 0} />
-            }
+           {data.total_percentage
+  ? <ChartComponent progress={parseFloat(data.total_percentage)} />
+  : <ChartComponent progress={parseFloat(JSON.parse(localStorage.getItem("latestAttendanceData"))?.total_info?.total_percentage) || 0} />
+}
           </div>
         </div>
       </div>
@@ -780,8 +781,7 @@ const Home = () => {
         <div className=' w-105 text-slate-200'>
           <form className='grid gap-5'>
             <div className=' grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
-              <img src={alert} alt='logo' className=' rounded-md' />
-              <p className='text-xs text-green-500 font-bold'>There is no academic register in collge website, so site wont be worked, but you can still access by clicking  register button below</p>
+              
               <div className='font-bold flex gap-2 items-center justify-center'>
                 Hi, {localStorage.getItem("redgNo")}
               </div>
