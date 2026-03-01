@@ -98,7 +98,7 @@ const Form = ({ close }) => {
             const response = await axios.post("https://database-9qqy.onrender.com/pdf/submit", {
                     Branch: data.branch,
                     Year: data.year,
-                    Subject: data.subject,
+                    Subject: data.subject.trim(),
                     Title: data.title,
                     Url: data.file,
                     RedgNo: localStorage.getItem("redgNo")

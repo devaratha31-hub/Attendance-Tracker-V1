@@ -3,8 +3,6 @@ import axios from 'axios'
 import Header from '../Components/Header'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
-import { FaHourglassEnd } from "react-icons/fa"
-import { MdBatteryAlert } from "react-icons/md"
 import { BsCalendarDateFill } from "react-icons/bs"
 import ToastNotification from '../Components/ToastNotification'
 import { showToast } from '../Components/ToastNotification'
@@ -14,14 +12,12 @@ import { useNavigate } from 'react-router-dom'
 import getAttendanceCounts from '../utils/helper'
 import FooterComponent from '../Components/FooterComponent'
 import getAttendanceTotals from '../utils/getAttendanceTotals'
-import { PiStudentFill } from "react-icons/pi"
 import attendanceTarget from '../utils/AttendanceTarget'
 import { getAttendanceTodayArray } from '../utils/attendanceTodayArray'
 import ChartComponent from '../Components/ChartComponent'
 import { RiRefreshLine } from "react-icons/ri"
 import SubjectWiseComponent from '../Components/SubjectWiseComponent'
 import { ImPower } from "react-icons/im"
-import Table from '../Components/Table'
 import Navbar from '../Components/Navbar'
 
 let state = false

@@ -3,14 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { FaFilePdf } from "react-icons/fa";
 import axios from 'axios'
 import Add from './Add';
-import AdUnit1 from './AdUnit1';
 import Navbar from './Navbar';
 import LoadingSpinner from './LoadingSpinner';
 import Search from './Search';
 import { MdEdit } from "react-icons/md";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import Edit from './Edit';
-import Year from 'react-calendar/dist/DecadeView/Year.js';
 import Maintainance from './Maintainance';
 const Subject = () => {
     const [data, setData] = useState([]);
@@ -109,7 +107,6 @@ const Subject = () => {
             <Search />
             <Add />
             <Navbar />
-            {/* <AdUnit1/> */}
             <h2 className='text-slate-200 font-extrabold text-center mb-2 text-2xl'>{subject}</h2>
             {
                 loading ? (

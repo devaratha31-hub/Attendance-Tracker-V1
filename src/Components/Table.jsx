@@ -3,9 +3,6 @@ import axios from 'axios'
 import { FaRegFaceSadCry } from "react-icons/fa6";
 import { FaArrowLeft } from "react-icons/fa";
 import { useLocation, useNavigate } from 'react-router-dom';
-import Header from './Header';
-import AdUnit1 from './AdUnit1';
-import AdUnit2 from './AdUnit2';
 import Navbar from './Navbar';
 import AttendanceStreakCalculator from './AttendanceStreakCalculator';
 const Table = () => {
@@ -49,7 +46,7 @@ const Table = () => {
                         ? `https://women-register-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
                         : Number(currentServer) === 2
                             ? `https://vignan-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-                            : `https://vignan-microservice.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+                            : `https://viit-main-api.onrender.com/register?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
                 const registerData = await axios.get(register_api);
                 setData(registerData.data.attendance_table.rows);
                 setHeatmap(registerData.data)
@@ -170,7 +167,6 @@ const Table = () => {
                     )
                 }
             </div>
-            {/* <AdUnit1/> */}
             <div>
                 <AttendanceStreakCalculator response={heatmap} />
             </div>

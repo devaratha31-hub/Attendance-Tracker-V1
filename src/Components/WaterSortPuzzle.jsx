@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { RotateCcw, Play } from 'lucide-react';
 import Navbar from './Navbar';
-import AdUnit4 from './AdUnit4';
 
 const WaterSortPuzzle = () => {
   const TUBE_CAPACITY = 4;
@@ -28,10 +27,10 @@ const WaterSortPuzzle = () => {
       else if (level <= 15) { numColors = 7;  numTubes = 9;  }
       else if (level <= 20) { numColors = 8;  numTubes = 10; }
       else if (level <= 25) { numColors = 9;  numTubes = 11; }
-      else if (level <= 30) { numColors = 10; numTubes = 12; }
-      else if (level <= 35) { numColors = 11; numTubes = 13; }
-      else if (level <= 40) { numColors = 12; numTubes = 14; }
-      else if (level <= 45) { numColors = 13; numTubes = 15; }
+      else if (level <= 40) { numColors = 10; numTubes = 12; }
+      else if (level <= 55) { numColors = 11; numTubes = 13; }
+      else if (level <= 60) { numColors = 12; numTubes = 14; }
+      else if (level <= 75) { numColors = 13; numTubes = 15; }
       else                  { numColors = 14; numTubes = 16; }
 
       if (level % 5 === 0) numTubes = numColors + 2;

@@ -3,7 +3,6 @@ import { FaRegFaceSadCry } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "./Navbar";
-import AdUnit1 from './AdUnit1'
 const TimeTable = () => {
   const navigate = useNavigate();
 
@@ -26,7 +25,7 @@ const TimeTable = () => {
       )}&password=${encodeURIComponent(password)}`
       : `https://viit-main-api.onrender.com/timetable?student_id=${encodeURIComponent(
         redgNo
-      )}&password=${encodeURIComponent(password)}`;  /*saikrishna */
+      )}&password=${encodeURIComponent(password)}`;
 
   useEffect(() => {
     if (!redgNo || !password) {
@@ -118,7 +117,6 @@ const TimeTable = () => {
           <p className="text-xs font-bold mb-15">No Data Available</p>
           <FaRegFaceSadCry size={80} color="grey" />
         </div>
-        <AdUnit1/>
       </section>
     );
   }
@@ -201,7 +199,6 @@ const TimeTable = () => {
 
 
             </div>
-            {/* <AdUnit1/> */}
           </div>
         </div>
 
