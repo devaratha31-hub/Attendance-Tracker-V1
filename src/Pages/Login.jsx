@@ -81,7 +81,7 @@ const Login = () => {
 
     const password = data.password
     const selectedcode = data.code
-    localStorage.setItem("redgNo", redgNo)
+    localStorage.setItem("redgNo", redgNo.toUpperCase())
     localStorage.setItem("password", password.trim())
     localStorage.setItem("code", selectedcode)
 
@@ -119,7 +119,7 @@ const Login = () => {
                 className='bg-black border border-[#222528] text-center font-semibold rounded px-2 py-1 text-sm'
                 onChange={handleOnChange}
                 name="redgNo"
-                value={data.redgNo.toUpperCase()}
+                value={data.redgNo}
               />
             </div>
             <div className='flex flex-col gap-2'>
