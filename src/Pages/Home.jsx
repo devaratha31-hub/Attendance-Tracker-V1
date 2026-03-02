@@ -20,6 +20,7 @@ import { RiRefreshLine } from "react-icons/ri"
 import SubjectWiseComponent from '../Components/SubjectWiseComponent'
 import { ImPower } from "react-icons/im"
 import Navbar from '../Components/Navbar'
+import Bye from '../Components/Bye'
 
 let state = false
 export const setState = (val) => { state = val }
@@ -937,6 +938,9 @@ const Home = () => {
           </div>
         </div>
       </div>
+      {
+        <Bye/>
+      }
     </section>
   )
 }
