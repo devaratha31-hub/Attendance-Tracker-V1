@@ -117,7 +117,7 @@ const Bye = ({ close }) => {
     return (
         <section className=' fixed top-0 bottom-0 left-0 right-0 flex justify-center text-slate-200 bg-black/90'>
             <div className=' my-auto mx-auto '>
-                <div className='border border-[#222528] w-85 bg-black rounded-2xl'>
+                <div className='border border-[#222528] w-90 bg-black rounded-2xl'>
                     <form action="" className='grid p-5 rounded-2xl gap-4' onSubmit={handleSubmit}>
                         <div className='flex justify-between items-center'>
                             
