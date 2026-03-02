@@ -37,7 +37,7 @@ const Header = () => {
         }
       </>
     </section>
-      {/* <AdUnit2/> */}
+      <p className='bg-yellow-300  text-center px-2 py-1 rounded animate-bounce font-extrabold text-sm'>Miss you guys. Repatinundi college ki vellipondi</p>
     </>
   )
 }
