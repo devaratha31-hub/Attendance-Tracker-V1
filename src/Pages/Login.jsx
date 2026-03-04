@@ -44,9 +44,6 @@ const Login = () => {
   const handleOnChange = (e) => {
     const { name, value } = e.target;
     setData((prev) => {
-      let updatedIsViit = isViit;
-      if (name === "redgNo") updatedIsViit = value.includes("NM") ? false : true;
-      setIsViit(updatedIsViit);
       return {
         ...prev,
         [name]: value,
@@ -71,19 +68,19 @@ const Login = () => {
     setIsViit(false);
   }
 
+
   const handleSubmit = (e) => {
     e.preventDefault()
-    const redgNo = data.redgNo
+    const redgNo = data.redgNo.trim()
     if (redgNo.length != 10) {
       setShow(true)
       return
     }
 
     const password = data.password
-    const selectedcode = data.code
     localStorage.setItem("redgNo", redgNo.toUpperCase())
     localStorage.setItem("password", password.trim())
-    localStorage.setItem("code", selectedcode)
+
 
     setState(true)
     if (redgNo && password) {

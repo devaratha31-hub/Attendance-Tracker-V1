@@ -12,7 +12,7 @@ const Header = () => {
   }
 
   return (
-    <>
+   
     <section className='h-15 border-b border-[#222528] w-full  flex items-center justify-between bg-black px-2'>
       <Link to='/' className='flex items-center lg:justify-center lg:gap-2 bg-gradient-to-r  py-2  '>
         <div>
@@ -37,8 +37,7 @@ const Header = () => {
         }
       </>
     </section>
-      <p className='bg-yellow-300  text-center px-2 py-1 rounded animate-bounce font-extrabold text-sm'>Miss you guys. Repatinundi college ki vellipondi</p>
-    </>
+     
   )
 }
 

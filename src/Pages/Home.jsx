@@ -646,7 +646,6 @@ const Home = () => {
 
       <div className='top-0 bottom-0 left-0 right-0 flex justify-center mt-3'>
         <div className='w-105 text-slate-200'>
-          <img src={ax} className='w-full'/>
           <form className='grid gap-5'>
             <div className='grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
               <div className='font-bold flex gap-2 items-center justify-center'>
@@ -938,9 +937,6 @@ const Home = () => {
           </div>
         </div>
       </div>
-      {
-        <Bye/>
-      }
     </section>
   )
 }
