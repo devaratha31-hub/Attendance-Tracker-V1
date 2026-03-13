@@ -246,7 +246,7 @@ const Home = () => {
   const [frndPeriods, setFrndPeriods] = useState(null)
   const [swipedItems, setSwipedItems] = useState({})
   const [timer, setTimer] = useState(0)
-  const [server, setServer] = useState(localStorage.getItem("server") || 1)
+  const [server, setServer] = useState(localStorage.getItem("server") || 2)
 
   const handleTempClick = (index) => {
     setSelectedPeriods(prev => {
@@ -410,7 +410,7 @@ const Home = () => {
         ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
         : server === 2
           ? `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-          : `https://temporary-api-i3cp.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
+          : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
       const response = await axios.get(urx)
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       const endTime = performance.now()
