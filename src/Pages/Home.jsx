@@ -383,9 +383,7 @@ const Home = () => {
   const redgNo = localStorage.getItem("redgNo")
   const password = localStorage.getItem("password")
   const code = localStorage.getItem("code")
-  const url = code === "VIEW"
-    ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-    : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
+  const url = `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
 
   const sendLog = async (status, server, response) => {
     try {
@@ -406,11 +404,7 @@ const Home = () => {
       setLoading(true)
       setState(false)
       const startTime = performance.now()
-      const urx = code === "VIEW"
-        ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-        : server === 2
-          ? `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-          : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
+      const urx = `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
       const response = await axios.get(urx)
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       const endTime = performance.now()
@@ -479,7 +473,7 @@ const Home = () => {
       const endTime = performance.now()
       const responseTimeSec = Math.round(endTime - startTime) / 1000
       setTimer(responseTimeSec)
-      sendLog(200, 1, responseTimeSec)
+      sendLog(200, 2, responseTimeSec)
 
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',

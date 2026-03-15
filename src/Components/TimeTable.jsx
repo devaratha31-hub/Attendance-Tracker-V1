@@ -17,13 +17,7 @@ const TimeTable = () => {
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
 
-  const timetable_api =
-
-    code === "VIEW"
-      ? `https://women-timetable-microservice.onrender.com/attendance?student_id=${encodeURIComponent(
-        redgNo
-      )}&password=${encodeURIComponent(password)}`
-      : `https://viit-main-api.onrender.com/timetable?student_id=${encodeURIComponent(
+  const timetable_api = `https://viit-main-api.onrender.com/timetable?student_id=${encodeURIComponent(
         redgNo
       )}&password=${encodeURIComponent(password)}`;
 
