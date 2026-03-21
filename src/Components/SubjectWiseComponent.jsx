@@ -14,7 +14,8 @@ const SubjectWiseComponent = () => {
 
   const fetchServer = async () => {
     try {
-      const response = await axios.get("https://database-9qqy.onrender.com/getServer");
+      const api = `${import.meta.env.VITE_DATABASE_API}/getServer`
+      const response = await axios.get(api);
       const serverValue = response.data.data.server;
       setServer(serverValue);
       return serverValue;
@@ -32,12 +33,17 @@ const SubjectWiseComponent = () => {
           setProgress((p) => (p >= 90 ? 90 : p + 10));
         }, 200);
         const temp = await fetchServer();
-        const details_api =
+        const api =
           Number(temp) === 1
-            ? `https://viit-main-api.onrender.com/details?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-            : `https://details-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
+            ? `${import.meta.env.VITE_RENDER_MAIN_API}/details`
+            : `${import.meta.env.VITE_DETAILS_API}/attendance`;
 
-        const response = await axios.get(details_api);
+        const response = await axios.get(api, {
+          params: {
+            student_id: redgNo,
+            password: password,
+          },
+        });
         setFeeDetails(response.data.fee_details || null);
         
         setPerformancePast(response.data.performance_past || null);

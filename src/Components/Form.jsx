@@ -65,9 +65,8 @@ const Form = ({ close }) => {
         try {
             const formData = new FormData();
             formData.append("file", file);
-
-            const response = await axios.post(
-                "https://database-9qqy.onrender.com/pdf/upload",
+            const api = `${import.meta.env.VITE_DATABASE_API}/pdf/upload`;
+            const response = await axios.post(api,
                 formData
             );
             
@@ -95,7 +94,8 @@ const Form = ({ close }) => {
                 alert("Please login to continue");
                 return;
             }
-            const response = await axios.post("https://database-9qqy.onrender.com/pdf/submit", {
+            const api = `${import.meta.env.VITE_DATABASE_API}/pdf/submit`;
+            const response = await axios.post(api, {
                     Branch: data.branch,
                     Year: data.year,
                     Subject: data.subject.trim(),
@@ -103,8 +103,7 @@ const Form = ({ close }) => {
                     Url: data.file,
                     RedgNo: localStorage.getItem("redgNo")
             });
-            console.log(response.data);
-            console.log(data);
+      
             
         } catch (error) {
             console.error(error);

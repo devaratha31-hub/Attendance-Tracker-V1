@@ -30,7 +30,8 @@ const Subject = () => {
     const load = async () => {
         try {
             setLoading(true);
-            const response = await axios.get(`https://database-9qqy.onrender.com/pdf/${branch}/${year}/${subject}`);
+            const api = `${import.meta.env.VITE_DATABASE_API}/pdf/${branch}/${year}/${subject}`;
+            const response = await axios.get(api);
             if (response.data.success) {
                 setData(response.data.data);
                 console.log(response.data.data);

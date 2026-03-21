@@ -17,28 +17,18 @@ const TimeTable = () => {
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
 
-  const timetable_api = `https://viit-main-api.onrender.com/timetable?student_id=${encodeURIComponent(
-        redgNo
-      )}&password=${encodeURIComponent(password)}`;
 
   useEffect(() => {
-    if (!redgNo || !password) {
-      // navigate("/");
-      return;
-    }
-    let interval;
-
     const fetchTimetable = async () => {
-      if (!initialTimetable) {
-        interval = setInterval(() => {
-          setProgress((p) => (p >= 90 ? 90 : p + 10));
-        }, 200);
-      }
-
       try {
-        const res = await axios.get(timetable_api);
+        const api = `${import.meta.env.VITE_RENDER_MAIN_API}/timetable`
+        const res = await axios.get(api, {
+          params: {
+            student_id: redgNo,
+            password: password
+          }
+        });
         const data = res?.data?.timetable;
-
         if (data && data.length > 0) {
           setTimetable(data);
           localStorage.setItem("timetable", JSON.stringify(data));
@@ -46,14 +36,7 @@ const TimeTable = () => {
       } catch (err) {
         console.error("Timetable fetch failed");
       } finally {
-        if (!initialTimetable) {
-          clearInterval(interval);
-          setProgress(100);
-          setTimeout(() => {
-            setLoading(false);
-            setProgress(0);
-          }, 300);
-        }
+        setLoading(false);
       }
     };
 
@@ -68,7 +51,6 @@ const TimeTable = () => {
   const todayData = todayRow ? todayRow.slice(1).filter(item => item && item !== "-") : [];
 
 
-  /* ---------- UI STATES ---------- */
 
   if (loading) {
     return (
@@ -115,11 +97,8 @@ const TimeTable = () => {
     );
   }
 
-  /* ---------- MAIN TABLE ---------- */
-
   return (
     <section className="flex justify-center bg-black min-h-screen">
-      {/* <Header /> */}
       <Navbar />
 
       <div className="bg-black mt-5 p-4 text-slate-200 overflow-y-auto">

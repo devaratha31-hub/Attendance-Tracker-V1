@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { RotateCcw, Play } from 'lucide-react';
 import Navbar from './Navbar';
+import LoadingSpinner from './LoadingSpinner';
 
 const WaterSortPuzzle = () => {
+  const [loading, setLoading] = useState(false);
   const TUBE_CAPACITY = 4;
   const STORAGE_KEY = 'waterSortLevel';
 
@@ -21,17 +23,17 @@ const WaterSortPuzzle = () => {
     for (let level = 1; level <= 100; level++) {
       let numColors, numTubes;
 
-      if (level <= 3)       { numColors = 4;  numTubes = 6;  }
-      else if (level <= 6)  { numColors = 5;  numTubes = 7;  }
-      else if (level <= 10) { numColors = 6;  numTubes = 8;  }
-      else if (level <= 15) { numColors = 7;  numTubes = 9;  }
-      else if (level <= 20) { numColors = 8;  numTubes = 10; }
-      else if (level <= 25) { numColors = 9;  numTubes = 11; }
+      if (level <= 3) { numColors = 4; numTubes = 6; }
+      else if (level <= 6) { numColors = 5; numTubes = 7; }
+      else if (level <= 10) { numColors = 6; numTubes = 8; }
+      else if (level <= 15) { numColors = 7; numTubes = 9; }
+      else if (level <= 20) { numColors = 8; numTubes = 10; }
+      else if (level <= 25) { numColors = 9; numTubes = 11; }
       else if (level <= 40) { numColors = 10; numTubes = 12; }
       else if (level <= 55) { numColors = 11; numTubes = 13; }
       else if (level <= 60) { numColors = 12; numTubes = 14; }
       else if (level <= 75) { numColors = 13; numTubes = 15; }
-      else                  { numColors = 14; numTubes = 16; }
+      else { numColors = 14; numTubes = 16; }
 
       if (level % 5 === 0) numTubes = numColors + 2;
 
@@ -71,6 +73,7 @@ const WaterSortPuzzle = () => {
 
   const loadLevel = async () => {
     try {
+      setLoading(true);
       const redgNo = localStorage.getItem('redgNo');
       const password = localStorage.getItem('password');
       if (!redgNo || !password) {
@@ -78,13 +81,17 @@ const WaterSortPuzzle = () => {
         const parsed = local ? parseInt(local, 10) : NaN;
         return parsed >= 1 && parsed <= 100 ? parsed : 1;
       }
-      const saved = await axios.post('https://database-9qqy.onrender.com/getLevel', { redgNo, password });
+      const api = `${import.meta.env.VITE_DATABASE_API}/getLevel`;
+      const saved = await axios.post(api, { redgNo, password });
       if (saved) {
         const level = saved.data.level || 1;
         if (level >= 1 && level <= 100) return level;
       }
     } catch (error) {
       console.error('Error loading level:', error);
+    }
+    finally {
+      setLoading(false);
     }
     return 1;
   };
@@ -93,8 +100,9 @@ const WaterSortPuzzle = () => {
     try {
       const redgNo = localStorage.getItem('redgNo');
       const password = localStorage.getItem('password');
+      const api = `${import.meta.env.VITE_DATABASE_API}/postLevel`;
       if (redgNo && password) {
-        await axios.post('https://database-9qqy.onrender.com/postLevel', { redgNo, password, level });
+        await axios.post(api, { redgNo, password, level });
       } else {
         localStorage.setItem(STORAGE_KEY, level.toString());
       }
@@ -237,73 +245,78 @@ const WaterSortPuzzle = () => {
       </button>
     </div>
   );
+ 
 
   return (
     <div className="min-h-screen bg-black text-xs font-bold">
       <Navbar />
+      {
+        loading ? (
+          <LoadingSpinner />
+        ) : (
+          <div className="max-w-6xl mx-auto flex flex-col items-center px-4 pb-10">
 
-      <div className="max-w-6xl mx-auto flex flex-col items-center px-4 pb-10">
-
-        {/* Title & Stats */}
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-white mb-2">Water Sort Puzzle</h1>
-          <div className="flex justify-center items-center gap-6 text-lg">
-            <span className="px-4 py-2 text-sm bg-[#222528] opacity-80 text-white rounded-lg shadow">
-              Level: {currentLevel}/100
-            </span>
-            <span className="px-4 py-2 text-sm bg-[#222528] opacity-80 text-white rounded-lg shadow">
-              Moves: {moveCount}
-            </span>
-          </div>
-        </div>
-
-        {/* Top Buttons */}
-        <div className="mb-5">
-          <ActionButtons />
-        </div>
-
-        {/* Ad Unit */}
-        {/* <AdUnit4 /> */}
-
-        {/* Tubes */}
-        <div className="flex flex-wrap justify-center gap-4 my-6">
-          {tubes.map((tube, index) => (
-            <div
-              key={index}
-              onClick={() => handleTubeClick(index)}
-              className={`relative cursor-pointer transition-all ${
-                selectedTube === index ? 'scale-110' : 'hover:scale-105'
-              }`}
-            >
-              <div
-                className={`w-16 h-56 border-4 rounded-b-3xl bg-slate-600 bg-opacity-40 relative overflow-hidden ${
-                  selectedTube === index
-                    ? 'border-blue-500 shadow-lg animate-pulse'
-                    : 'border-gray-400'
-                }`}
-              >
-                {tube.map((color, colorIndex) => (
-                  <div
-                    key={colorIndex}
-                    className="absolute w-full transition-all duration-300"
-                    style={{
-                      height: `${100 / TUBE_CAPACITY}%`,
-                      bottom: `${(colorIndex * 100) / TUBE_CAPACITY}%`,
-                      backgroundColor: color,
-                    }}
-                  />
-                ))}
+            {/* Title & Stats */}
+            <div className="text-center mb-6">
+              <h1 className="text-2xl font-bold text-white mb-2">Water Sort Puzzle</h1>
+              <div className="flex justify-center items-center gap-6 text-lg">
+                <span className="px-4 py-2 text-sm bg-[#222528] opacity-80 text-white rounded-lg shadow">
+                  Level: {currentLevel}/100
+                </span>
+                <span className="px-4 py-2 text-sm bg-[#222528] opacity-80 text-white rounded-lg shadow">
+                  Moves: {moveCount}
+                </span>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Bottom Buttons */}
-        <div className="mb-5">
-          <ActionButtons />
-        </div>
+            {/* Top Buttons */}
+            <div className="mb-5">
+              <ActionButtons />
+            </div>
 
-      </div>
+            {/* Ad Unit */}
+            {/* <AdUnit4 /> */}
+
+            {/* Tubes */}
+            <div className="flex flex-wrap justify-center gap-4 my-6">
+              {tubes.map((tube, index) => (
+                <div
+                  key={index}
+                  onClick={() => handleTubeClick(index)}
+                  className={`relative cursor-pointer transition-all ${selectedTube === index ? 'scale-110' : 'hover:scale-105'
+                    }`}
+                >
+                  <div
+                    className={`w-16 h-56 border-4 rounded-b-3xl bg-slate-600 bg-opacity-40 relative overflow-hidden ${selectedTube === index
+                        ? 'border-blue-500 shadow-lg animate-pulse'
+                        : 'border-gray-400'
+                      }`}
+                  >
+                    {tube.map((color, colorIndex) => (
+                      <div
+                        key={colorIndex}
+                        className="absolute w-full transition-all duration-300"
+                        style={{
+                          height: `${100 / TUBE_CAPACITY}%`,
+                          bottom: `${(colorIndex * 100) / TUBE_CAPACITY}%`,
+                          backgroundColor: color,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom Buttons */}
+            <div className="mb-5">
+              <ActionButtons />
+            </div>
+
+          </div>
+        )
+      }
+
 
       {/* Win Modal */}
       {isComplete && (

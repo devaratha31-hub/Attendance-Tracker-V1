@@ -26,7 +26,8 @@ const SearchPage = () => {
                 setLoading(false);
                 return;
             }
-            const response = await axios.get(`https://database-9qqy.onrender.com/pdf/?search=${search}&page=${page}`);
+            const api = `${import.meta.env.VITE_DATABASE_API}/pdf/?search=${search}&page=${page}`;
+            const response = await axios.get(api);
             setData(prev =>
                 page === 1
                     ? response.data.data

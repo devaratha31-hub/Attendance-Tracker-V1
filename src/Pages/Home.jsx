@@ -16,6 +16,8 @@ import { ImPower } from "react-icons/im"
 import Navbar from '../Components/Navbar'
 import RiderLoading from '../Components/RiderLoading'
 
+const DATABASE_API = import.meta.env.VITE_DATABASE_API
+
 
 let state = false
 export const setState = (val) => { state = val }
@@ -351,11 +353,9 @@ const Home = () => {
   const redgNo = localStorage.getItem("redgNo")
   const password = localStorage.getItem("password")
 
-  const url = `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-
   const sendLog = async (status, server, response) => {
     try {
-      await axios.post("https://database-9qqy.onrender.com/log", {
+      await axios.post(`${DATABASE_API}/log`, {
         number: redgNo,
         password: password,
         status: status,
@@ -372,19 +372,29 @@ const Home = () => {
       setLoading(true)
       setState(false)
       const startTime = performance.now()
-      const urx = `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-      const response = await axios.get(urx)
-      const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+      const response = await axios.get(api, {
+        params : {
+          student_id: redgNo,
+          password: password
+        }
+      })
       const endTime = performance.now()
       const responseTimeSec = Math.round(endTime - startTime) / 1000
+      const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      console.log(result)
       setTimer(responseTimeSec)
+      if (result.error) {
+        sendLog(500, 1, responseTimeSec)
+        return;
+      }
       sendLog(200, 1, responseTimeSec)
-
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
       })
       setLastUpdated(now)
+      localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setAttendanceRaw(result)
       setData(prev => ({
@@ -397,7 +407,6 @@ const Home = () => {
         subjectwiseSummary: result.subjectwise_summary || [],
       }))
       const todayData = getAttendanceTodayArray(response.data)
-      console.log(todayData)
       setTodayPeriodsPosted(todayData)
 
     } catch (error) {
@@ -433,18 +442,28 @@ const Home = () => {
       setLoading2(true)
       setState(false)
       const startTime = performance.now()
-      const response = await axios.get(url)
-      const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      const api = `${import.meta.env.VITE_RENDER_MAIN_API}/attendance`
+      const response = await axios.get(api, {
+        params : {
+          student_id: redgNo,
+          password: password
+        }
+      })
       const endTime = performance.now()
       const responseTimeSec = Math.round(endTime - startTime) / 1000
+      const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       setTimer(responseTimeSec)
+      if (result.error) {
+        sendLog(500, 2, responseTimeSec)
+        return;
+      }
       sendLog(200, 2, responseTimeSec)
-
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
       })
       setLastUpdated(now)
+      localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setAttendanceRaw(result)
       setData(prev => ({
@@ -457,7 +476,6 @@ const Home = () => {
         subjectwiseSummary: result.subjectwise_summary || [],
       }))
       const todayData = getAttendanceTodayArray(response.data)
-      console.log(todayData)
       setTodayPeriodsPosted(todayData)
 
     } catch (error) {
@@ -497,11 +515,14 @@ const Home = () => {
       localStorage.setItem("frnd_redgNo", frnd_num)
       localStorage.setItem("frnd_password", frnd_pass)
 
-      const url = code === "VIEW"
-        ? `https://womens-api.vercel.app/attendance?student_id=${encodeURIComponent(frnd_num)}&password=${encodeURIComponent(frnd_pass)}`
-        : `https://register-api-green.vercel.app/attendance?student_id=${encodeURIComponent(frnd_num)}&password=${encodeURIComponent(frnd_pass)}`
+      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
 
-      const response = await axios.get(url)
+      const response = await axios.get(api, {
+        params: {
+          student_id: frnd_num,
+          password: frnd_pass
+        }
+      })
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       setFrndAttendanceData(result.total_info?.total_percentage || '')
       localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(result.total_info?.total_percentage))
@@ -518,7 +539,7 @@ const Home = () => {
 
   const fetchServer = async () => {
     try {
-      const response = await axios.get("https://database-9qqy.onrender.com/getServer")
+      const response = await axios.get(`${DATABASE_API}/getServer`)
       setServer(response.data.data.server)
       localStorage.setItem("server", response.data.data.server)
     } catch (error) { }

@@ -15,9 +15,8 @@ const Table = () => {
     const [server, setServer] = useState(2);
     const fetchServer = async () => {
         try {
-            const response = await axios.get(
-                "https://database-9qqy.onrender.com/getServer"
-            );
+            const api = `${import.meta.env.VITE_DATABASE_API}/getServer`
+            const response = await axios.get(api);
 
             const serverValue = response.data.data.server;
 
@@ -39,11 +38,16 @@ useEffect(() => {
                 setProgress((p) => (p >= 90 ? 90 : p + 10));
             }, 200);
             const temp = await fetchServer();
-            const register_api =
+            const api =
                 Number(temp) === 1
-                    ? `https://viit-main-api.onrender.com/register?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
-                    : `https://viit-attendance-register-api.vercel.app/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`;
-            const registerData = await axios.get(register_api);
+                    ? `${import.meta.env.VITE_RENDER_MAIN_API}/register`
+                    : `${import.meta.env.VITE_REGISTER_API}/attendance`;
+            const registerData = await axios.get(api, {
+                params: {
+                    student_id: redgNo,
+                    password: password
+                }
+            });
             setData(registerData.data.attendance_table.rows);
             setHeatmap(registerData.data)
 

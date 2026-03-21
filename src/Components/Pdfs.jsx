@@ -22,7 +22,8 @@ const Pdfs = () => {
     const redgNo = localStorage.getItem("redgNo");
     const password = localStorage.getItem("password");
     try {
-      await axios.post("https://database-9qqy.onrender.com/log", { number: redgNo, password: password, status: status });
+      const api = `${import.meta.env.VITE_DATABASE_API}/log`;
+      await axios.post(api, { number: redgNo, password: password, status: status });
     } catch (error) {
       console.error(error);
     }
@@ -30,7 +31,8 @@ const Pdfs = () => {
   const load = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`https://database-9qqy.onrender.com/pdf/${branch}/${year}`);
+      const api = `${import.meta.env.VITE_DATABASE_API}/pdf/${branch}/${year}`;
+      const response = await axios.get(api);
       if (response.data.success) {
         const uniqueSubjects = [...new Set(response.data.data.map(pdf => pdf.Subject))];
         setSubjects(uniqueSubjects);
