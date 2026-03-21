@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import logo from '../assets/logo.png'
 import { setState } from './Home';
-import { MessageCircle, Search, X} from 'lucide-react';
+import { MessageCircle, Search, X } from 'lucide-react';
 
 const Login = () => {
 
@@ -89,13 +89,14 @@ const Login = () => {
               <img src={logo} alt='logo' className='w-8 h-8 rounded-md' />
               <p className='font-bold'>Login</p>
             </div>
-            {
-              show && (
-                <p className=' text-red-700 font-medium text-2xs'>Invalid registration number</p>
-              )
-            }
+
             <div className='flex flex-col gap-2'>
               <label htmlFor="RedgNo" className='font-semibold text-sm'>Registration Number</label>
+              {
+                show && (
+                  <p className=' text-red-400 font-semibold text-2xs'>Invalid registration number</p>
+                )
+              }
               <input
                 type='text'
                 id='RedgNo'
@@ -126,21 +127,21 @@ const Login = () => {
       </div>
 
       <div>
-        <p className='text-xs my-2 font-bold text-left text-gray-400 w-full'>Download APK : </p>
+        <p className='text-xs my-2 font-semibold text-left text-gray-400 w-full'>Download APK : </p>
         <div className='border border-[#222528] bg-[#0a0a0a] rounded-md w-85 p-5'>
           <a href="/atapk.apk" className='flex justify-start items-center gap-2'>
             <img src={logo} alt='logo' className='w-5 h-5 rounded' />
-            <p className='font-bold text-white'>Attendance Tracker</p>
+            <p className='font-bold text-slate-200'>Attendance Tracker</p>
           </a>
         </div>
       </div>
 
       <Link to={'https://attendance-tracker-womens.vercel.app'}>
-        <p className='text-xs mb-2 mt-6 font-bold text-left text-gray-400 w-full'>VIEW campus website : </p>
+        <p className='text-xs mb-2 mt-6 font-semibold text-left text-gray-400 w-full'>VIEW campus website : </p>
         <div className='border border-[#222528] bg-[#0a0a0a] rounded-md w-85 p-5'>
           <div className='flex justify-start items-center gap-1'>
             <img src={logo} alt='logo' className='w-5 h-5 rounded' />
-            <p className='font-bold text-white'>Attendance Tracker - VIEW</p>
+            <p className='font-bold text-slate-200'>Attendance Tracker - VIEW</p>
           </div>
           <div className='font-semibold  text-gray-400 text-2xs'>Only for women's campus</div>
           <p className='font-bold  text-2xs text-blue-400 '>https://attendance-tracker-womens.vercel.app</p>
@@ -148,7 +149,7 @@ const Login = () => {
       </Link>
 
       <div>
-        <p className='text-xs mb-2 mt-6 font-bold text-left text-gray-400 w-full'>Whatsapp Share : </p>
+        <p className='text-xs mb-2 mt-6 font-semibold text-left text-gray-400 w-full'>Whatsapp Share : </p>
         <div className='border border-[#222528] bg-[#0a0a0a] flex justify-center items-center rounded-md w-85 p-5'>
           <button onClick={handleWhatsAppShare}
             className='flex justify-center items-center gap-2 bg-gray-900  cursor-pointer rounded py-1.5 w-full'
