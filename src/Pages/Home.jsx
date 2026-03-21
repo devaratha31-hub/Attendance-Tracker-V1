@@ -4,10 +4,9 @@ import Header from '../Components/Header'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import { BsCalendarDateFill } from "react-icons/bs"
-import ToastNotification from '../Components/ToastNotification'
 import { showToast } from '../Components/ToastNotification'
 import attendenceCalculator from '../utils/main'
-import { attendencePerform, getSundays } from '../utils/utils'
+import { getSundays } from '../utils/utils'
 import { useNavigate } from 'react-router-dom'
 import getAttendanceCounts from '../utils/helper'
 import { getAttendanceTodayArray } from '../utils/attendanceTodayArray'
@@ -15,6 +14,7 @@ import ChartComponent from '../Components/ChartComponent'
 import { RiRefreshLine } from "react-icons/ri"
 import { ImPower } from "react-icons/im"
 import Navbar from '../Components/Navbar'
+import RiderLoading from '../Components/RiderLoading'
 
 
 let state = false
@@ -95,46 +95,35 @@ const SwipeableAttendanceItem = ({
             <div className='flex items-center gap-4'>
               <div className='flex gap-0.5'>
                 <p className='w-4 h-4 rounded bg-green-400'></p>
-                <p className='bg-lime-400 text-black rounded px-1 font-extrabold text-xs'>
-                  -periods can skip
-                </p>
+                <p className='bg-lime-400 text-black rounded px-1 font-extrabold text-xs'>-periods can skip</p>
               </div>
               <div className='flex gap-0.5'>
                 <p className='w-4 h-4 rounded bg-red-400'></p>
-                <p className='bg-red-500 text-black rounded px-1 font-extrabold text-xs'>
-                  -additional hours needed
-                </p>
+                <p className='bg-red-500 text-black rounded px-1 font-extrabold text-xs'>-additional hours needed</p>
               </div>
             </div>
           </div>
 
-          <p className='text-xs text-black bg-white rounded p-0.5 font-bold animate-pulse text-center mb-2'>
-            👉 Swipe right for Leave | Swipe left for Holiday 👈
-          </p>
+          <p className='text-xs text-black bg-white rounded p-0.5 font-bold animate-pulse text-center mb-2'>Swipe right for Leave | Swipe left for Holiday</p>
 
-          <p className='mt-4 bg-yellow-400 w-fit text-xs font-extrabold rounded p-1'>
-            Present Attendance
-          </p>
+          <p className='mt-4 text-gray-400 w-fit text-xs font-extrabold rounded p-1'>Present Attendance</p>
 
           <div
             className={`w-90 ${item.status === 0
               ? "text-[#fc9999] border border-red-500"
               : item.status === 1
-                ? "text-yellow-300 border border-yellow-400 bg-yellow-400/10"
+                ? "text-gray-300 border border-[#222528] bg-slate-400/10"
                 : "text-slate-200 border border-[#87ecbb] bg-[#0a2c1184]"
               } py-1.5 rounded font-bold flex justify-around text-sm`}
           >
             <p>{item.day}</p>
             <p className='font-extrabold'>{totalPercentage} %</p>
             <p>{present} / {held}</p>
-            <p className={`${totalPercentage >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>
-              {totalPercentage >= 75 ? hoursCanSkip : hoursNeeded}
-            </p>
+            <p className={`${totalPercentage >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{totalPercentage >= 75 ? hoursCanSkip : hoursNeeded}</p>
           </div>
 
-          <p className='mt-2 mb-1 bg-yellow-400 w-fit text-xs font-extrabold rounded p-1'>
-            End of the day attendance
-          </p>
+          <p className='mt-2 mb-1 text-gray-400 w-fit text-xs font-extrabold rounded p-1'>End of the day attendance</p>
+
         </div>
       )}
 
@@ -145,10 +134,8 @@ const SwipeableAttendanceItem = ({
         onTouchEnd={onTouchEnd}
       >
         <div className='absolute inset-0 flex justify-between items-center pointer-events-none z-0'>
-          <div className={`h-full w-20 bg-red-500/50 flex items-center justify-start pl-4 transition-opacity ${swipeOffset < -30 ? 'opacity-0' : 'opacity-0'}`}>
-          </div>
-          <div className={`h-full w-20 bg-green-500/50 flex items-center justify-end pr-4 transition-opacity ${swipeOffset > 30 ? 'opacity-0' : 'opacity-0'}`}>
-          </div>
+          <div className={`h-full w-20 bg-red-500/50 flex items-center justify-start pl-4 transition-opacity ${swipeOffset < -30 ? 'opacity-0' : 'opacity-0'}`}></div>
+          <div className={`h-full w-20 bg-green-500/50 flex items-center justify-end pr-4 transition-opacity ${swipeOffset > 30 ? 'opacity-0' : 'opacity-0'}`}></div>
         </div>
 
         <div
@@ -156,7 +143,7 @@ const SwipeableAttendanceItem = ({
           className={`w-90 ${index === 0 && tempCnt > 0 ? "mb-8" : ""} ${item.status === 0
             ? "text-[#fc9999] border border-red-500"
             : item.status === 1
-              ? "text-slate-200 border border-blue-400 bg-blue-400/10 "
+              ? "text-gray-300 border border-[#222528] bg-slate-400/10"
               : "text-slate-200 border border-[#87ecbb] bg-[#0a2c1184]"
             } py-1.5 rounded font-bold flex justify-around text-sm transition-transform relative z-10`}
         >
@@ -166,16 +153,12 @@ const SwipeableAttendanceItem = ({
           {index === 0 && tempCnt > 0 ? (
             <div className='font-extrabold flex gap-5 text-[#fc9999]'>
               <p>{item.present} / {item.held}</p>
-              <p className={`${item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>
-                {item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}
-              </p>
+              <p className={`${item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
             </div>
           ) : (
             <>
               <p>{item.present} / {item.held}</p>
-              <p className={`${item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>
-                {item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}
-              </p>
+              <p className={`${!(item.status != 1 && item.status != 0) ? "bg-gray-600" : item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
             </>
           )}
         </div>
@@ -185,7 +168,8 @@ const SwipeableAttendanceItem = ({
 }
 
 const Home = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+
   const [data, setData] = useState({
     present: '',
     held: '',
@@ -202,12 +186,10 @@ const Home = () => {
   })
   const [loading, setLoading] = useState(false)
   const [loading2, setLoading2] = useState(false)
-  const [attendanceData, setAttendanceData] = useState()
   const [showLeaveCalendar, setShowLeaveCalendar] = useState(false)
   const [showHolidayCalendar, setShowHolidayCalendar] = useState(false)
   const [todayPeriodsPosted, setTodayPeriodsPosted] = useState()
   const [lastUpdated, setLastUpdated] = useState(localStorage.getItem("lastFetchTime"))
-  const [animate, setAnimate] = useState(false)
   const [attendanceRaw, setAttendanceRaw] = useState(null)
 
   const cnt = useMemo(() => {
@@ -218,11 +200,9 @@ const Home = () => {
   const [selectedPeriods, setSelectedPeriods] = useState([])
   const tempCnt = selectedPeriods.length
   const today = new Date()
-  const minDate = selectedPeriods.length > 0
-    ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)
-    : today
+  const minDate = selectedPeriods.length > 0 ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1) : today
   const maxDate = new Date()
-  maxDate.setMonth(maxDate.getMonth() + 1)
+  maxDate.setMonth(maxDate.getMonth() + 2)
 
   const sundayArray = useMemo(() => {
     return getSundays(today).map(sun => sun.getDate())
@@ -235,9 +215,7 @@ const Home = () => {
     hoursNeeded: 0
   })
   const [miniloading, setMiniLoading] = useState(false)
-  const [frndAttendanceData, setFrndAttendanceData] = useState(
-    localStorage.getItem("frnd_latestAttendanceData") || ""
-  )
+  const [frndAttendanceData, setFrndAttendanceData] = useState(localStorage.getItem("frnd_latestAttendanceData") || "")
   const [frndPeriods, setFrndPeriods] = useState(null)
   const [swipedItems, setSwipedItems] = useState({})
   const [timer, setTimer] = useState(0)
@@ -333,11 +311,6 @@ const Home = () => {
     return null
   }
 
-  const handleOnChange = (e) => {
-    const { name, value } = e.target
-    setData(prev => ({ ...prev, [name]: value }))
-  }
-
   const handleFrndChange = (e) => {
     const { name, value } = e.target
     setFrnd_Data(prev => ({ ...prev, [name]: value }))
@@ -377,7 +350,7 @@ const Home = () => {
 
   const redgNo = localStorage.getItem("redgNo")
   const password = localStorage.getItem("password")
-  const code = localStorage.getItem("code")
+
   const url = `https://viit-main-api.onrender.com/attendance?student_id=${encodeURIComponent(redgNo)}&password=${encodeURIComponent(password)}`
 
   const sendLog = async (status, server, response) => {
@@ -414,7 +387,6 @@ const Home = () => {
       setLastUpdated(now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setAttendanceRaw(result)
-      setAttendanceData(result)
       setData(prev => ({
         ...prev,
         present: result.total_info?.total_attended || '',
@@ -438,7 +410,6 @@ const Home = () => {
       if (storedData && lastFetchTime) {
         const parsedData = JSON.parse(storedData)
         setLastUpdated(lastFetchTime)
-        setAttendanceData(parsedData)
         setAttendanceRaw(parsedData)
         setData(prev => ({
           ...prev,
@@ -453,7 +424,6 @@ const Home = () => {
         return
       }
     } finally {
-      setAnimate(false)
       setLoading(false)
     }
   }
@@ -477,7 +447,6 @@ const Home = () => {
       setLastUpdated(now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setAttendanceRaw(result)
-      setAttendanceData(result)
       setData(prev => ({
         ...prev,
         present: result.total_info?.total_attended || '',
@@ -501,7 +470,6 @@ const Home = () => {
       if (storedData && lastFetchTime) {
         const parsedData = JSON.parse(storedData)
         setLastUpdated(lastFetchTime)
-        setAttendanceData(parsedData)
         setAttendanceRaw(parsedData)
         setData(prev => ({
           ...prev,
@@ -516,7 +484,6 @@ const Home = () => {
         return
       }
     } finally {
-      setAnimate(false)
       setLoading2(false)
     }
   }
@@ -558,7 +525,6 @@ const Home = () => {
   }
 
   useEffect(() => {
-    setAnimate(true)
     fetchServer()
     setSelectedPeriods([])
     if (getState()) fetchAttendance()
@@ -592,9 +558,12 @@ const Home = () => {
 
   return (
     <section className='bg-black min-h-screen'>
+
       <Header />
       <Navbar />
+
       <div className='mt-5 mx-1 flex items-center justify-around'>
+
         <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm`}>
           {totalPercentage >= 75 ? (
             <div className='flex flex-col text-black font-extrabold items-center justify-center'>
@@ -623,7 +592,7 @@ const Home = () => {
         </div>
 
         <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center text-[#e6fdff]'>
-          <div className='rounded-2xl px-1 text-green-300'>Present attendance</div>
+          <div className='rounded-2xl px-1 text-slate-100'>Present attendance</div>
           <div>
             {data.total_percentage
               ? <ChartComponent progress={parseFloat(data.total_percentage)} />
@@ -631,49 +600,27 @@ const Home = () => {
             }
           </div>
         </div>
+
       </div>
 
       <div className='top-0 bottom-0 left-0 right-0 flex justify-center mt-3'>
         <div className='w-105 text-slate-200'>
           <form className='grid gap-5'>
             <div className='grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
-              <div className='font-bold flex gap-2 items-center justify-center'>
-                Hi, {localStorage.getItem("redgNo")}
-              </div>
+              <p className='font-bold flex gap-2 items-center justify-center'>Hi, {localStorage.getItem("redgNo")}</p>
+
               <div className='grid grid-cols-2 gap-2'>
-                <label htmlFor="present" className='text-xs font-semibold'>
-                  Number of periods attended
-                </label>
-                <input
-                  type='number'
-                  id='present'
-                  className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'
-                  name='present'
-                  value={data.present}
-                  readOnly
-                  required
-                  onChange={handleOnChange}
-                />
+                <p className='text-xs font-semibold'>Number of periods attended</p>
+                <p id='present' className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.present}</p>
               </div>
 
               <div className='grid grid-cols-2 gap-2'>
-                <label htmlFor="held" className='text-xs font-semibold'>
-                  Number of periods held
-                </label>
-                <input
-                  type='number'
-                  id='held'
-                  readOnly
-                  className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'
-                  name='held'
-                  value={data.held}
-                  required
-                  onChange={handleOnChange}
-                />
+                <p htmlFor="held" className='text-xs font-semibold'>Number of periods held</p>
+                <p className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.held}</p>
               </div>
 
               <div className='bg-black border border-[#222528] p-1.5 rounded'>
-                <div className='text-center text-xs mb-1 font-bold'>Today attendance status</div>
+                <div className='text-center text-xs mb-2 font-bold'>Today attendance status</div>
                 <div className='flex gap-2 items-center flex-wrap'>
                   {todayPeriodsPosted?.map((item, index) => (
                     item.message ? (
@@ -689,20 +636,21 @@ const Home = () => {
               </div>
 
               <div className='flex items-center justify-evenly gap-2'>
+
                 <button
                   type='button'
-                  onClick={fetchAttendance}
+                  onClick={() => {
+                    (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance();
+                  }}
                   className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
                   disabled={loading || loading2}
                 >
-                  {loading && (
-                    <span className="absolute left-0 top-0 h-full w-full bg-gray-600 animate-pulse opacity-90"></span>
-                  )}
+
                   <span className={`relative ${loading ? "" : ""}`}>
                     {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
                       ? "Login to fetch"
                       : loading
-                        ? "Fetching..."
+                        ? <RiderLoading />
                         : (
                           <div className='flex flex-col items-center justify-center'>
                             <p>Fetch Attendance</p>
@@ -715,18 +663,17 @@ const Home = () => {
 
                 <button
                   type='button'
-                  onClick={fetchAttendance2}
+                  onClick={() => {
+                    (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance2();
+                  }}
                   className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
                   disabled={loading2 || loading}
                 >
-                  {loading2 && (
-                    <span className="absolute left-0 top-0 h-full w-full bg-gray-600 animate-pulse opacity-90"></span>
-                  )}
                   <span className={`relative ${loading2 ? "" : ""}`}>
                     {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
                       ? "Login to fetch"
                       : loading2
-                        ? "Fetching..."
+                        ? <RiderLoading />
                         : (
                           <div className='flex flex-col items-center justify-center'>
                             <p>Fetch Attendance</p>
@@ -736,6 +683,7 @@ const Home = () => {
                     }
                   </span>
                 </button>
+
               </div>
 
               <div>
@@ -743,27 +691,24 @@ const Home = () => {
                 {timer != 0 && (
                   <div className='flex justify-end items-center gap-1'>
                     <p className='font-bold text-2xs px-1'>Response time: </p>
-                    <p className='text-sky-400 font-extrabold'>{timer} sec</p>
-                    {timer < 6 && <ImPower className='text-sky-400' size={13} />}
+                    <p className='text-[#03ff81] font-extrabold'>{timer} sec</p>
+                    {timer < 6 && <ImPower className='text-[#03ff81]' size={13} />}
                   </div>
                 )}
               </div>
 
               <div className='border border-[#222528] p-1 py-2 rounded-md'>
-                <h1 className='text-center text-sm font-bold mb-3'>Select period to bunk today</h1>
+
+                <h1 className='text-center text-xs font-bold mb-3'>Select period to bunk today</h1>
                 <div className='flex justify-evenly flex-wrap'>
                   {emptyArray.map((_, index) => {
                     const isSelected = selectedPeriods.includes(index)
                     const isDisabled = cnt >= index + 1
                     return (
                       <button
-                        type='button'
-                        key={index}
-                        disabled={isDisabled || loading}
+                        type='button' key={index} disabled={isDisabled || loading}
                         onClick={() => {
-                          handleTempClick(index)
-                          setShowHolidayCalendar(false)
-                          setShowLeaveCalendar(false)
+                          handleTempClick(index); setShowHolidayCalendar(false); setShowLeaveCalendar(false)
                         }}
                         className={`${isSelected ? 'border border-[#222528] bg-red-500' : 'bg-white'} text-black w-6 h-6 rounded flex justify-center items-center font-extrabold text-sm ${isDisabled ? 'opacity-20 cursor-not-allowed' : 'cursor-pointer'}`}
                       >
@@ -772,14 +717,16 @@ const Home = () => {
                     )
                   })}
                 </div>
+
               </div>
+
             </div>
 
             <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
-              <label className='font-bold text-sm flex flex-col py-1 px-2'>
+              <p className='font-bold text-sm flex flex-col py-1 px-2'>
                 Leave dates
                 <span className='text-2xs text-slate-500 font-semibold'>Select dates you wish to put leaves</span>
-              </label>
+              </p>
               <button type='button' onClick={() => setShowLeaveCalendar(!showLeaveCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
                 <BsCalendarDateFill className='text-black rounded' size={30} />
               </button>
@@ -793,17 +740,16 @@ const Home = () => {
                       ? 'bg-red-500 text-white rounded-full'
                       : ''
                   }
-                  minDate={minDate}
-                  maxDate={maxDate}
+                  minDate={minDate} maxDate={maxDate}
                 />
               )}
             </div>
 
             <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
-              <label className='font-semibold text-sm flex flex-col py-1 px-2'>
+              <p className='font-semibold text-sm flex flex-col py-1 px-2'>
                 Holiday dates
                 <span className='text-2xs text-slate-500 font-semibold'>Select dates of public holidays</span>
-              </label>
+              </p>
               <button type='button' onClick={() => setShowHolidayCalendar(!showHolidayCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
                 <BsCalendarDateFill className='text-black rounded' size={30} />
               </button>
@@ -818,29 +764,29 @@ const Home = () => {
                         ? 'bg-green-500 text-white rounded-full'
                         : ''
                     }
-                    minDate={minDate}
-                    maxDate={maxDate}
+                    minDate={minDate} maxDate={maxDate}
                   />
                 </>
               )}
             </div>
 
-            <div className='grid'>
+            <div className='flex justify-center'>
               <button
                 type='button'
                 disabled={!(selectedPeriods.length > 0 || data.leaves.length > 0 || data.holidays.length > 0) || loading}
                 onClick={handleReset}
-                className='cursor-pointer bg-gray-700 rounded-lg text-white py-2 font-extrabold text-sm flex gap-1 items-center justify-center w-fit mx-auto px-20'
+                className='cursor-pointer bg-gray-900 rounded-md text-white py-2 font-extrabold text-sm flex gap-1 items-center justify-center w-full mx-5'
               >
                 Reset
-                <RiRefreshLine className='text-white rounded-md' size={20} />
+                <RiRefreshLine className='text-[#03ff81] rounded-md' size={20} />
               </button>
             </div>
+
           </form>
         </div>
       </div>
 
-      <div className='sm:105 mt-5 rounded-md'>
+      <div className='sm:105 mt-15 rounded-md'>
         <div className='my-5'>
           <h1 className='text-center text-2xl font-bold text-slate-200'>Attendance as per data</h1>
           <p className='text-slate-200 text-center font-bold'>At the end of the day</p>
@@ -870,47 +816,36 @@ const Home = () => {
 
       <div className='flex justify-center mt-4 mb-15'>
         <div className='w-105 text-slate-200 bg-black border border-[#222528] p-2 rounded'>
-          <label className='flex flex-col py-1 px-2'>
+          <p className='flex flex-col py-1 px-2'>
             <div className='font-semibold text-sm'>Check your friend's attendance</div>
             <span className='text-2xs text-slate-500 font-semibold'>login once, use it forever</span>
-          </label>
+          </p>
           <div className='flex items-center justify-around gap-1 mt-2'>
             <div className='flex flex-col gap-3'>
               <input
-                type="text"
-                placeholder='22L31A05K3'
+                type="text" placeholder='22L31A05K3'
                 className='w-40 bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'
-                value={frnd_data.frnd_redgNo}
-                onChange={handleFrndChange}
-                name='frnd_redgNo'
+                value={frnd_data.frnd_redgNo} onChange={handleFrndChange} name='frnd_redgNo'
               />
               <input
-                type="text"
-                placeholder='password'
+                type="text" placeholder='password'
                 className='w-40 bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'
-                value={frnd_data.frnd_password}
-                onChange={handleFrndChange}
-                name='frnd_password'
+                value={frnd_data.frnd_password} onChange={handleFrndChange} name='frnd_password'
               />
             </div>
             <div className='flex flex-col gap-3'>
               <button
                 disabled={loading}
-                className={`${miniloading ? "animate-pulse opacity-40" : ""} bg-green-400 text-black rounded-lg py-1.5 font-extrabold text-sm`}
+                className={`${miniloading ? "animate-pulse opacity-40" : ""} bg-[#03ff81] text-black rounded-lg py-1.5 font-extrabold text-sm`}
                 onClick={fetch_frnd_Attendance}
               >
                 Fetch
               </button>
-              <input
-                type="text"
-                className='w-20 bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500 text-white'
-                value={frndAttendanceData}
-                readOnly
-              />
+              <p className='w-20 bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500 text-white'>{frndAttendanceData}</p>
             </div>
           </div>
           <div className='bg-black border border-[#222528] p-1.5 rounded mt-3'>
-            <div className='text-center text-xs mb-1 font-bold'>Today attendance status</div>
+            <div className='text-center text-xs mb-2 font-bold'>Today attendance status</div>
             <div className='flex gap-2 items-center flex-wrap'>
               {frndPeriods?.map((item, index) => (
                 item.message ? (
@@ -926,6 +861,7 @@ const Home = () => {
           </div>
         </div>
       </div>
+
     </section>
   )
 }

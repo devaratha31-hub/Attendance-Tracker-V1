@@ -83,7 +83,7 @@ const Login = () => {
 
       <div className='top-0 bottom-0 left-0 right-0 flex justify-center items-center h-105'>
 
-        <div className='border border-[#222528] bg-[#0a0a0a] rounded-md w-85'>
+        <div className='border border-[#222528] rounded-md w-85'>
           <form action="" className='grid p-5 rounded-2xl gap-4' onSubmit={handleSubmit}>
             <div className='flex justify-center items-center gap-1'>
               <img src={logo} alt='logo' className='w-8 h-8 rounded-md' />
@@ -128,7 +128,7 @@ const Login = () => {
 
       <div>
         <p className='text-xs my-2 font-semibold text-left text-gray-400 w-full'>Download APK : </p>
-        <div className='border border-[#222528] bg-[#0a0a0a] rounded-md w-85 p-5'>
+        <div className='border border-[#222528]  rounded-md w-85 p-5'>
           <a href="/atapk.apk" className='flex justify-start items-center gap-2'>
             <img src={logo} alt='logo' className='w-5 h-5 rounded' />
             <p className='font-bold text-slate-200'>Attendance Tracker</p>
@@ -138,7 +138,7 @@ const Login = () => {
 
       <Link to={'https://attendance-tracker-womens.vercel.app'}>
         <p className='text-xs mb-2 mt-6 font-semibold text-left text-gray-400 w-full'>VIEW campus website : </p>
-        <div className='border border-[#222528] bg-[#0a0a0a] rounded-md w-85 p-5'>
+        <div className='border border-[#222528]  rounded-md w-85 p-5'>
           <div className='flex justify-start items-center gap-1'>
             <img src={logo} alt='logo' className='w-5 h-5 rounded' />
             <p className='font-bold text-slate-200'>Attendance Tracker - VIEW</p>
@@ -150,7 +150,7 @@ const Login = () => {
 
       <div>
         <p className='text-xs mb-2 mt-6 font-semibold text-left text-gray-400 w-full'>Whatsapp Share : </p>
-        <div className='border border-[#222528] bg-[#0a0a0a] flex justify-center items-center rounded-md w-85 p-5'>
+        <div className='border border-[#222528] flex justify-center items-center rounded-md w-85 p-5'>
           <button onClick={handleWhatsAppShare}
             className='flex justify-center items-center gap-2 bg-gray-900  cursor-pointer rounded py-1.5 w-full'
           >
