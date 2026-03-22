@@ -4,8 +4,7 @@ import { MdCancel } from "react-icons/md";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import axios from 'axios';
 import { FaFilePdf } from "react-icons/fa";
-import { LoaderIcon } from 'lucide-react';
-import LoadingSpinner from './LoadingSpinner';
+import SandLoading from './SandLoading';
 
 const Form = ({ close }) => {
     const [loading, setLoading] = useState(false);
@@ -231,7 +230,7 @@ const Form = ({ close }) => {
                             <div className=' h-30 flex items-center justify-center bg-gray-950 rounded'>
                                 {
                                     loading ? (
-                                        <LoadingSpinner />
+                                        <SandLoading/>
                                     ) : (
 
                                         data?.file ? (

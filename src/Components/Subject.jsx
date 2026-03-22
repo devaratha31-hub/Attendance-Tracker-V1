@@ -3,13 +3,10 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { FaFilePdf } from "react-icons/fa";
 import axios from 'axios'
 import Add from './Add';
-import Navbar from './Navbar';
-import LoadingSpinner from './LoadingSpinner';
 import Search from './Search';
-import { MdEdit } from "react-icons/md";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import Edit from './Edit';
-import Maintainance from './Maintainance';
+import SandLoading from './SandLoading';
 const Subject = () => {
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -87,11 +84,13 @@ const Subject = () => {
                 setShow(true);
                 return;
             }
-            const response = await axios.delete(`https://database-9qqy.onrender.com/pdf/delete`, {data: {
-                id: editPdfId.id,
-                redgNo,
-                password
-            }});
+            const response = await axios.delete(`https://database-9qqy.onrender.com/pdf/delete`, {
+                data: {
+                    id: editPdfId.id,
+                    redgNo,
+                    password
+                }
+            });
             if (response.data.success) {
                 load();
                 setOptions(false);
@@ -106,18 +105,19 @@ const Subject = () => {
     return (
         <section className='bg-black min-h-screen relative'>
             <Search />
-            <Add />
-            <Navbar />
-            <h2 className='text-slate-200 font-extrabold text-center mb-2 text-2xl'>{subject}</h2>
+            <h2 className='text-slate-200 font-extrabold p-4 text-2xl'>{subject} : </h2>
             {
                 loading ? (
-                    <LoadingSpinner size={40} color='emerald' text='Loading...' />
+                    <div className='w-full min-h-screen flex justify-center items-center'>
+                        <SandLoading/>
+                    </div>
                 ) : (
-                    <div className='bg-black text-slate-200 flex flex-wrap justify-evenly gap-2.5 pb-25'>
+                    <div className=' flex flex-wrap justify-evenly gap-2.5 pb-25'>
+                        <Add />
                         {
                             data.map((pdf, index) => {
                                 return (
-                                    <div key={index} className='border-2 border-[#222528] px-2 py-3 h-fit rounded-lg flex flex-col items-center gap-1 w-43' >
+                                    <div key={index} className='border-2 text-slate-200  border-[#222528] px-2 py-3 h-fit rounded-lg flex flex-col items-center gap-1 w-43' >
                                         <div className='w-full flex justify-end' onClick={() => { setEditPdfId((prev) => ({ ...prev, id: pdf._id, Branch: pdf.Branch, Year: pdf.Year, RedgNo: pdf.RedgNo })); setOptions(true) }}>
                                             {
                                                 options ? (

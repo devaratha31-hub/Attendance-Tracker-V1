@@ -39,21 +39,17 @@ const AttendanceStreakCalculator = ({ response }) => {
         }
       });
 
-      // ✅ A-STREAK: continues if at least ONE A exists
       if (aCount > 0) {
         curA += aCount;
         maxA = Math.max(maxA, curA);
-      } else {
-        curA = 0;
       }
+      else curA = 0;
 
-      // ✅ P-STREAK: only if ZERO A exists
       if (aCount === 0) {
         curP += pCount;
         maxP = Math.max(maxP, curP);
-      } else {
-        curP = 0;
-      }
+      } 
+      else curP = 0;
     }
 
     setStats({
@@ -63,15 +59,9 @@ const AttendanceStreakCalculator = ({ response }) => {
   }, [response]);
 
   return (
-    <div className="flex justify-evenly items-center text-sm mb-50 text-slate-200">
-      <div className="rounded-2xl font-bold bg-[#222528] text-white flex flex-col items-center gap-2 justify-center px-4 py-5">
-        <p className="text-center font-extrabold">Present Streak🔥</p>
-        <div className="font-extrabold flex gap-1 items-center"><span className="bg-black  p-1 rounded-md font-extrabold">{stats.max_p_streak_count}periods</span> <span className="bg-slate-300 text-black p-1 rounded-md font-extrabold">{Math.floor(stats.max_p_streak_count / 7)} days</span></div>
-      </div>
-      <div className="rounded-2xl font-bold bg-[#222528] text-white flex flex-col items-center gap-2 justify-center px-4 py-5">
-        <p className="text-center font-extrabold">Absent Streak🔥 </p>
-        <div className="font-extrabold flex gap-1 items-center"><span className="bg-black p-1 rounded-md font-extrabold">{stats.max_a_streak_count}periods</span> <span className="bg-slate-300 text-black p-1 rounded-md font-extrabold">{Math.floor(stats.max_a_streak_count / 7)} days</span></div>
-      </div>
+    <div className="flex flex-col justify-start items-start text-2xs text-gray-500">
+        <p className="text-center font-semibold">Present Streak : <span className="text-white p-1 rounded-md font-extrabold">{stats.max_p_streak_count}periods 🔥</span></p>
+        <p className="text-center font-semibold">Absent Streak : <span className="text-white p-1 rounded-md font-extrabold">{stats.max_a_streak_count}periods 🔥</span></p>
     </div>
   );
 };

@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { RotateCcw, Play } from 'lucide-react';
-import Navbar from './Navbar';
-import LoadingSpinner from './LoadingSpinner';
-
+import SandLoading from './SandLoading';
 const WaterSortPuzzle = () => {
   const [loading, setLoading] = useState(false);
   const TUBE_CAPACITY = 4;
@@ -245,14 +243,15 @@ const WaterSortPuzzle = () => {
       </button>
     </div>
   );
- 
+
 
   return (
     <div className="min-h-screen bg-black text-xs font-bold">
-      <Navbar />
       {
         loading ? (
-          <LoadingSpinner />
+          <div className='w-full min-h-screen flex justify-center items-center'>
+            <SandLoading />
+          </div>
         ) : (
           <div className="max-w-6xl mx-auto flex flex-col items-center px-4 pb-10">
 
@@ -288,8 +287,8 @@ const WaterSortPuzzle = () => {
                 >
                   <div
                     className={`w-16 h-56 border-4 rounded-b-3xl bg-slate-600 bg-opacity-40 relative overflow-hidden ${selectedTube === index
-                        ? 'border-blue-500 shadow-lg animate-pulse'
-                        : 'border-gray-400'
+                      ? 'border-blue-500 shadow-lg animate-pulse'
+                      : 'border-gray-400'
                       }`}
                   >
                     {tube.map((color, colorIndex) => (

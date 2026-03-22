@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { FaRegFaceSadCry } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import Navbar from "./Navbar";
 
 const TimeTable = () => {
 
@@ -54,7 +53,6 @@ const TimeTable = () => {
   if (loading) {
     return (
       <section className="flex justify-center bg-black min-h-screen">
-        <Navbar />
         <div className="fixed top-2 left-0 right-0 p-4 gap-4 bg-black flex flex-col items-center justify-center">
           <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
             <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
@@ -73,7 +71,6 @@ const TimeTable = () => {
   if (!timetable || timetable.length === 0) {
     return (
       <section className="flex justify-center bg-black min-h-screen">
-        <Navbar />
         <div className="mt-24 flex flex-col items-center gap-6 text-slate-200">
           <p className="text-xs font-bold mb-15">No Data Available</p>
           <FaRegFaceSadCry size={80} color="grey" />
@@ -86,10 +83,7 @@ const TimeTable = () => {
 
   return (
     <section className="flex justify-center bg-black min-h-screen">
-      <Navbar />
-
       <div className="bg-black mt-5 p-4 text-slate-200 overflow-y-auto flex flex-col lg:flex-row lg:justify-evenly lg:items-start lg:gap-10">
-
         <div className="flex flex-col">
           <h2 className="text-xl font-bold mb-3">Time Table</h2>
 
@@ -101,10 +95,7 @@ const TimeTable = () => {
                     {headers.map((header, i) => (
                       <th key={i} className={`px-2 py-3 text-center border border-[#222528] ${i === 0 ? "sticky left-0 z-10 bg-black" : ""}`}>
                         {header === "Day of week"
-                          ? "Day"
-                          : header.startsWith("P")
-                            ? header.substring(0, 8)
-                            : "Break"}
+                          ? "Day" : header.startsWith("P") ? header.substring(0, 8) : "Break"}
                       </th>
                     ))}
                   </tr>

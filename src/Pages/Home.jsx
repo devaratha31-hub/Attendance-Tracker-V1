@@ -4,7 +4,6 @@ import Header from '../Components/Header'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import { BsCalendarDateFill } from "react-icons/bs"
-import { showToast } from '../Components/ToastNotification'
 import attendenceCalculator from '../utils/main'
 import { getSundays } from '../utils/utils'
 import { useNavigate } from 'react-router-dom'
@@ -13,7 +12,6 @@ import { getAttendanceTodayArray } from '../utils/attendanceTodayArray'
 import ChartComponent from '../Components/ChartComponent'
 import { RiRefreshLine } from "react-icons/ri"
 import { ImPower } from "react-icons/im"
-import Navbar from '../Components/Navbar'
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
 
@@ -412,8 +410,6 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500, 1)
-      Number(server) === 1 && showToast("Failed to fetch attendance")
-
       const storedData = localStorage.getItem("latestAttendanceData")
       const lastFetchTime = localStorage.getItem("lastFetchTime")
 
@@ -481,8 +477,6 @@ const Home = () => {
 
     } catch (error) {
       sendLog(500, 1)
-      Number(server) === 1 && showToast("Failed to fetch attendance")
-
       const storedData = localStorage.getItem("latestAttendanceData")
       const lastFetchTime = localStorage.getItem("lastFetchTime")
 
@@ -531,7 +525,6 @@ const Home = () => {
       setFrndPeriods(todayData)
 
     } catch (error) {
-      showToast("Failed to fetch frnd attendance")
       return
     } finally {
       setMiniLoading(false)
@@ -582,7 +575,6 @@ const Home = () => {
     <section className='bg-black min-h-screen'>
 
       <Header />
-      <Navbar />
 
       <div className='mt-5 mx-1 flex items-center justify-around'>
 

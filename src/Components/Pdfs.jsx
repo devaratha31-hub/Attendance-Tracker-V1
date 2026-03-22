@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
-import LoadingSpinner from './LoadingSpinner';
 import { FaRegFaceSadCry } from "react-icons/fa6";
-import Navbar from './Navbar'
 import Add from './Add'
 import axios from 'axios';
 import { FaFolder } from "react-icons/fa6";
 import Search from './Search';
+import SandLoading from './SandLoading';
 const Pdfs = () => {
   const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,7 +34,7 @@ const Pdfs = () => {
       const response = await axios.get(api);
       if (response.data.success) {
         const uniqueSubjects = [...new Set(response.data.data.map(pdf => pdf.Subject))];
-        setSubjects(uniqueSubjects);
+        setSubjects(uniqueSubjects.sort());
       }
       sendLog(300);
     } catch (err) {
@@ -46,40 +45,36 @@ const Pdfs = () => {
   }
   return (
     <section className=" bg-black min-h-screen">
-      <Navbar />
-      <Search/>
-      <button onClick={load}>Load</button>
-      <Add />
+      <Search />
       {
         loading ? (
-          <LoadingSpinner/>
+          <div className='w-full min-h-screen flex justify-center items-center'>
+            <SandLoading />
+          </div>
         ) : (
-          <div className='grid grid-cols-3 gap-3 pb-4 bg-black'>
-         {
-          subjects.length > 0 ? (
-            subjects.map(subject => (
-            <div
-              onClick={() => navigate(`/material/${branch}/${year}/${subject}`)}
-              key={subject} className='text-white font-extrabold w-fit px-6  flex flex-col items-center justify-center gap-2 rounded-lg'>
-                <FaFolder size={60} className='text-[#03ff81]' />
-                <p className='text-center text-sm'>
-
-              {subject}
-                </p>
-            </div>
-          ))
-          ) : (
-            <div className='w-full mt-15 flex flex-col items-center justify-center gap-2'>
+          <div className='flex flex-col pb-4 bg-black'>
+            <Add />
+            {subjects.length > 0 ? (
+              subjects.map(subject => (
+                <div
+                  onClick={() => navigate(`/material/${branch}/${year}/${subject}`)}
+                  key={subject}
+                  className='flex items-center gap-3 px-4 py-3 border-b border-[#222528] cursor-pointer hover:bg-[#111111]'
+                >
+                  <FaFolder size={18} className='text-gray-700 shrink-0' />
+                  <p className='text-white text-sm font-semibold'>{subject}</p>
+                </div>
+              ))
+            ) : (
+              <div className='w-full mt-15 flex flex-col items-center justify-center gap-2'>
                 <p className='text-2xs text-slate-200 font-bold text-center'>No Data Available</p>
                 <FaRegFaceSadCry size={50} color='grey' />
               </div>
-          )
-          
-         }
-      </div>
+            )}
+          </div>
         )
       }
-      
+
     </section>
   )
 }
