@@ -528,12 +528,19 @@ const Home = () => {
         }
       })
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      if (result.error) {
+        playSound();
+        sendLog(500, 3, responseTimeSec)
+        return;
+      }
       setFrndAttendanceData(result.total_info?.total_percentage || '')
       localStorage.setItem("frnd_latestAttendanceData", JSON.stringify(result.total_info?.total_percentage))
       const todayData = getAttendanceTodayArray(result)
       setFrndPeriods(todayData)
 
     } catch (error) {
+      playSound();
+      sendLog(500, 3)
       return
     } finally {
       setMiniLoading(false)
