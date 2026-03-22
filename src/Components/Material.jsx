@@ -5,7 +5,7 @@ import Search from './Search';
 
 const Material = () => {
   const navigate = useNavigate();
-  const arr = ["CSE", "ECE", "EEE", "MECH", "CIVL", "IT", "AIDS", "CS-AI", "CS-D", "CS-C", "ECM"];
+  const arr = ["CSE", "ECE", "EEE", "MECH", "CIVL", "IT", "AIDS", "CS-AI", "CS-D", "CS-C", "ECM"].sort();
   return (
     <section className=" bg-black min-h-screen">
       <Search/>

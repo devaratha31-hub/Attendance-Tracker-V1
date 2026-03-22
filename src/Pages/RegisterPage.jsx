@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { FaRegFaceSadCry } from "react-icons/fa6";
-import AttendanceStreakCalculator from './AttendanceStreakCalculator';
+import AttendanceStreakCalculator from '../Components/AttendanceStreakCalculator';
 
 const Table = () => {
   const [loading, setLoading] = useState(false);
@@ -54,10 +54,10 @@ const Table = () => {
 
   return (
     <section className='flex flex-col justify-start bg-black min-h-screen'>
-      <h2 className="text-xl font-bold mb-1 px-5 pt-8 text-white">Attendance Record:</h2>
+      <h2 className="text-xl font-bold mb-1 p-4 text-white">Attendance Record</h2>
 
       {loading ? (
-        <div className="p-4 gap-4 flex flex-col items-center justify-center">
+        <div className="gap-4 flex flex-col items-center justify-center">
           <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
             <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
             <div className="bg-[#222528] rounded-md w-[95%] h-40 animate-pulse"></div>
@@ -74,7 +74,7 @@ const Table = () => {
           <FaRegFaceSadCry size={80} color="grey" />
         </div>
       ) : (
-        <div className='p-2 text-white overflow-y-auto'>
+        <div className='text-white overflow-y-auto'>
           <div className="w-full overflow-x-auto px-4">
             <div className="rounded shadow-lg">
               <AttendanceStreakCalculator response={heatmap} />
@@ -103,11 +103,11 @@ const Table = () => {
                           {row.map((cell, cellIdx) => (
                             <td
                               key={cellIdx}
-                              className={`border border-[#222528] px-3 py-2 font-semibold text-slate-200
+                              className={`border border-[#222528] px-3 py-2 font-semibold 
                                 ${rowBg}
                                 ${cellIdx === 0 ? 'sticky left-0 z-10 w-10 min-w-10 max-w-10' : ''}
                                 ${cellIdx === 1 ? 'sticky left-10 z-10 w-28 min-w-28 max-w-28' : ''}
-                                ${cellIdx >= 2 && cellIdx < row.length - 2 && (cell === 'A' || cell.includes('A')) ? 'text-pink-400' : ''}
+                                ${cellIdx >= 2 && cellIdx < row.length - 2 && (cell === 'A' || cell.includes('A')) ? 'text-red-300' : 'text-slate-200'}
                               `}
                             >
                               {cell}

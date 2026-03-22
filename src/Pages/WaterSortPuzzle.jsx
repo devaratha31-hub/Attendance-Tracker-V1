@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { RotateCcw, Play } from 'lucide-react';
-import SandLoading from './SandLoading';
+import SandLoading from '../Components/SandLoading';
 const WaterSortPuzzle = () => {
   const [loading, setLoading] = useState(false);
   const TUBE_CAPACITY = 4;

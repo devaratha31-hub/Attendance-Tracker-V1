@@ -181,7 +181,7 @@ const SubjectWiseComponent = () => {
 
   if (loading) {
     return (
-      <div className="bg-black min-h-screen p-4 gap-4 flex flex-col items-center justify-center">
+      <div className="bg-black min-h-screen pt-8 p-4 gap-4 flex flex-col items-center">
           <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
             <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
             <div className="bg-[#222528] rounded-md w-[95%] h-40 animate-pulse"></div>
@@ -197,7 +197,7 @@ const SubjectWiseComponent = () => {
 
   return (
     <section className="flex flex-col bg-black min-h-screen text-slate-200">
-      <div className="mt-10 p-4">
+      <div className="mt-2 p-4">
         {!hasData ? (
           <div className="mt-20 flex flex-col items-center gap-6">
             <p className="text-xs font-bold">No Data Available</p>
@@ -218,7 +218,7 @@ const SubjectWiseComponent = () => {
                 <h2 className="text-xl font-bold mb-4">Academic Marks : </h2>
 
                 <div className="border border-[#222528] rounded p-4 mb-6 flex flex-wrap gap-4 text-xs font-bold justify-center">
-                  <span className="text-slate-400">CGPA: <span className="text-white text-lg">{performancePast.cgpa}</span></span>
+                  <span className="text-slate-400">CGPA: <span className="text-white">{performancePast.cgpa}</span></span>
                   <span className="text-slate-400">Credits: <span className="text-white">{performancePast.credits}</span></span>
                   <span className="text-slate-400">Percentage: <span className="text-white">{performancePast.percentage !== 'NA' ? `${performancePast.percentage}%` : 'NA'}</span></span>
                 </div>

@@ -45,9 +45,10 @@ const TimeTable = () => {
   }, []);
 
   const today = new Date().toLocaleDateString("en-US", { weekday: "short" });
-  const todayRow = timetable?.slice(1).find((row, index) => {
-    return index !== 0 && row[0] === today;
-  });
+  const todayRow = timetable?.slice(1).find((row) => {
+  const day = row[0].replace(/"/g, "").trim();
+  return day === today;
+});
   const todayData = todayRow ? todayRow.slice(1).filter((item) => item && item !== "-") : [];
 
   if (loading) {
@@ -82,8 +83,8 @@ const TimeTable = () => {
   const headers = timetable[0];
 
   return (
-    <section className="flex justify-center bg-black min-h-screen">
-      <div className="bg-black mt-5 p-4 text-slate-200 overflow-y-auto flex flex-col lg:flex-row lg:justify-evenly lg:items-start lg:gap-10">
+    <section className="flex justify-center bg-black min-h-screen pb-15">
+      <div className="bg-black p-4 text-slate-200 overflow-y-auto flex flex-col lg:flex-row lg:justify-evenly lg:items-start lg:gap-10">
         <div className="flex flex-col">
           <h2 className="text-xl font-bold mb-3">Time Table</h2>
 
@@ -104,7 +105,7 @@ const TimeTable = () => {
                   {timetable.slice(1).map((row, r) => (
                     <tr key={r} className={r % 2 === 0 ? "bg-[#0d0d0d]" : "bg-[#111111]"}>
                       {row.map((cell, c) => (
-                        <td key={c} className={`px-3 py-3 border border-[#222528] ${c === 0 ? "sticky left-0 z-10 " + (r % 2 === 0 ? "bg-[#0d0d0d]" : "bg-[#111111]") : ""}`}>
+                        <td key={c} className={`px-3 py-3 border border-[#222528] ${c === 0 ? "sticky left-0 z-10 " + (r % 2 === 0 ? "bg-[#0d0d0d]" : "bg-[#111111]") : ""} ${cell == today ? "text-red-300" : ""}`}>
                           {cell || "-"}
                         </td>
                       ))}
@@ -140,7 +141,7 @@ const TimeTable = () => {
                             {periodLabel.substring(0, 8)}
                             {timing && <span className="text-slate-400 font-semibold"> · {timing}</span>}
                           </td>
-                          <td className="px-3 py-3 border border-[#222528] text-pink-300 font-extrabold">
+                          <td className="px-3 py-3 border border-[#222528] text-red-300 font-extrabold">
                             {cell}
                           </td>
                         </tr>
@@ -174,7 +175,7 @@ const TimeTable = () => {
                       const [code, subject, faculty] = row;
                       return (
                         <tr key={i} className={i % 2 === 0 ? "bg-[#0d0d0d]" : "bg-[#111111]"}>
-                          <td className="px-3 py-3 border border-[#222528] text-center text-slate-200 font-extrabold">
+                          <td className="px-3 py-3 border border-[#222528] text-center text-red-300 font-extrabold">
                             {code}
                           </td>
                           <td className="px-3 py-3 border border-[#222528] text-slate-300 font-semibold">

@@ -13,7 +13,7 @@ const Form = ({ close }) => {
     const year = params.year;
     const subject = params.subject;
     
-    const allBranches = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVL', 'IT', 'AIDS', 'CS-AI', 'CS-D', 'CS-C', 'ECM'];
+    const allBranches = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVL', 'IT', 'AIDS', 'CS-AI', 'CS-D', 'CS-C', 'ECM'].sort();
     
     const [data, setData] = useState({
         branch: branch ? [branch] : [],

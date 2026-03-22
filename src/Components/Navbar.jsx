@@ -27,7 +27,7 @@ const Navbar = () => {
                 <IoBookSharp size={20} className='text-[#03ff81]' />
                 <p className='text-slate-200'>Material</p>
             </button>
-             <button className=" h-full w-full  flex flex-col items-center justify-center gap-1" onClick={() => navigate('/subjectwise')}>
+             <button className=" h-full w-full  flex flex-col items-center justify-center gap-1" onClick={() => navigate('/fees_and_marks')}>
                 <ImBooks size={20} className='text-[#03ff81]' />
                 <p className='text-slate-200 text-nowrap'>Fees & Marks</p>
             </button>

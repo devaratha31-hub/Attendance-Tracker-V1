@@ -14,6 +14,7 @@ import { RiRefreshLine } from "react-icons/ri"
 import { ImPower } from "react-icons/im"
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
+import FaSound from '../assets/audio.mp3'
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
 
@@ -366,6 +367,11 @@ const Home = () => {
     }
   }
 
+  const playSound = () => {
+    const audio = new Audio(FaSound);
+    audio.play();
+  };
+
   const fetchAttendance1 = async () => {
     try {
       setLoading(true)
@@ -381,9 +387,9 @@ const Home = () => {
       const endTime = performance.now()
       const responseTimeSec = Math.round(endTime - startTime) / 1000
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
-      console.log(result)
       setTimer(responseTimeSec)
       if (result.error) {
+        playSound();
         sendLog(500, 1, responseTimeSec)
         return;
       }
@@ -409,6 +415,7 @@ const Home = () => {
       setTodayPeriodsPosted(todayData)
 
     } catch (error) {
+      playSound();
       sendLog(500, 1)
       const storedData = localStorage.getItem("latestAttendanceData")
       const lastFetchTime = localStorage.getItem("lastFetchTime")
@@ -451,6 +458,7 @@ const Home = () => {
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       setTimer(responseTimeSec)
       if (result.error) {
+        playSound();
         sendLog(500, 2, responseTimeSec)
         return;
       }
@@ -476,6 +484,7 @@ const Home = () => {
       setTodayPeriodsPosted(todayData)
 
     } catch (error) {
+      playSound();
       sendLog(500, 1)
       const storedData = localStorage.getItem("latestAttendanceData")
       const lastFetchTime = localStorage.getItem("lastFetchTime")
@@ -822,8 +831,8 @@ const Home = () => {
 
         <div className='sm:105 rounded-md'>
           <div className='my-5'>
-            <h1 className=' text-2xl font-bold text-slate-200'>Attendance as per data</h1>
-            <p className='text-slate-200 font-bold'>At the end of the day</p>
+            <h1 className='text-2xl font-bold text-slate-200 text-center'>Attendance as per data</h1>
+            <p className='text-slate-200 font-bold text-center'>At the end of the day</p>
           </div>
 
           <div className='flex flex-col items-center justify-center gap-2'>

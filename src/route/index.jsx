@@ -2,17 +2,15 @@ import { createBrowserRouter } from "react-router-dom";
 import React from "react";
 import Login from "../Pages/Login";
 import Home from "../Pages/Home";
-import TimeTable from "../Components/TimeTable";
-import Table from "../Components/Table";
-import SubjectWiseComponent from "../Components/SubjectWiseComponent";
-
+import TimeTable from "../Pages/TimeTable";
+import RegisterPage from "../Pages/RegisterPage";
+import FeesAndMarks from "../Pages/FeesAndMarks";
 import App from "../App";
 import Material from "../Components/Material";
 import Year from "../Components/Year";
 import Pdfs from "../Components/Pdfs";
-import Form from "../Components/Form";
 import Subject from "../Components/Subject";
-import WaterSortPuzzle from "../Components/WaterSortPuzzle";
+import WaterSortPuzzle from "../Pages/WaterSortPuzzle";
 import SearchPage from "../Pages/SearchPage";
 
 
@@ -35,11 +33,11 @@ const router = createBrowserRouter([
       },
       {
         path: "register",
-        element: <Table />,
+        element: <RegisterPage/>
       },
       {
-        path: "subjectwise",
-        element: <SubjectWiseComponent />,
+        path: "fees_and_marks",
+        element: <FeesAndMarks />,
       },
       {
         path : "material",

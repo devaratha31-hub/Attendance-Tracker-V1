@@ -60,8 +60,8 @@ const AttendanceStreakCalculator = ({ response }) => {
 
   return (
     <div className="flex flex-col justify-start items-start text-2xs text-gray-500">
-        <p className="text-center font-semibold">Present Streak : <span className="text-white p-1 rounded-md font-extrabold">{stats.max_p_streak_count}periods 🔥</span></p>
-        <p className="text-center font-semibold">Absent Streak : <span className="text-white p-1 rounded-md font-extrabold">{stats.max_a_streak_count}periods 🔥</span></p>
+        <p className="text-center font-semibold">Present Streak : <span className="text-white p-1 rounded-md font-semibold">{stats.max_p_streak_count}  periods 🔥</span></p>
+        <p className="text-center font-semibold">Absent Streak : <span className="text-white p-1 rounded-md font-semibold">{stats.max_a_streak_count}  periods 🔥</span></p>
     </div>
   );
 };
