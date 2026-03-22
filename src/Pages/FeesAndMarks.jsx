@@ -75,7 +75,7 @@ const SubjectWiseComponent = () => {
         <tr key={`yr-${year}`}>
           <td
             colSpan={11}
-            className="text-green-400 font-semibold text-xs px-3 py-2 border border-[#222528] uppercase"
+            className="text-green-300 font-semibold text-xs px-3 py-2 border border-[#222528] uppercase"
           >
             {year}
           </td>
@@ -106,12 +106,12 @@ const SubjectWiseComponent = () => {
                   <td rowSpan={rowSpan} className="border border-[#222528] px-3 py-2 text-xs text-slate-300 text-right align-middle whitespace-nowrap">{fmt(item.payable)}</td>
                 </>
               )}
-              <td className="border border-[#222528] px-3 py-2 text-xs text-right text-green-400 font-extrabold whitespace-nowrap">{isValid(pay?.paid) ? fmt(pay.paid) : "—"}</td>
+              <td className="border border-[#222528] px-3 py-2 text-xs text-right text-green-300 font-extrabold whitespace-nowrap">{isValid(pay?.paid) ? fmt(pay.paid) : "—"}</td>
               <td className="border border-[#222528] px-3 py-2 text-xs text-slate-500 whitespace-nowrap">{isValid(pay?.rec_no) ? pay.rec_no : "—"}</td>
               <td className="border border-[#222528] px-3 py-2 text-xs text-slate-500 whitespace-nowrap">{isValid(pay?.rec_date) ? pay.rec_date : "—"}</td>
               {pi === 0 && (
                 <>
-                  <td rowSpan={rowSpan} className={`border border-[#222528] px-3 py-2 text-xs text-right align-middle font-extrabold ${due > 0 ? "text-red-400" : "text-white"}`}>{due > 0 ? fmt(due) : "0"}</td>
+                  <td rowSpan={rowSpan} className={`border border-[#222528] px-3 py-2 text-xs text-right align-middle font-extrabold ${due > 0 ? "text-red-300" : "text-white"}`}>{due > 0 ? fmt(due) : "0"}</td>
                   <td rowSpan={rowSpan} className="border border-[#222528] px-3 py-2 text-xs text-right align-middle text-slate-400">—</td>
                   <td rowSpan={rowSpan} className="border border-[#222528] px-3 py-2 text-xs text-right align-middle text-slate-400">—</td>
                 </>
@@ -125,11 +125,11 @@ const SubjectWiseComponent = () => {
       if (yt) {
         rows.push(
           <tr key={`yt-${year}`} className="bg-[#0d0d0d]">
-            <td colSpan={4} className="border border-[#222528] px-3 py-2 text-xs font-semibold text-green-400 text-right uppercase">{year} totals</td>
+            <td colSpan={4} className="border border-[#222528] px-3 py-2 text-xs font-semibold text-green-300 text-right uppercase">{year} totals</td>
             <td className="border border-[#222528] px-3 py-2 text-xs text-right font-semibold text-slate-300">{fmt(yt.payable)}</td>
-            <td className="border border-[#222528] px-3 py-2 text-xs text-right font-semibold text-green-400">{fmt(yt.paid)}</td>
+            <td className="border border-[#222528] px-3 py-2 text-xs text-right font-semibold text-green-300">{fmt(yt.paid)}</td>
             <td colSpan={2} className="border border-[#222528]" />
-            <td className={`border border-[#222528] px-3 py-2 text-xs text-right font-semibold ${yt.due > 0 ? "text-red-400" : "text-white"} `}>{Number(yt.due) > 0 ? fmt(yt.due) : "0"}</td>
+            <td className={`border border-[#222528] px-3 py-2 text-xs text-right font-extrabold ${yt.due > 0 ? "text-red-300" : "text-white"} `}>{Number(yt.due) > 0 ? fmt(yt.due) : "0"}</td>
             <td className="border border-[#222528] px-3 py-2 text-xs text-right text-slate-400">{fmt(yt.excess_paid)}</td>
             <td className="border border-[#222528] px-3 py-2 text-xs text-right text-slate-400">{fmt(yt.refund)}</td>
           </tr>
@@ -141,15 +141,15 @@ const SubjectWiseComponent = () => {
     if (gt) {
       rows.push(
         <tr key="grand-total" className="bg-[#111111]">
-          <td colSpan={2} className="border border-[#222528] px-3 py-2 text-xs font-bold text-yellow-400 text-right uppercase">Grand total</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-yellow-400">{fmt(gt.fee_amount)}</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-yellow-400">{fmt(gt.concession)}</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-yellow-400">{fmt(gt.payable)}</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-green-400">{fmt(gt.paid)}</td>
+          <td colSpan={2} className="border border-[#222528] px-3 py-2 text-xs font-bold text-white text-right uppercase">Grand total</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-white">{fmt(gt.fee_amount)}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-white">{fmt(gt.concession)}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-white">{fmt(gt.payable)}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-green-300">{fmt(gt.paid)}</td>
           <td colSpan={2} className="border border-[#222528]" />
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-red-400">{Number(gt.due) > 0 ? fmt(gt.due) : "0"}</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-yellow-400">{fmt(gt.excess_paid)}</td>
-          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-yellow-400">{fmt(gt.refund)}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-extrabold text-red-300">{Number(gt.due) > 0 ? fmt(gt.due) : "0"}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-white">{fmt(gt.excess_paid)}</td>
+          <td className="border border-[#222528] px-3 py-2 text-xs text-right font-bold text-white">{fmt(gt.refund)}</td>
         </tr>
       );
 
@@ -157,7 +157,7 @@ const SubjectWiseComponent = () => {
         rows.push(
           <tr key="balance" className="bg-[#0d0d0d]">
             <td className="border border-[#222528] px-3 py-2 text-xs text-slate-400">Balance</td>
-            <td colSpan={10} className="border border-[#222528] px-3 py-2 text-xs text-slate-200 font-semibold text-right">{feeDetails.balance_in_words}</td>
+            <td colSpan={10} className="border border-[#222528] px-3 py-2 text-xs text-white font-semibold text-right">{feeDetails.balance_in_words}</td>
           </tr>
         );
       }
@@ -208,18 +208,17 @@ const SubjectWiseComponent = () => {
 
             {feeDetails && (
               <div>
-                <h2 className="text-xl font-bold mb-4">Fee Details : </h2>
+                <h2 className="text-xl font-bold mb-4">Fee Details </h2>
                 {renderFeeTable()}
               </div>
             )}
 
             {performancePast && (
               <div>
-                <h2 className="text-xl font-bold mb-4">Academic Marks : </h2>
+                <h2 className="text-xl font-bold mb-4">Academic Marks</h2>
 
                 <div className="border border-[#222528] rounded p-4 mb-6 flex flex-wrap gap-4 text-xs font-bold justify-center">
                   <span className="text-slate-400">CGPA: <span className="text-white">{performancePast.cgpa}</span></span>
-                  <span className="text-slate-400">Credits: <span className="text-white">{performancePast.credits}</span></span>
                   <span className="text-slate-400">Percentage: <span className="text-white">{performancePast.percentage !== 'NA' ? `${performancePast.percentage}%` : 'NA'}</span></span>
                 </div>
 
@@ -227,7 +226,7 @@ const SubjectWiseComponent = () => {
                   <div key={idx} className="mb-6">
                     <div className="flex justify-between items-center mb-2">
                       <h3 className="text-sm font-bold ">{sem.semester}</h3>
-                      <span className="text-xs font-bold text-yellow-400">SGPA: {sem.sgpa || 'NA'} &nbsp;|&nbsp; Credits: {sem.credits || 'NA'}</span>
+                      <span className="text-xs font-bold text-white">SGPA: {sem.sgpa || 'NA'} &nbsp;|&nbsp; Credits: {sem.credits || 'NA'}</span>
                     </div>
                     <div className="overflow-x-auto">
                       <table className="w-full border-collapse text-xs font-semibold">
@@ -242,7 +241,7 @@ const SubjectWiseComponent = () => {
                           {Object.entries(sem.subjects).map(([subj, val], sIdx) => (
                             <tr key={sIdx} className={sIdx % 2 === 0 ? "bg-[#0d0d0d]" : "bg-[#111111]"}>
                               <td className="border border-[#222528] px-3 py-2 text-green-300 font-bold">{subj}</td>
-                              <td className={`border border-[#222528] px-3 py-2 text-center font-bold ${val.grade === 'F' ? 'text-red-400' : 'text-slate-200'}`}>{val.grade}</td>
+                              <td className={`border border-[#222528] px-3 py-2 text-center font-bold ${val.grade === 'F' ? 'text-red-300' : 'text-slate-200'}`}>{val.grade}</td>
                               <td className="border border-[#222528] px-3 py-2 text-center">{val.credits || '-'}</td>
                             </tr>
                           ))}
