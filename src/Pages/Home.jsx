@@ -15,6 +15,7 @@ import { RiRefreshLine } from "react-icons/ri"
 import { ImPower } from "react-icons/im"
 import Navbar from '../Components/Navbar'
 import RiderLoading from '../Components/RiderLoading'
+import SandLoading from '../Components/SandLoading'
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
 
@@ -94,7 +95,7 @@ const SwipeableAttendanceItem = ({
       {index === 0 && (
         <div className='flex flex-col justify-center items-center gap-1'>
           <div className='text-slate-200 rounded flex justify-center gap-5 mb-1'>
-            <div className='flex items-center gap-4'>
+            <div className='flex justify-between gap-4 items-center w-full'>
               <div className='flex gap-0.5'>
                 <p className='w-4 h-4 rounded bg-green-400'></p>
                 <p className='bg-lime-400 text-black rounded px-1 font-extrabold text-xs'>-periods can skip</p>
@@ -106,7 +107,7 @@ const SwipeableAttendanceItem = ({
             </div>
           </div>
 
-          <p className='text-xs text-black bg-white rounded p-0.5 font-bold animate-pulse text-center mb-2'>Swipe right for Leave | Swipe left for Holiday</p>
+          <p className='text-xs text-black bg-white w-full rounded p-0.5 font-bold animate-pulse text-center mb-2'>Swipe right for Leave | Swipe left for Holiday</p>
 
           <p className='mt-4 text-gray-400 w-fit text-xs font-extrabold rounded p-1'>Present Attendance</p>
 
@@ -367,14 +368,14 @@ const Home = () => {
     }
   }
 
-  const fetchAttendance = async () => {
+  const fetchAttendance1 = async () => {
     try {
       setLoading(true)
       setState(false)
       const startTime = performance.now()
       const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
       const response = await axios.get(api, {
-        params : {
+        params: {
           student_id: redgNo,
           password: password
         }
@@ -444,7 +445,7 @@ const Home = () => {
       const startTime = performance.now()
       const api = `${import.meta.env.VITE_RENDER_MAIN_API}/attendance`
       const response = await axios.get(api, {
-        params : {
+        params: {
           student_id: redgNo,
           password: password
         }
@@ -548,7 +549,7 @@ const Home = () => {
   useEffect(() => {
     fetchServer()
     setSelectedPeriods([])
-    if (getState()) fetchAttendance()
+    if (getState()) fetchAttendance1()
 
     const cached = localStorage.getItem("latestAttendanceData")
     const parsedData = cached ? JSON.parse(cached) : null
@@ -585,254 +586,276 @@ const Home = () => {
 
       <div className='mt-5 mx-1 flex items-center justify-around'>
 
-        <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm`}>
-          {totalPercentage >= 75 ? (
-            <div className='flex flex-col text-black font-extrabold items-center justify-center'>
-              <div className='px-1 font-extrabold'>Periods can skip</div>
-              <div className="flex flex-row w-full items-center justify-center">
-                <div className='text-6xl mt-6'>{hoursCanSkip}</div>
-                <ImPower />
-              </div>
-              <div className='mt-4 flex gap-1'>
-                <p className='bg-green-500 text-black rounded-md p-1'>{Math.floor(hoursCanSkip / 7)} days</p>
-                <p className='bg-black text-green-500 rounded-md p-1'>{hoursCanSkip % 7} periods</p>
-              </div>
-            </div>
-          ) : (
-            <div className='flex flex-col text-black font-bold items-center justify-center'>
-              <div className='px-1 font-extrabold'>Periods to attend</div>
-              <div className="flex flex-row w-full items-center justify-center">
-                <div className='text-6xl mt-6 text-black'>{hoursNeeded}</div>
-              </div>
-              <div className='mt-4 flex gap-1'>
-                <p className='bg-red-500 rounded-md p-1'>{Math.floor(hoursNeeded / 7)} days</p>
-                <p className='bg-black text-red-500 rounded-md p-1'>{hoursNeeded % 7} periods</p>
-              </div>
-            </div>
-          )}
+        <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm flex justify-center items-center`}>
+          {
+            (loading || loading2) ? (
+              <SandLoading />
+            ) : (
+              totalPercentage >= 75 ? (
+                <div className='flex flex-col text-black font-extrabold items-center justify-center'>
+                  <div className='px-1 font-extrabold'>Periods can skip</div>
+                  <div className="flex flex-row w-full items-center justify-center">
+                    <div className='text-6xl mt-6'>{hoursCanSkip}</div>
+                    <ImPower />
+                  </div>
+                  <div className='mt-4 flex gap-1'>
+                    <p className='bg-green-500 text-black rounded-md p-1'>{Math.floor(hoursCanSkip / 7)} days</p>
+                    <p className='bg-black text-green-500 rounded-md p-1'>{hoursCanSkip % 7} periods</p>
+                  </div>
+                </div>
+              ) : (
+                <div className='flex flex-col text-black font-bold items-center justify-center'>
+                  <div className='px-1 font-extrabold'>Periods to attend</div>
+                  <div className="flex flex-row w-full items-center justify-center">
+                    <div className='text-6xl mt-6 text-black'>{hoursNeeded}</div>
+                  </div>
+                  <div className='mt-4 flex gap-1'>
+                    <p className='bg-red-500 rounded-md p-1'>{Math.floor(hoursNeeded / 7)} days</p>
+                    <p className='bg-black text-red-500 rounded-md p-1'>{hoursNeeded % 7} periods</p>
+                  </div>
+                </div>
+              )
+            )
+          }
+
         </div>
 
-        <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center text-[#e6fdff]'>
-          <div className='rounded-2xl px-1 text-slate-100'>Present attendance</div>
-          <div>
-            {data.total_percentage
-              ? <ChartComponent progress={parseFloat(data.total_percentage)} />
-              : <ChartComponent progress={parseFloat(JSON.parse(localStorage.getItem("latestAttendanceData"))?.total_info?.total_percentage) || 0} />
-            }
-          </div>
+        <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center '>
+          {
+            (loading || loading2) ? (
+              <SandLoading />
+            ) : (
+              <div className='flex-col justify-center items-center'>
+                <div className='rounded-2xl px-1 text-slate-100'>Present attendance</div>
+                {
+                  data.total_percentage
+                    ? <ChartComponent progress={parseFloat(data.total_percentage)} />
+                    : <ChartComponent progress={parseFloat(JSON.parse(localStorage.getItem("latestAttendanceData"))?.total_info?.total_percentage) || 0} />
+                }
+              </div>
+            )
+          }
         </div>
 
       </div>
 
-      <div className='top-0 bottom-0 left-0 right-0 flex justify-center mt-3'>
-        <div className='w-105 text-slate-200'>
-          <form className='grid gap-5'>
-            <div className='grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
-              <p className='font-bold flex gap-2 items-center justify-center'>Hi, {localStorage.getItem("redgNo")}</p>
+      <div className='bg-[#222528] lg:w-full lg:h-[1px] lg:my-5'></div>
 
-              <div className='grid grid-cols-2 gap-2'>
-                <p className='text-xs font-semibold'>Number of periods attended</p>
-                <p id='present' className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.present}</p>
-              </div>
+      <div className='flex flex-col lg:flex-row lg:justify-evenly lg:items-start'>
 
-              <div className='grid grid-cols-2 gap-2'>
-                <p htmlFor="held" className='text-xs font-semibold'>Number of periods held</p>
-                <p className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.held}</p>
-              </div>
+        <div className='top-0 bottom-0 left-0 right-0 flex justify-center mt-3'>
+          <div className='w-105 text-slate-200'>
+            <form className='grid gap-5'>
+              <div className='grid p-5 gap-5 rounded-md border border-[#222528] text-slate-200'>
+                <p className='font-bold flex gap-2 items-center justify-center'>Hi, {localStorage.getItem("redgNo")}</p>
 
-              <div className='bg-black border border-[#222528] p-1.5 rounded'>
-                <div className='text-center text-xs mb-2 font-bold'>Today attendance status</div>
-                <div className='flex gap-2 items-center flex-wrap'>
-                  {todayPeriodsPosted?.map((item, index) => (
-                    item.message ? (
-                      <p key={index} className='text-xs text-center'>{item.message}</p>
-                    ) : (
-                      <div key={index} className={`${item.attendance_today?.trim().toUpperCase().includes("A") ? 'bg-red-500' : 'bg-[#03ff81]'} text-black rounded flex gap-1 font-extrabold px-1 text-sm`}>
-                        <span>{item.subject}:</span>
-                        <span>{item.attendance_today}</span>
-                      </div>
-                    )
-                  ))}
+                <div className='grid grid-cols-2 gap-2'>
+                  <p className='text-xs font-semibold'>Number of periods attended</p>
+                  <p id='present' className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.present}</p>
                 </div>
-              </div>
 
-              <div className='flex items-center justify-evenly gap-2'>
+                <div className='grid grid-cols-2 gap-2'>
+                  <p htmlFor="held" className='text-xs font-semibold'>Number of periods held</p>
+                  <p className='bg-black border border-[#222528] font-bold rounded px-2 py-1 text-sm text-center focus:outline-none focus:ring-0 focus:border-emerald-500'>{data.held}</p>
+                </div>
 
-                <button
-                  type='button'
-                  onClick={() => {
-                    (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance();
-                  }}
-                  className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
-                  disabled={loading || loading2}
-                >
-
-                  <span className={`relative ${loading ? "" : ""}`}>
-                    {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
-                      ? "Login to fetch"
-                      : loading
-                        ? <RiderLoading />
-                        : (
-                          <div className='flex flex-col items-center justify-center'>
-                            <p>Fetch Attendance</p>
-                            <p className='text-2xs text-slate-800'>Fastest Server</p>
-                          </div>
-                        )
-                    }
-                  </span>
-                </button>
-
-                <button
-                  type='button'
-                  onClick={() => {
-                    (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance2();
-                  }}
-                  className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
-                  disabled={loading2 || loading}
-                >
-                  <span className={`relative ${loading2 ? "" : ""}`}>
-                    {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
-                      ? "Login to fetch"
-                      : loading2
-                        ? <RiderLoading />
-                        : (
-                          <div className='flex flex-col items-center justify-center'>
-                            <p>Fetch Attendance</p>
-                            <p className='text-2xs text-slate-800'>Flexible Server</p>
-                          </div>
-                        )
-                    }
-                  </span>
-                </button>
-
-              </div>
-
-              <div>
-                <p className='text-xs font-bold w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
-                {timer != 0 && (
-                  <div className='flex justify-end items-center gap-1'>
-                    <p className='font-bold text-2xs px-1'>Response time: </p>
-                    <p className='text-[#03ff81] font-extrabold'>{timer} sec</p>
-                    {timer < 6 && <ImPower className='text-[#03ff81]' size={13} />}
+                <div className='bg-black border border-[#222528] p-1.5 rounded'>
+                  <div className='text-center text-xs mb-2 font-bold'>Today attendance status</div>
+                  <div className='flex gap-2 items-center flex-wrap'>
+                    {todayPeriodsPosted?.map((item, index) => (
+                      item.message ? (
+                        <p key={index} className='text-xs text-center'>{item.message}</p>
+                      ) : (
+                        <div key={index} className={`${item.attendance_today?.trim().toUpperCase().includes("A") ? 'bg-red-500' : 'bg-[#03ff81]'} text-black rounded flex gap-1 font-extrabold px-1 text-sm`}>
+                          <span>{item.subject}:</span>
+                          <span>{item.attendance_today}</span>
+                        </div>
+                      )
+                    ))}
                   </div>
-                )}
-              </div>
+                </div>
 
-              <div className='border border-[#222528] p-1 py-2 rounded-md'>
+                <div className='flex items-center justify-evenly gap-2'>
 
-                <h1 className='text-center text-xs font-bold mb-3'>Select period to bunk today</h1>
-                <div className='flex justify-evenly flex-wrap'>
-                  {emptyArray.map((_, index) => {
-                    const isSelected = selectedPeriods.includes(index)
-                    const isDisabled = cnt >= index + 1
-                    return (
-                      <button
-                        type='button' key={index} disabled={isDisabled || loading}
-                        onClick={() => {
-                          handleTempClick(index); setShowHolidayCalendar(false); setShowLeaveCalendar(false)
-                        }}
-                        className={`${isSelected ? 'border border-[#222528] bg-red-500' : 'bg-white'} text-black w-6 h-6 rounded flex justify-center items-center font-extrabold text-sm ${isDisabled ? 'opacity-20 cursor-not-allowed' : 'cursor-pointer'}`}
-                      >
-                        {index + 1}
-                      </button>
-                    )
-                  })}
+                  <button
+                    type='button'
+                    onClick={() => {
+                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance1();
+                    }}
+                    className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
+                    disabled={loading || loading2}
+                  >
+
+                    <span className={`relative ${loading ? "" : ""}`}>
+                      {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
+                        ? "Login to fetch"
+                        : loading
+                          ? <RiderLoading />
+                          : (
+                            <div className='flex flex-col items-center justify-center'>
+                              <p>Fetch Attendance</p>
+                              <p className='text-2xs text-slate-800'>Fastest Server</p>
+                            </div>
+                          )
+                      }
+                    </span>
+                  </button>
+
+                  <button
+                    type='button'
+                    onClick={() => {
+                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance2();
+                    }}
+                    className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
+                    disabled={loading2 || loading}
+                  >
+                    <span className={`relative ${loading2 ? "" : ""}`}>
+                      {!localStorage.getItem("redgNo") || !localStorage.getItem("password")
+                        ? "Login to fetch"
+                        : loading2
+                          ? <RiderLoading />
+                          : (
+                            <div className='flex flex-col items-center justify-center'>
+                              <p>Fetch Attendance</p>
+                              <p className='text-2xs text-slate-800'>Flexible Server</p>
+                            </div>
+                          )
+                      }
+                    </span>
+                  </button>
+
+                </div>
+
+                <div>
+                  <p className='text-xs font-bold w-fit px-1 rounded text-white'>Last updated: {lastUpdated}</p>
+                  {timer != 0 && (
+                    <div className='flex justify-end items-center gap-1'>
+                      <p className='font-bold text-2xs px-1'>Response time: </p>
+                      <p className='text-[#03ff81] font-extrabold'>{timer} sec</p>
+                      {timer < 6 && <ImPower className='text-[#03ff81]' size={13} />}
+                    </div>
+                  )}
+                </div>
+
+                <div className='border border-[#222528] p-1 py-2 rounded-md'>
+
+                  <h1 className='text-center text-xs font-bold mb-3'>Select period to bunk today</h1>
+                  <div className='flex justify-evenly flex-wrap'>
+                    {emptyArray.map((_, index) => {
+                      const isSelected = selectedPeriods.includes(index)
+                      const isDisabled = cnt >= index + 1
+                      return (
+                        <button
+                          type='button' key={index} disabled={isDisabled || loading}
+                          onClick={() => {
+                            handleTempClick(index); setShowHolidayCalendar(false); setShowLeaveCalendar(false)
+                          }}
+                          className={`${isSelected ? 'border border-[#222528] bg-red-500' : 'bg-white'} text-black w-6 h-6 rounded flex justify-center items-center font-extrabold text-sm ${isDisabled ? 'opacity-20 cursor-not-allowed' : 'cursor-pointer'}`}
+                        >
+                          {index + 1}
+                        </button>
+                      )
+                    })}
+                  </div>
+
                 </div>
 
               </div>
 
-            </div>
-
-            <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
-              <p className='font-bold text-sm flex flex-col py-1 px-2'>
-                Leave dates
-                <span className='text-2xs text-slate-500 font-semibold'>Select dates you wish to put leaves</span>
-              </p>
-              <button type='button' onClick={() => setShowLeaveCalendar(!showLeaveCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
-                <BsCalendarDateFill className='text-black rounded' size={30} />
-              </button>
-              {showLeaveCalendar && (
-                <Calendar
-                  className='text-black'
-                  onClickDay={handleLeaveDayClick}
-                  value={null}
-                  tileClassName={({ date }) =>
-                    data.leaves.some(d => d.toDateString() === date.toDateString())
-                      ? 'bg-red-500 text-white rounded-full'
-                      : ''
-                  }
-                  minDate={minDate} maxDate={maxDate}
-                />
-              )}
-            </div>
-
-            <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
-              <p className='font-semibold text-sm flex flex-col py-1 px-2'>
-                Holiday dates
-                <span className='text-2xs text-slate-500 font-semibold'>Select dates of public holidays</span>
-              </p>
-              <button type='button' onClick={() => setShowHolidayCalendar(!showHolidayCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
-                <BsCalendarDateFill className='text-black rounded' size={30} />
-              </button>
-              {showHolidayCalendar && (
-                <>
+              <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
+                <p className='font-bold text-sm flex flex-col py-1 px-2'>
+                  Leave dates
+                  <span className='text-2xs text-slate-500 font-semibold'>Select dates you wish to put leaves</span>
+                </p>
+                <button type='button' onClick={() => setShowLeaveCalendar(!showLeaveCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
+                  <BsCalendarDateFill className='text-black rounded' size={30} />
+                </button>
+                {showLeaveCalendar && (
                   <Calendar
                     className='text-black'
-                    onClickDay={handleHolidayDayClick}
+                    onClickDay={handleLeaveDayClick}
                     value={null}
                     tileClassName={({ date }) =>
-                      data.holidays.some(d => d.toDateString() === date.toDateString())
-                        ? 'bg-green-500 text-white rounded-full'
+                      data.leaves.some(d => d.toDateString() === date.toDateString())
+                        ? 'bg-red-500 text-white rounded-full'
                         : ''
                     }
                     minDate={minDate} maxDate={maxDate}
                   />
-                </>
-              )}
-            </div>
+                )}
+              </div>
 
-            <div className='flex justify-center'>
-              <button
-                type='button'
-                disabled={!(selectedPeriods.length > 0 || data.leaves.length > 0 || data.holidays.length > 0) || loading}
-                onClick={handleReset}
-                className='cursor-pointer bg-gray-900 rounded-md text-white py-2 font-extrabold text-sm flex gap-1 items-center justify-center w-full mx-5'
-              >
-                Reset
-                <RiRefreshLine className='text-[#03ff81] rounded-md' size={20} />
-              </button>
-            </div>
+              <div className='grid grid-cols-2 bg-black border border-[#222528] p-2 rounded'>
+                <p className='font-semibold text-sm flex flex-col py-1 px-2'>
+                  Holiday dates
+                  <span className='text-2xs text-slate-500 font-semibold'>Select dates of public holidays</span>
+                </p>
+                <button type='button' onClick={() => setShowHolidayCalendar(!showHolidayCalendar)} className='cursor-pointer ml-30 p-2 bg-emerald-300 w-fit rounded-lg'>
+                  <BsCalendarDateFill className='text-black rounded' size={30} />
+                </button>
+                {showHolidayCalendar && (
+                  <>
+                    <Calendar
+                      className='text-black'
+                      onClickDay={handleHolidayDayClick}
+                      value={null}
+                      tileClassName={({ date }) =>
+                        data.holidays.some(d => d.toDateString() === date.toDateString())
+                          ? 'bg-green-500 text-white rounded-full'
+                          : ''
+                      }
+                      minDate={minDate} maxDate={maxDate}
+                    />
+                  </>
+                )}
+              </div>
 
-          </form>
+              <div className='flex justify-center'>
+                <button
+                  type='button'
+                  disabled={!(selectedPeriods.length > 0 || data.leaves.length > 0 || data.holidays.length > 0) || loading}
+                  onClick={handleReset}
+                  className='cursor-pointer bg-gray-900 rounded-md text-white py-2 font-extrabold text-sm flex gap-1 items-center justify-center w-full mx-1'
+                >
+                  Reset
+                  <RiRefreshLine className='text-[#03ff81] rounded-md' size={20} />
+                </button>
+              </div>
+
+            </form>
+          </div>
         </div>
-      </div>
 
-      <div className='sm:105 mt-15 rounded-md'>
-        <div className='my-5'>
-          <h1 className='text-center text-2xl font-bold text-slate-200'>Attendance as per data</h1>
-          <p className='text-slate-200 text-center font-bold'>At the end of the day</p>
+        <div className='bg-[#222528] lg:w-[0.5px] lg:h-[700px]'></div>
+
+        <div className='sm:105 rounded-md'>
+          <div className='my-5'>
+            <h1 className=' text-2xl font-bold text-slate-200'>Attendance as per data</h1>
+            <p className='text-slate-200 font-bold'>At the end of the day</p>
+          </div>
+
+          <div className='flex flex-col items-center justify-center gap-2'>
+            {attendanceArray?.map((item, index) => (
+              <SwipeableAttendanceItem
+                key={index}
+                item={item}
+                index={index}
+                onSwipeLeft={handleSwipeLeft}
+                onSwipeRight={handleSwipeRight}
+                onSwipeUndo={handleSwipeUndo}
+                isFirst={index === 0}
+                tempCnt={tempCnt}
+                totalPercentage={totalPercentage}
+                present={data.present}
+                held={data.held}
+                hoursCanSkip={hoursCanSkip}
+                hoursNeeded={hoursNeeded}
+                swipedItems={swipedItems}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className='flex flex-col items-center justify-center gap-2'>
-          {attendanceArray?.map((item, index) => (
-            <SwipeableAttendanceItem
-              key={index}
-              item={item}
-              index={index}
-              onSwipeLeft={handleSwipeLeft}
-              onSwipeRight={handleSwipeRight}
-              onSwipeUndo={handleSwipeUndo}
-              isFirst={index === 0}
-              tempCnt={tempCnt}
-              totalPercentage={totalPercentage}
-              present={data.present}
-              held={data.held}
-              hoursCanSkip={hoursCanSkip}
-              hoursNeeded={hoursNeeded}
-              swipedItems={swipedItems}
-            />
-          ))}
-        </div>
       </div>
 
       <div className='flex justify-center mt-4 mb-15'>

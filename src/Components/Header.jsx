@@ -23,13 +23,13 @@ const Header = () => {
         </div>
         <div className='font-bold text-sm lg:text-2xl rounded px-2 '>
           <span className='text-[#00ce86]'>Attendance</span>
-          <span className='text-slate-300'>Tracker</span>
+          <span className='text-white'>Tracker</span>
         </div>
       </Link>
       <>
         {
           (location.pathname != '/') && (
-            <button type='button' onClick={handleClick} className='cursor-pointer  bg-green-400 px-2 font-extrabold text-sm rounded-lg py-1.5  flex gap-1 items-center justify-center'>
+            <button type='button' onClick={handleClick} className='cursor-pointer  bg-green-400 px-2 font-extrabold text-sm rounded py-1.5  flex gap-1 items-center justify-center'>
               Logout
               <MdAccountCircle size={20} color='black'/>
             </button>

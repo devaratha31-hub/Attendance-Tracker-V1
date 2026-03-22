@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { FaRegFaceSadCry } from "react-icons/fa6";
-import { FaArrowLeft } from "react-icons/fa";
-import { useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import AttendanceStreakCalculator from './AttendanceStreakCalculator';
 const Table = () => {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState([]);
-    const [progress, setProgress] = useState(0);
     const [heatmap, setHeatmap] = useState()
     const redgNo = localStorage.getItem("redgNo");
     const password = localStorage.getItem("password");
@@ -30,13 +27,9 @@ const Table = () => {
     };
 
 useEffect(() => {
-    let interval;
     const fetchTimetable = async () => {
         try {
             setLoading(true);
-            interval = setInterval(() => {
-                setProgress((p) => (p >= 90 ? 90 : p + 10));
-            }, 200);
             const temp = await fetchServer();
             const api =
                 Number(temp) === 1
@@ -50,17 +43,10 @@ useEffect(() => {
             });
             setData(registerData.data.attendance_table.rows);
             setHeatmap(registerData.data)
-
         } catch (err) {
             console.error("Timetable fetch failed");
         } finally {
-
-            clearInterval(interval);
-            setProgress(100);
-            setTimeout(() => {
-                setLoading(false);
-                setProgress(0);
-            }, 300);
+            setLoading(false);
         }
     };
 
@@ -77,15 +63,6 @@ if (loading) {
             <Navbar />
 
             <div className="fixed top-2 left-0 right-0 p-4 gap-4 bg-black flex flex-col items-center justify-center">
-                <div className="flex items-center gap-3 w-[50%]">
-                    <div className="flex-1 bg-[#222528] animate-pulse rounded-full h-3">
-                        <div
-                            className="bg-emerald-500 h-full rounded transition-all duration-900 ease-in-out"
-                            style={{ width: `${progress}%` }}
-                        />
-                    </div>
-                    <span className="text-sm text-white w-12 font-bold">{progress}%</span>
-                </div>
                 <div className="border border-[#222528]  w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
                     <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
                     <div className="bg-[#222528] rounded-md w-[95%] h-40 animate-pulse"></div>
@@ -103,7 +80,6 @@ if (loading) {
 return (
 
     <section className='flex flex-col justify-center bg-black min-h-screen'>
-        {/* <Header /> */}
         <Navbar />
         <div className='bg-black mt-5 p-4 text-slate-200  overflow-y-auto '>
 
