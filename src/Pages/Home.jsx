@@ -15,6 +15,7 @@ import { ImPower } from "react-icons/im"
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
 import FaSound from '../assets/audio.mp3'
+import bye from '../assets/bye.png'
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
 
@@ -589,9 +590,9 @@ const Home = () => {
 
   return (
     <section className='bg-black min-h-screen'>
-
       <Header />
-
+        <img src={bye} className='p-3'/>
+        <p className='text-green-400 text-center font-bold'>Faculty inka attendance teeskorule</p>
       <div className='mt-5 mx-1 flex items-center justify-around'>
 
         <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm flex justify-center items-center`}>
@@ -627,6 +628,8 @@ const Home = () => {
           }
 
         </div>
+         
+
 
         <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center '>
           {
