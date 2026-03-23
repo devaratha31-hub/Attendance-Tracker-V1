@@ -41,7 +41,7 @@ const TimeTable = () => {
         setLoading(false);
       }
     };
-    fetchTimetable();
+    // fetchTimetable();
   }, []);
 
   const today = new Date().toLocaleDateString("en-US", { weekday: "short" });

@@ -56,7 +56,7 @@ const SubjectWiseComponent = () => {
         }, 300);
       }
     };
-    fetchDetails();
+    // fetchDetails();
   }, []);
 
   const hasData = feeDetails || performancePast;

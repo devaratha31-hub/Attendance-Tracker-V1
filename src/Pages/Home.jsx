@@ -691,7 +691,7 @@ const Home = () => {
                   <button
                     type='button'
                     onClick={() => {
-                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance1();
+                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : "";
                     }}
                     className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
                     disabled={loading || loading2}
@@ -715,7 +715,7 @@ const Home = () => {
                   <button
                     type='button'
                     onClick={() => {
-                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : fetchAttendance2();
+                      (!localStorage.getItem("redgNo") || !localStorage.getItem("password")) ? navigate('/') : "";
                     }}
                     className='relative cursor-pointer bg-white rounded-lg py-1 h-13 font-extrabold text-black text-sm w-full flex items-center justify-center overflow-hidden gap-1.5'
                     disabled={loading2 || loading}
