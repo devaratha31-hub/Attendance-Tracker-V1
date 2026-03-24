@@ -559,7 +559,7 @@ const Home = () => {
   useEffect(() => {
     fetchServer()
     setSelectedPeriods([])
-    if (getState()) fetchAttendance1()
+    // if (getState()) fetchAttendance1()
 
     const cached = localStorage.getItem("latestAttendanceData")
     const parsedData = cached ? JSON.parse(cached) : null
