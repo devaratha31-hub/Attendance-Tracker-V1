@@ -70,7 +70,7 @@ const Edit = ({ close, pdfData }) => {
         alert("Please login to continue");
         return;
       }
-       const api = `${import.meta.env.VITE_DATABASE_API/pdf/update}`;
+      const api = `${import.meta.env.VITE_DATABASE_API}/pdf/update`;
       await axios.put(api, {
         id : pdfData.id,
         Branch: data.branch,
