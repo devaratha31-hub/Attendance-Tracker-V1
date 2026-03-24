@@ -70,8 +70,8 @@ const Edit = ({ close, pdfData }) => {
         alert("Please login to continue");
         return;
       }
-
-      await axios.put("https://database-9qqy.onrender.com/pdf/update", {
+       const api = `${import.meta.env.VITE_DATABASE_API/pdf/update}`;
+      await axios.put(api, {
         id : pdfData.id,
         Branch: data.branch,
         Year: data.year,
