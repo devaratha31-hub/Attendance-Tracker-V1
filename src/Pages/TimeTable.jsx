@@ -15,40 +15,46 @@ const TimeTable = () => {
   });
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
-
-  useEffect(() => {
-    const fetchTimetable = async () => {
-      try {
-        const api = `${import.meta.env.VITE_RENDER_MAIN_API}/timetable`;
-        const res = await axios.get(api, {
-          params: {
-            student_id: redgNo,
-            password: password,
-          },
-        });
-        const data = res?.data?.timetable;
-        const allocation = res?.data?.subject_allocation;
-        if (data && data.length > 0) {
-          setTimetable(data);
-          localStorage.setItem("timetable", JSON.stringify(data));
-        }
-        if (allocation && allocation.length > 0) {
-          setSubjectAllocation(allocation);
-        }
-      } catch (err) {
-        console.error("Timetable fetch failed");
-      } finally {
-        setLoading(false);
+  const fetchTimetable = async () => {
+    try {
+      setLoading(true)
+      const api = `${import.meta.env.VITE_RENDER_MAIN_API}/timetable`;
+      const res = await axios.get(api, {
+        params: {
+          student_id: redgNo,
+          password: password,
+        },
+      });
+      const data = res?.data?.timetable;
+      const allocation = res?.data?.subject_allocation;
+      if (data && data.length > 0) {
+        setTimetable(data);
+        localStorage.setItem("timetable", JSON.stringify(data));
       }
-    };
-    fetchTimetable();
+      if (allocation && allocation.length > 0) {
+        setSubjectAllocation(allocation);
+        localStorage.setItem("subject_allocation", JSON.stringify(allocation));
+      }
+    } catch (err) {
+      console.error("Timetable fetch failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+
+    if (!initialTimetable || !subjectAllocation) {
+      fetchTimetable();
+    } else {
+      setLoading(false);
+    }
   }, []);
 
   const today = new Date().toLocaleDateString("en-US", { weekday: "short" });
   const todayRow = timetable?.slice(1).find((row) => {
-  const day = row[0].replace(/"/g, "").trim();
-  return day === today;
-});
+    const day = row[0].replace(/"/g, "").trim();
+    return day === today;
+  });
   const todayData = todayRow ? todayRow.slice(1).filter((item) => item && item !== "-") : [];
 
   if (loading) {
@@ -86,7 +92,15 @@ const TimeTable = () => {
     <section className="flex justify-center bg-black min-h-screen pb-15">
       <div className="bg-black p-4 text-slate-200 overflow-y-auto flex flex-col lg:flex-row lg:justify-evenly lg:items-start lg:gap-10">
         <div className="flex flex-col">
-          <h2 className="text-xl font-bold mb-3">Time Table</h2>
+          <div className="flex justify-between items-center mb-3">
+            <h2 className="text-xl font-bold">Time Table</h2>
+            <button
+              onClick={() => fetchTimetable()}
+              className="text-xs border border-[#222528] px-3 py-1 rounded text-slate-400 hover:text-white"
+            >
+              Refresh
+            </button>
+          </div>
 
           <div className="border border-[#222528] rounded overflow-hidden text-xs font-semibold">
             <div className="overflow-x-auto">
@@ -154,6 +168,8 @@ const TimeTable = () => {
             )}
           </div>
         </div>
+                <div className='bg-[#222528] lg:w-[0.5px] lg:h-[800px]'></div>
+
 
         <div>
           <h2 className="text-xl font-bold mb-3">Academic Faculty</h2>
@@ -197,7 +213,7 @@ const TimeTable = () => {
         </div>
 
       </div>
-      
+
     </section>
   );
 };

@@ -4,9 +4,14 @@ import axios from 'axios';
 
 const SubjectWiseComponent = () => {
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [feeDetails, setFeeDetails] = useState(null);
-  const [performancePast, setPerformancePast] = useState(null);
+  const [feeDetails, setFeeDetails] = useState(() => {
+    const cached = localStorage.getItem("fee_details");
+    return cached ? JSON.parse(cached) : null;
+  });
+  const [performancePast, setPerformancePast] = useState(() => {
+    const cached = localStorage.getItem("performance_past");
+    return cached ? JSON.parse(cached) : null;
+  });
   const [server, setServer] = useState(2);
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
@@ -22,41 +27,38 @@ const SubjectWiseComponent = () => {
       return 2;
     }
   };
+  const fetchDetails = async () => {
+    try {
+      setLoading(true);
 
+      const temp = await fetchServer();
+      const api =
+        Number(temp) === 1
+          ? `${import.meta.env.VITE_RENDER_MAIN_API}/details`
+          : `${import.meta.env.VITE_DETAILS_API}/attendance`;
+
+      const response = await axios.get(api, {
+        params: {
+          student_id: redgNo,
+          password: password,
+        },
+      });
+      const fee = response.data.fee_details || null;
+      const perf = response.data.performance_past || null;
+      setFeeDetails(fee);
+      setPerformancePast(perf);
+      if (fee) localStorage.setItem("fee_details", JSON.stringify(fee));
+      if (perf) localStorage.setItem("performance_past", JSON.stringify(perf));
+    } catch (err) {
+      console.error("Details fetch failed", err);
+    } finally {
+      setLoading(false);
+    }
+  };
   useEffect(() => {
-    let interval;
-    const fetchDetails = async () => {
-      try {
-        setLoading(true);
-        interval = setInterval(() => {
-          setProgress((p) => (p >= 90 ? 90 : p + 10));
-        }, 200);
-        const temp = await fetchServer();
-        const api =
-          Number(temp) === 1
-            ? `${import.meta.env.VITE_RENDER_MAIN_API}/details`
-            : `${import.meta.env.VITE_DETAILS_API}/attendance`;
-
-        const response = await axios.get(api, {
-          params: {
-            student_id: redgNo,
-            password: password,
-          },
-        });
-        setFeeDetails(response.data.fee_details || null);
-        setPerformancePast(response.data.performance_past || null);
-      } catch (err) {
-        console.error("Details fetch failed", err);
-      } finally {
-        clearInterval(interval);
-        setProgress(100);
-        setTimeout(() => {
-          setLoading(false);
-          setProgress(0);
-        }, 300);
-      }
-    };
-    fetchDetails();
+    if (!feeDetails && !performancePast) {
+      fetchDetails();
+    }
   }, []);
 
   const hasData = feeDetails || performancePast;
@@ -182,21 +184,21 @@ const SubjectWiseComponent = () => {
   if (loading) {
     return (
       <div className="bg-black min-h-screen pt-8 p-4 gap-4 flex flex-col items-center">
-          <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
-            <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
-            <div className="bg-[#222528] rounded-md w-[95%] h-40 animate-pulse"></div>
-            <div className="bg-[#222528] rounded-md w-[95%] h-30 animate-pulse"></div>
-          </div>
-          <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
-            <div className="bg-[#222528] rounded-md w-[95%] h-20 animate-pulse"></div>
-            <div className="bg-[#222528] rounded-md w-[95%] h-60 animate-pulse"></div>
-          </div>
+        <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
+          <div className="bg-[#222528] rounded-md w-[95%] h-10 animate-pulse"></div>
+          <div className="bg-[#222528] rounded-md w-[95%] h-40 animate-pulse"></div>
+          <div className="bg-[#222528] rounded-md w-[95%] h-30 animate-pulse"></div>
         </div>
+        <div className="border border-[#222528] w-[95%] h-90 rounded-2xl flex flex-col items-center gap-2 justify-center">
+          <div className="bg-[#222528] rounded-md w-[95%] h-20 animate-pulse"></div>
+          <div className="bg-[#222528] rounded-md w-[95%] h-60 animate-pulse"></div>
+        </div>
+      </div>
     );
   }
 
   return (
-    <section className="flex flex-col bg-black min-h-screen text-slate-200">
+    <section className="flex flex-col bg-black min-h-screen text-slate-200 pb-20">
       <div className="mt-2 p-4">
         {!hasData ? (
           <div className="mt-20 flex flex-col items-center gap-6">
@@ -204,14 +206,23 @@ const SubjectWiseComponent = () => {
             <FaRegFaceSadCry size={80} color="grey" />
           </div>
         ) : (
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col lg:flex-row gap-8 lg:items-start">
 
             {feeDetails && (
               <div>
-                <h2 className="text-xl font-bold mb-4">Fee Details </h2>
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-xl font-bold">Fee Details</h2>
+                  <button
+                    onClick={fetchDetails}
+                    className="text-xs border border-[#222528] px-3 py-1 rounded text-slate-400 hover:text-white"
+                  >
+                    Refresh
+                  </button>
+                </div>
                 {renderFeeTable()}
               </div>
             )}
+        <div className='bg-[#222528] lg:w-[0.5px] lg:h-[800px]'></div>
 
             {performancePast && (
               <div>

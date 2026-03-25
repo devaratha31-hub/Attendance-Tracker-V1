@@ -589,7 +589,7 @@ const Home = () => {
   const hoursNeeded = data.hours_needed !== '' ? data.hours_needed : cachedValues.hoursNeeded
 
   return (
-    <section className='bg-black min-h-screen'>
+    <section className='bg-black min-h-screen pb-20'>
       <Header />
 
       <div className='mt-5 mx-1 flex items-center justify-around'>
@@ -627,7 +627,7 @@ const Home = () => {
           }
 
         </div>
-         
+
 
 
         <div className='h-40 rounded-3xl border border-[#222528] shadow shadow-slate-800 py-1 font-extrabold text-sm w-40 flex flex-col items-center justify-center '>
@@ -836,7 +836,7 @@ const Home = () => {
           </div>
         </div>
 
-        <div className='bg-[#222528] lg:w-[0.5px] lg:h-[700px]'></div>
+        <div className='bg-[#222528] lg:w-[0.5px] lg:h-[2800px]'></div>
 
         <div className='sm:105 rounded-md'>
           <div className='my-5'>
@@ -915,7 +915,10 @@ const Home = () => {
           </div>
         </div>
       </div>
-
+      <div className='flex-col justify-center items-center gap-0.5 mb-2'>
+        <p className='text-center text-2xs font-semibold text-gray-500'>Developed by</p>
+        <p className='text-center text-2xs font-bold text-slate-300'>Tarun Sai Krishna</p>
+      </div>
     </section>
   )
 }

@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { FaRegFaceSadCry } from "react-icons/fa6";
-import AttendanceStreakCalculator from '../Components/AttendanceStreakCalculator';
 
 const Table = () => {
   const [loading, setLoading] = useState(false);
-  const [data, setData] = useState([]);
-  const [heatmap, setHeatmap] = useState()
+  const [data, setData] = useState(() => {
+    const cached = localStorage.getItem("register_data");
+    return cached ? JSON.parse(cached) : [];
+  });
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
   const [server, setServer] = useState(2);
@@ -22,31 +23,31 @@ const Table = () => {
       return 2;
     }
   };
-
+  const fetchRegister = async () => {
+    try {
+      setLoading(true);
+      const temp = await fetchServer();
+      const api =
+        Number(temp) === 1
+          ? `${import.meta.env.VITE_RENDER_MAIN_API}/register`
+          : `${import.meta.env.VITE_REGISTER_API}/attendance`;
+      const registerData = await axios.get(api, {
+        params: {
+          student_id: redgNo,
+          password: password
+        }
+      });
+      const attendance = registerData.data.attendance_table.rows;
+      setData(registerData.data.attendance_table.rows);
+      localStorage.setItem("register_data", JSON.stringify(attendance));
+    } catch (err) {
+      console.error("Timetable fetch failed");
+    } finally {
+      setLoading(false);
+    }
+  };
   useEffect(() => {
-    const fetchTimetable = async () => {
-      try {
-        setLoading(true);
-        const temp = await fetchServer();
-        const api =
-          Number(temp) === 1
-            ? `${import.meta.env.VITE_RENDER_MAIN_API}/register`
-            : `${import.meta.env.VITE_REGISTER_API}/attendance`;
-        const registerData = await axios.get(api, {
-          params: {
-            student_id: redgNo,
-            password: password
-          }
-        });
-        setData(registerData.data.attendance_table.rows);
-        setHeatmap(registerData.data)
-      } catch (err) {
-        console.error("Timetable fetch failed");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchTimetable();
+    if (data.length === 0) fetchRegister();
   }, []);
 
   const headers = data?.[0] || [];
@@ -54,7 +55,15 @@ const Table = () => {
 
   return (
     <section className='flex flex-col justify-start bg-black min-h-screen'>
-      <h2 className="text-xl font-bold mb-1 p-4 text-white">Attendance Record</h2>
+      <div className="flex justify-between items-center p-4">
+        <h2 className="text-xl font-bold text-white">Attendance Record</h2>
+        <button
+          onClick={fetchRegister}
+          className="text-xs border border-[#222528] px-3 py-1 rounded text-slate-400 hover:text-white"
+        >
+          Refresh
+        </button>
+      </div>
 
       {loading ? (
         <div className="gap-4 flex flex-col items-center justify-center">
@@ -77,8 +86,8 @@ const Table = () => {
         <div className='text-white overflow-y-auto'>
           <div className="w-full overflow-x-auto px-4">
             <div className="rounded shadow-lg">
-              <AttendanceStreakCalculator response={heatmap} />
-              <div className="overflow-x-auto mt-6">
+
+              <div className="overflow-x-auto">
                 <table className="border-collapse text-xs font-semibold">
                   <thead>
                     <tr>
