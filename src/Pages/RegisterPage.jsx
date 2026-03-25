@@ -46,7 +46,7 @@ const Table = () => {
         setLoading(false);
       }
     };
-    // fetchTimetable();
+    fetchTimetable();
   }, []);
 
   const headers = data?.[0] || [];
