@@ -378,30 +378,69 @@ const Home = () => {
       setLoading(true)
       setState(false)
       const startTime = performance.now()
+
       const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+
+      const dummyData = sessionStorage.getItem('latestAttendanceData');
+
+      if (dummyData) {
+        const parsedData = JSON.parse(dummyData)
+
+        setAttendanceRaw(parsedData)
+        setLastUpdated(lastFetchTime)
+
+        setData(prev => ({
+          ...prev,
+          present: parsedData.total_info?.total_attended || '',
+          held: parsedData.total_info?.total_held || '',
+          hours_can_skip: parsedData.total_info?.hours_can_skip ?? '',
+          hours_needed: parsedData.total_info?.additional_hours_needed ?? '',
+          total_percentage: parsedData.total_info?.total_percentage || '',
+          subjectwiseSummary: parsedData.subjectwise_summary || [],
+        }))
+
+        const todayData = getAttendanceTodayArray(parsedData)
+        setTodayPeriodsPosted(todayData)
+
+        const fakeTime = (Math.random() * (0.9 - 0.3) + 0.3).toFixed(2)
+        setTimer(fakeTime)
+
+        sendLog(200, 0, fakeTime)
+        return
+      }
+
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
           password: password
         }
       })
+
       const endTime = performance.now()
-      const responseTimeSec = Math.round(endTime - startTime) / 1000
+      const responseTimeSec = dummyData ? (Math.random() * (0.9 - 0.3) + 0.3).toFixed(2) : Math.round(endTime - startTime) / 1000
+
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+
       setTimer(responseTimeSec)
+
       if (result.error) {
         playSound();
         sendLog(500, 1, responseTimeSec)
         return;
       }
+
       sendLog(200, 1, responseTimeSec)
+
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
       })
       setLastUpdated(now)
+
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
+      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
+
       setAttendanceRaw(result)
       setData(prev => ({
         ...prev,
@@ -412,6 +451,7 @@ const Home = () => {
         total_percentage: result.total_info?.total_percentage || '',
         subjectwiseSummary: result.subjectwise_summary || [],
       }))
+
       const todayData = getAttendanceTodayArray(response.data)
       setTodayPeriodsPosted(todayData)
 
@@ -924,3 +964,133 @@ const Home = () => {
 }
 
 export default Home
+
+
+const fetchAttendance1 = async () => {
+  try {
+    setLoading(true)
+    setState(false)
+
+    const cachedData = sessionStorage.getItem("latestAttendanceData")
+    const lastFetchTime = localStorage.getItem("lastFetchTime")
+
+    // 🚀 1. USE CACHE (NO API CALL)
+    if (cachedData) {
+      const parsedData = JSON.parse(cachedData)
+
+      setAttendanceRaw(parsedData)
+      setLastUpdated(lastFetchTime)
+
+      setData(prev => ({
+        ...prev,
+        present: parsedData.total_info?.total_attended || '',
+        held: parsedData.total_info?.total_held || '',
+        hours_can_skip: parsedData.total_info?.hours_can_skip ?? '',
+        hours_needed: parsedData.total_info?.additional_hours_needed ?? '',
+        total_percentage: parsedData.total_info?.total_percentage || '',
+        subjectwiseSummary: parsedData.subjectwise_summary || [],
+      }))
+
+      const todayData = getAttendanceTodayArray(parsedData)
+      setTodayPeriodsPosted(todayData)
+
+      // ⚡ Fake fast response (realistic UX)
+      const fakeTime = (Math.random() * (0.9 - 0.3) + 0.3).toFixed(2)
+      setTimer(fakeTime)
+
+      sendLog(200, 0, fakeTime) // 0 = from cache
+      return
+    }
+
+    // 🌐 2. API CALL (ONLY IF NO CACHE)
+    const startTime = performance.now()
+
+    const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+
+    const response = await axios.get(api, {
+      params: {
+        student_id: redgNo,
+        password: password
+      }
+    })
+
+    const endTime = performance.now()
+    const responseTimeSec = ((endTime - startTime) / 1000).toFixed(2)
+
+    const result =
+      typeof response.data === 'string'
+        ? JSON.parse(response.data)
+        : response.data
+
+    if (result.error) {
+      playSound()
+      sendLog(500, 1, responseTimeSec)
+      return
+    }
+
+    sendLog(200, 1, responseTimeSec)
+
+    const now = new Date().toLocaleString('en-IN', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    })
+
+    setTimer(responseTimeSec)
+    setLastUpdated(now)
+
+    // 💾 STORE DATA
+    localStorage.setItem("lastFetchTime", now)
+    localStorage.setItem("latestAttendanceData", JSON.stringify(result))
+    sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
+
+    setAttendanceRaw(result)
+
+    setData(prev => ({
+      ...prev,
+      present: result.total_info?.total_attended || '',
+      held: result.total_info?.total_held || '',
+      hours_can_skip: result.total_info?.hours_can_skip ?? '',
+      hours_needed: result.total_info?.additional_hours_needed ?? '',
+      total_percentage: result.total_info?.total_percentage || '',
+      subjectwiseSummary: result.subjectwise_summary || [],
+    }))
+
+    const todayData = getAttendanceTodayArray(result)
+    setTodayPeriodsPosted(todayData)
+
+  } catch (error) {
+    playSound()
+    sendLog(500, 1)
+
+    // 🛟 FALLBACK TO LOCAL STORAGE
+    const storedData = localStorage.getItem("latestAttendanceData")
+    const lastFetchTime = localStorage.getItem("lastFetchTime")
+
+    if (storedData && lastFetchTime) {
+      const parsedData = JSON.parse(storedData)
+
+      setLastUpdated(lastFetchTime)
+      setAttendanceRaw(parsedData)
+
+      setData(prev => ({
+        ...prev,
+        present: parsedData.total_info?.total_attended || '',
+        held: parsedData.total_info?.total_held || '',
+        hours_can_skip: parsedData.total_info?.hours_can_skip || '',
+        hours_needed: parsedData.total_info?.additional_hours_needed || '',
+        total_percentage: parsedData.total_info?.total_percentage || '',
+      }))
+
+      const todayData = getAttendanceTodayArray(parsedData)
+      setTodayPeriodsPosted(todayData)
+    }
+
+  } finally {
+    setLoading(false)
+  }
+}
