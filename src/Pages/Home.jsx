@@ -384,8 +384,17 @@ const Home = () => {
       const dummyData = sessionStorage.getItem('latestAttendanceData');
 
       if (dummyData) {
+        const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
+        setTimer(fakeTime)
+
         setTimeout(() => {
           const parsedData = JSON.parse(dummyData)
+          if (parsedData.error) {
+            setLoading(false);
+            playSound();
+            sendLog(500, 0, fakeTime)
+            return;
+          }
           setAttendanceRaw(parsedData)
 
           const now = new Date().toLocaleString('en-IN', {
@@ -406,8 +415,7 @@ const Home = () => {
           const todayData = getAttendanceTodayArray(parsedData)
           setTodayPeriodsPosted(todayData)
 
-          const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
-          setTimer(fakeTime)
+
 
           sendLog(200, 0, fakeTime)
           setLoading(false)
@@ -431,7 +439,6 @@ const Home = () => {
       setTimer(responseTimeSec)
 
       if (result.error) {
-        sessionStorage.clear()
         setLoading(false)
         playSound();
         sendLog(500, 1, responseTimeSec)
@@ -500,8 +507,18 @@ const Home = () => {
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
       if (dummyData) {
+
+        const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
+        setTimer(fakeTime)
+
         setTimeout(() => {
           const parsedData = JSON.parse(dummyData)
+          if (parsedData.error) {
+            setLoading2(false);
+            playSound();
+            sendLog(500, 0, fakeTime)
+            return;
+          }
           setAttendanceRaw(parsedData)
 
           const now = new Date().toLocaleString('en-IN', {
@@ -522,9 +539,6 @@ const Home = () => {
           const todayData = getAttendanceTodayArray(parsedData)
           setTodayPeriodsPosted(todayData)
 
-          const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
-          setTimer(fakeTime)
-
           sendLog(200, 0, fakeTime)
           setLoading2(false)
         }, 1000)
@@ -544,7 +558,6 @@ const Home = () => {
       setTimer(responseTimeSec)
 
       if (result.error) {
-        sessionStorage.clear()
         setLoading2(false);
         playSound();
         sendLog(500, 2, responseTimeSec)
@@ -647,7 +660,10 @@ const Home = () => {
   useEffect(() => {
     fetchServer()
     setSelectedPeriods([])
-    if (getState()) fetchAttendance1()
+    if (getState()) {
+      sessionStorage.clear();
+      fetchAttendance1()
+    }
 
     const cached = localStorage.getItem("latestAttendanceData")
     const parsedData = cached ? JSON.parse(cached) : null
