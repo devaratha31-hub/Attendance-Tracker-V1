@@ -373,6 +373,18 @@ const Home = () => {
     audio.play();
   };
 
+  const lastAPI_CallTime = () => {
+      if (!lastFetchTime) return false
+      const last = new Date(lastFetchTime.replace(
+        /(\d{2})\/(\d{2})\/(\d{4}),\s/,
+        '$3-$2-$1T'
+      ))
+      const now = new Date()
+      const diffMinutes = (now - last) / 1000 / 60
+      console.log(`Cache age: ${diffMinutes.toFixed(2)} mins`)
+      return diffMinutes < 15
+    }
+
   const fetchAttendance1 = async () => {
     try {
       setLoading(true)
@@ -383,7 +395,7 @@ const Home = () => {
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
 
-      if (dummyData) {
+      if (dummyData && lastAPI_CallTime()) {
         const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
         setTimer(fakeTime)
 
@@ -506,7 +518,7 @@ const Home = () => {
       const api = `${import.meta.env.VITE_RENDER_MAIN_API}/attendance`
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
-      if (dummyData) {
+      if (dummyData && lastAPI_CallTime()) {
 
         const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
         setTimer(fakeTime)
