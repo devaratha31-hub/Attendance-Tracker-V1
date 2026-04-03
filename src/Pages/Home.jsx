@@ -436,6 +436,7 @@ const Home = () => {
 
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
 
+      sessionStorage.setItxem("latestAttendanceData", JSON.stringify(result))
       setTimer(responseTimeSec)
 
       if (result.error) {
@@ -455,7 +456,6 @@ const Home = () => {
 
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
-      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
 
       setAttendanceRaw(result)
       setData(prev => ({
@@ -555,6 +555,7 @@ const Home = () => {
       const endTime = performance.now()
       const responseTimeSec = Math.round(endTime - startTime) / 1000
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
+      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setTimer(responseTimeSec)
 
       if (result.error) {
@@ -571,7 +572,6 @@ const Home = () => {
       setLastUpdated(now)
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
-      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
 
       setAttendanceRaw(result)
       setData(prev => ({
