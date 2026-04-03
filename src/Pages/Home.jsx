@@ -526,7 +526,7 @@ const Home = () => {
           setTimer(fakeTime)
 
           sendLog(200, 0, fakeTime)
-          setLoading(false)
+          setLoading2(false)
         }, 1000)
 
         return
