@@ -436,7 +436,7 @@ const Home = () => {
 
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
 
-      sessionStorage.setItxem("latestAttendanceData", JSON.stringify(result))
+      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
       setTimer(responseTimeSec)
 
       if (result.error) {
