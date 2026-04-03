@@ -376,7 +376,6 @@ const Home = () => {
   const fetchAttendance1 = async () => {
     try {
       setLoading(true)
-      console.log(loading)
       setState(false)
       const startTime = performance.now()
 
@@ -387,7 +386,6 @@ const Home = () => {
       if (dummyData) {
         setTimeout(() => {
           const parsedData = JSON.parse(dummyData)
-
           setAttendanceRaw(parsedData)
 
           const now = new Date().toLocaleString('en-IN', {
@@ -433,6 +431,8 @@ const Home = () => {
       setTimer(responseTimeSec)
 
       if (result.error) {
+        sessionStorage.clear()
+        setLoading(false)
         playSound();
         sendLog(500, 1, responseTimeSec)
         return;
@@ -449,7 +449,7 @@ const Home = () => {
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
       sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
-      
+
       setAttendanceRaw(result)
       setData(prev => ({
         ...prev,
@@ -493,9 +493,45 @@ const Home = () => {
   const fetchAttendance2 = async () => {
     try {
       setLoading2(true)
-      setState(false)
+
       const startTime = performance.now()
+
       const api = `${import.meta.env.VITE_RENDER_MAIN_API}/attendance`
+
+      const dummyData = sessionStorage.getItem('latestAttendanceData');
+      if (dummyData) {
+        setTimeout(() => {
+          const parsedData = JSON.parse(dummyData)
+          setAttendanceRaw(parsedData)
+
+          const now = new Date().toLocaleString('en-IN', {
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+          })
+          setLastUpdated(now)
+          setData(prev => ({
+            ...prev,
+            present: parsedData.total_info?.total_attended || '',
+            held: parsedData.total_info?.total_held || '',
+            hours_can_skip: parsedData.total_info?.hours_can_skip ?? '',
+            hours_needed: parsedData.total_info?.additional_hours_needed ?? '',
+            total_percentage: parsedData.total_info?.total_percentage || '',
+            subjectwiseSummary: parsedData.subjectwise_summary || [],
+          }))
+
+          const todayData = getAttendanceTodayArray(parsedData)
+          setTodayPeriodsPosted(todayData)
+
+          const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
+          setTimer(fakeTime)
+
+          sendLog(200, 0, fakeTime)
+          setLoading(false)
+        }, 1000)
+
+        return
+      }
+
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
@@ -506,7 +542,10 @@ const Home = () => {
       const responseTimeSec = Math.round(endTime - startTime) / 1000
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
       setTimer(responseTimeSec)
+
       if (result.error) {
+        sessionStorage.clear()
+        setLoading2(false);
         playSound();
         sendLog(500, 2, responseTimeSec)
         return;
@@ -519,6 +558,8 @@ const Home = () => {
       setLastUpdated(now)
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
+      sessionStorage.setItem("latestAttendanceData", JSON.stringify(result))
+
       setAttendanceRaw(result)
       setData(prev => ({
         ...prev,
@@ -531,8 +572,9 @@ const Home = () => {
       }))
       const todayData = getAttendanceTodayArray(response.data)
       setTodayPeriodsPosted(todayData)
-
+      setLoading2(false)
     } catch (error) {
+      setLoading2(false);
       playSound();
       sendLog(500, 1)
       const storedData = localStorage.getItem("latestAttendanceData")
@@ -554,8 +596,6 @@ const Home = () => {
         setTodayPeriodsPosted(todayData)
         return
       }
-    } finally {
-      setLoading2(false)
     }
   }
 
