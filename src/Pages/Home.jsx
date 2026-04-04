@@ -398,7 +398,7 @@ const Home = () => {
       setState(false)
       const startTime = performance.now()
 
-      const api = `https://temporary-viit-api.vercel.app/attendance`
+      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
       
