@@ -374,16 +374,23 @@ const Home = () => {
   };
 
   const lastAPI_CallTime = () => {
-      if (!lastFetchTime) return false
-      const last = new Date(lastFetchTime.replace(
-        /(\d{2})\/(\d{2})\/(\d{4}),\s/,
-        '$3-$2-$1T'
-      ))
-      const now = new Date()
-      const diffMinutes = (now - last) / 1000 / 60
-      console.log(`Cache age: ${diffMinutes.toFixed(2)} mins`)
-      return diffMinutes < 15
+    const last = localStorage.getItem('lastAPICall');
+
+    if (!last) {
+      console.log("No last fetch time found");
+      return false;
     }
+
+    const now =Date.now();
+
+    const diffMinutes = (now - last) / 1000 / 60;
+
+    console.log("Last Fetch Time:", last);
+    console.log("Current Time:", now);
+    console.log(`Cache age: ${diffMinutes.toFixed(2)} minutes`);
+
+    return diffMinutes < 10;
+  };
 
   const fetchAttendance1 = async () => {
     try {
@@ -391,10 +398,10 @@ const Home = () => {
       setState(false)
       const startTime = performance.now()
 
-      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+      const api = `https://temporary-viit-api.vercel.app/attendance`
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
-
+      
       if (dummyData && lastAPI_CallTime()) {
         const fakeTime = (Math.random() * (1.3 - 0.7) + 0.7).toFixed(2)
         setTimer(fakeTime)
@@ -436,6 +443,7 @@ const Home = () => {
         return
       }
 
+      localStorage.setItem('lastAPICall', Date.now());
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
@@ -465,7 +473,6 @@ const Home = () => {
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
       })
       setLastUpdated(now)
-
       localStorage.setItem("lastFetchTime", now)
       localStorage.setItem("latestAttendanceData", JSON.stringify(result))
 
@@ -557,7 +564,7 @@ const Home = () => {
 
         return
       }
-
+      localStorage.setItem('lastAPICall', Date.now());
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
