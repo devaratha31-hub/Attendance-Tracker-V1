@@ -389,7 +389,7 @@ const Home = () => {
     console.log("Current Time:", now);
     console.log(`Cache age: ${diffMinutes.toFixed(2)} minutes`);
 
-    return diffMinutes < 10;
+    return diffMinutes < 1;
   };
 
   const fetchAttendance1 = async () => {
