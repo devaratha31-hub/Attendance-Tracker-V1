@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import logo from '../assets/logo.png'
 import { setState } from './Home';
 import { MessageCircle, Search, X } from 'lucide-react';
-
+import alert from '../assets/Alert.png'
 const Login = () => {
 
   const navigate = useNavigate();
@@ -194,7 +194,11 @@ const Login = () => {
 
       <div className='flex-col justify-center items-center gap-0.5 mb-2'>
         <p className='text-center text-2xs font-semibold text-gray-500'>Developed by</p>
+        <div className='flex justify-center items-center gap-1'>
+
+        <img src={alert} alt='logo' className='w-5 h-5 rounded-md' />
         <p className='text-center text-2xs font-bold text-slate-300'>Guru Prathap</p>
+        </div>
       </div>
 
     </section>
