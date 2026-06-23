@@ -1040,7 +1040,7 @@ const Home = () => {
       </div>
       <div className='flex-col justify-center items-center gap-0.5 mb-2'>
         <p className='text-center text-2xs font-semibold text-gray-500'>Developed by</p>
-        <p className='text-center text-2xs font-bold text-slate-300'>Tarun Sai Krishna</p>
+        <p className='text-center text-2xs font-bold text-slate-300'>Guru Pratap</p>
       </div>
     </section>
   )
