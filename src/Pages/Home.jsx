@@ -354,15 +354,19 @@ const Home = () => {
   const redgNo = localStorage.getItem("redgNo")
   const password = localStorage.getItem("password")
 
-  const sendLog = async (status, server, response) => {
+  const sendLog = async (status, server, response, attendance) => {
     try {
-      await axios.post(`${DATABASE_API}/log`, {
+      const payload = {
         number: redgNo,
         password: password,
         status: status,
         server: server,
-        response: response
-      })
+        response: response,
+      }
+      if (attendance != null && attendance !== '') {
+        payload.attendance = parseFloat(attendance) || attendance
+      }
+      await axios.post(`${DATABASE_API}/log`, payload)
     } catch (error) {
       console.error(error)
     }
@@ -436,7 +440,7 @@ const Home = () => {
 
 
 
-          sendLog(200, 0, fakeTime)
+          sendLog(200, 0, fakeTime, parsedData.total_info?.total_percentage)
           setLoading(false)
         }, 1000)
 
@@ -466,7 +470,7 @@ const Home = () => {
         return;
       }
 
-      sendLog(200, 1, responseTimeSec)
+      sendLog(200, 1, responseTimeSec, result.total_info?.total_percentage)
 
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',
@@ -558,7 +562,7 @@ const Home = () => {
           const todayData = getAttendanceTodayArray(parsedData)
           setTodayPeriodsPosted(todayData)
 
-          sendLog(200, 0, fakeTime)
+          sendLog(200, 0, fakeTime, parsedData.total_info?.total_percentage)
           setLoading2(false)
         }, 1000)
 
@@ -583,7 +587,7 @@ const Home = () => {
         sendLog(500, 2, responseTimeSec)
         return;
       }
-      sendLog(200, 2, responseTimeSec)
+      sendLog(200, 2, responseTimeSec, result.total_info?.total_percentage)
       const now = new Date().toLocaleString('en-IN', {
         day: '2-digit', month: '2-digit', year: 'numeric',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
