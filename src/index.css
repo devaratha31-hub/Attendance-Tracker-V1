@@ -130,3 +130,26 @@ body {
   border: none;
   margin: 0 0.25rem;
 }
+
+@keyframes timetable-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.timetable-shimmer {
+  background-color: #222528;
+  background-image: linear-gradient(
+    90deg,
+    #222528 0%,
+    #222528 35%,
+    #3a4046 50%,
+    #222528 65%,
+    #222528 100%
+  );
+  background-size: 200% 100%;
+  animation: timetable-shimmer 1.4s linear infinite;
+}

@@ -14,7 +14,7 @@ import { RiRefreshLine } from "react-icons/ri"
 import { ImPower } from "react-icons/im"
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
-import FaSound from '../assets/audio.mp3'
+import { getAttendanceTarget } from '../utils/AttendanceTarget'
 
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
@@ -37,7 +37,8 @@ const SwipeableAttendanceItem = ({
   held,
   hoursCanSkip,
   hoursNeeded,
-  swipedItems
+  swipedItems,
+  targetPct,
 }) => {
   const [touchStart, setTouchStart] = useState(null)
   const [touchEnd, setTouchEnd] = useState(null)
@@ -122,7 +123,7 @@ const SwipeableAttendanceItem = ({
             <p>{item.day}</p>
             <p className='font-extrabold'>{totalPercentage} %</p>
             <p>{present} / {held}</p>
-            <p className={`${totalPercentage >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{totalPercentage >= 75 ? hoursCanSkip : hoursNeeded}</p>
+            <p className={`${totalPercentage >= targetPct ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{totalPercentage >= targetPct ? hoursCanSkip : hoursNeeded}</p>
           </div>
 
           <p className='mt-2 mb-1 text-gray-400 w-fit text-xs font-extrabold rounded p-1'>End of the day attendance</p>
@@ -156,12 +157,12 @@ const SwipeableAttendanceItem = ({
           {index === 0 && tempCnt > 0 ? (
             <div className='font-extrabold flex gap-5 text-[#fc9999]'>
               <p>{item.present} / {item.held}</p>
-              <p className={`${item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
+              <p className={`${item.attendence >= targetPct ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= targetPct ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
             </div>
           ) : (
             <>
               <p>{item.present} / {item.held}</p>
-              <p className={`${!(item.status != 1 && item.status != 0) ? "bg-gray-600" : item.attendence >= 75 ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= 75 ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
+              <p className={`${!(item.status != 1 && item.status != 0) ? "bg-gray-600" : item.attendence >= targetPct ? "bg-green-400" : "bg-red-400"} text-black font-extrabold text-sm px-2 rounded`}>{item.attendence >= targetPct ? item.hoursCanSkip : item.additionalHoursNeeded}</p>
             </>
           )}
         </div>
@@ -353,6 +354,7 @@ const Home = () => {
 
   const redgNo = localStorage.getItem("redgNo")
   const password = localStorage.getItem("password")
+  const code = (localStorage.getItem("code") || "VIIT").toLowerCase()
 
   const sendLog = async (status, server, response, attendance) => {
     try {
@@ -402,7 +404,7 @@ const Home = () => {
       setState(false)
       const startTime = performance.now()
 
-      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+      const api = `${import.meta.env.VITE_VERCEL_URL}/attendance`
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
       
@@ -451,7 +453,8 @@ const Home = () => {
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
-          password: password
+          password: password,
+          code: code,
         }
       })
 
@@ -526,7 +529,7 @@ const Home = () => {
 
       const startTime = performance.now()
 
-      const api = `${import.meta.env.VITE_RENDER_MAIN_API}/attendance`
+      const api = `${import.meta.env.VITE_RENDER_URL}/attendance`
 
       const dummyData = sessionStorage.getItem('latestAttendanceData');
       if (dummyData && lastAPI_CallTime()) {
@@ -572,7 +575,8 @@ const Home = () => {
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
-          password: password
+          password: password,
+          code: code,
         }
       })
       const endTime = performance.now()
@@ -644,12 +648,13 @@ const Home = () => {
       localStorage.setItem("frnd_redgNo", frnd_num)
       localStorage.setItem("frnd_password", frnd_pass)
 
-      const api = `${import.meta.env.VITE_ATTENDANCE_VERCEL_API}/attendance`
+      const api = `${import.meta.env.VITE_VERCEL_URL}/attendance`
 
       const response = await axios.get(api, {
         params: {
           student_id: frnd_num,
-          password: frnd_pass
+          password: frnd_pass,
+          code: code,
         }
       })
       const result = typeof response.data === 'string' ? JSON.parse(response.data) : response.data
@@ -714,6 +719,7 @@ const Home = () => {
   const totalPercentage = parseFloat(data.total_percentage || cachedValues.totalPercentage)
   const hoursCanSkip = data.hours_can_skip !== '' ? data.hours_can_skip : cachedValues.hoursCanSkip
   const hoursNeeded = data.hours_needed !== '' ? data.hours_needed : cachedValues.hoursNeeded
+  const targetPct = getAttendanceTarget()
 
   return (
     <section className='bg-black min-h-screen pb-20'>
@@ -721,12 +727,12 @@ const Home = () => {
 
       <div className='mt-5 mx-1 flex items-center justify-around'>
 
-        <div className={`${totalPercentage >= 75 ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm flex justify-center items-center`}>
+        <div className={`${totalPercentage >= targetPct ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm flex justify-center items-center`}>
           {
             (loading || loading2) ? (
               <SandLoading />
             ) : (
-              totalPercentage >= 75 ? (
+              totalPercentage >= targetPct ? (
                 <div className='flex flex-col text-black font-extrabold items-center justify-center'>
                   <div className='px-1 font-extrabold'>Periods can skip</div>
                   <div className="flex flex-row w-full items-center justify-center">
@@ -988,6 +994,7 @@ const Home = () => {
                 hoursCanSkip={hoursCanSkip}
                 hoursNeeded={hoursNeeded}
                 swipedItems={swipedItems}
+                targetPct={targetPct}
               />
             ))}
           </div>

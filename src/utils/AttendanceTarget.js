@@ -1,34 +1,42 @@
+export function getAttendanceTarget() {
+  const code = (localStorage.getItem("code") || "VIIT").toLowerCase()
+  return code === "vpharma" ? 80 : 75
+}
+
+export function getTargetRatio() {
+  const code = (localStorage.getItem("code") || "VIIT").toLowerCase()
+  return code === "vpharma" ? 0.8 : 0.75
+}
+
 function attendanceTarget(x, y) {
-  const currentPercentage = (x / y) * 100;
+  const target = getAttendanceTarget()
+  const targetRatio = getTargetRatio()
+  const missRatio = targetRatio === 0.8 ? 0.2 : 0.25
+  const currentPercentage = (x / y) * 100
 
-  // 75% of total
-
-
-  // If below 75% → how much more needed
-  if (currentPercentage < 75) {
-    const neededToReach = Math.ceil((0.75 * y - x) / 0.25);;
+  if (currentPercentage < target) {
+    const neededToReach = Math.trunc((targetRatio * y - x) / missRatio)
     return {
       currentPercentage: currentPercentage.toFixed(2) + "%",
       neededToReach,
-      canDecrease: 0
-    };
+      canDecrease: 0,
+    }
   }
 
-  // If above 75% → how much you can reduce and still stay at 75%
-  if (currentPercentage > 75) {
-    const canDecrease =  Math.floor((x - 0.75 * y) / 0.75);
+  if (currentPercentage > target) {
+    const canDecrease = Math.trunc((x - targetRatio * y) / targetRatio)
     return {
       currentPercentage: currentPercentage.toFixed(2) + "%",
       neededToReach: 0,
-      canDecrease
-    };
+      canDecrease,
+    }
   }
 
-  // If exactly 75%
   return {
-    currentPercentage: "75.00%",
+    currentPercentage: target.toFixed(2) + "%",
     neededToReach: 0,
-    canDecrease: 0
-  };
+    canDecrease: 0,
+  }
 }
-export default attendanceTarget;
+
+export default attendanceTarget

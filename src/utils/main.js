@@ -4,6 +4,7 @@ import {
   sundayChecker,
   attendencePerform
 } from './utils.js';
+import { getAttendanceTarget, getTargetRatio } from './AttendanceTarget.js';
 
 function toIST(date) {
   const ist = new Date(date.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
@@ -47,10 +48,14 @@ function attendenceCalculator(
     let hoursCanSkip = 0;
     let additionalHoursNeeded = 0;
 
-    if (attendancePercentage < 75) {
-      additionalHoursNeeded = Math.ceil(((0.75 * held) - present) / 0.25);
+    const target = getAttendanceTarget();
+    const targetRatio = getTargetRatio();
+    const missRatio = targetRatio === 0.8 ? 0.2 : 0.25;
+
+    if (attendancePercentage < target) {
+      additionalHoursNeeded = Math.trunc((targetRatio * held - present) / missRatio);
     } else {
-      hoursCanSkip = Math.floor((present - 0.75 * held) / 0.75);
+      hoursCanSkip = Math.trunc((present - targetRatio * held) / targetRatio);
     }
 
     let status;

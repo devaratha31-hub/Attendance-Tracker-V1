@@ -10,6 +10,7 @@ const Table = () => {
   });
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
+  const code = (localStorage.getItem("code") || "VIIT").toLowerCase();
   const [server, setServer] = useState(2);
 
   const fetchServer = async () => {
@@ -29,12 +30,13 @@ const Table = () => {
       const temp = await fetchServer();
       const api =
         Number(temp) === 1
-          ? `${import.meta.env.VITE_RENDER_MAIN_API}/register`
-          : `${import.meta.env.VITE_REGISTER_API}/attendance`;
+          ? `${import.meta.env.VITE_VERCEL_URL}/register`
+          : `${import.meta.env.VITE_RENDER_URL}/register`;
       const registerData = await axios.get(api, {
         params: {
           student_id: redgNo,
-          password: password
+          password: password,
+          code: code,
         }
       });
       const attendance = registerData.data.attendance_table.rows;

@@ -1,16 +1,16 @@
 import React from "react";
+import { getAttendanceTarget } from "../utils/AttendanceTarget";
 
 const ChartComponent = ({ progress, size = 120 }) => {
   const radius = size / 2 - 15;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
+  const target = getAttendanceTarget();
 
-  // Progress-based color selection
   const getColor = () => {
-    if (progress < 50) return "#EF4444";          // red
-    if (progress < 75) return "#F97316";          // orange
-    return "#03ff81";          // green
-                                // mint green
+    if (progress < 50) return "#EF4444";
+    if (progress < target) return "#F97316";
+    return "#03ff81";
   };
 
   return (

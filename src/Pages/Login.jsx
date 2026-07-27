@@ -10,7 +10,10 @@ const Login = () => {
   const [data, setData] = useState({
     redgNo: localStorage.getItem("redgNo") || "",
     password: localStorage.getItem("password") || "",
-    code: localStorage.getItem("code") || "VIIT",
+    code: (() => {
+      const stored = localStorage.getItem("code") || "VIIT"
+      return stored === "vpharma" ? "PHARMA" : stored
+    })(),
   })
   const [show, setShow] = useState(false);
   const searchResults = [
@@ -45,14 +48,40 @@ const Login = () => {
     window.open(whatsappUrl, '_blank');
   };
 
+  const campusFromRegNo = (regNo) => {
+    const u = regNo.toUpperCase()
+    if (u.includes('L31')) return 'VIIT'
+    if (u.includes('NM1')) return 'VIEW'
+    if (u.includes('AC1')) return 'PHARMA'
+    return null
+  }
+
   const handleOnChange = (e) => {
     const { name, value } = e.target;
     setData((prev) => {
-      return {
-        ...prev,
-        [name]: value,
+      const next = { ...prev, [name]: value }
+      if (name === 'redgNo') {
+        const campus = campusFromRegNo(value)
+        if (campus) {
+          const stored = campus === 'PHARMA' ? 'vpharma' : campus
+          localStorage.setItem('code', stored)
+          next.code = campus
+        }
       }
+      return next
     })
+  }
+
+  const selectCode = (campus) => {
+    const stored = campus === "PHARMA" ? "vpharma" : campus
+    localStorage.setItem("code", stored)
+    setData((prev) => ({ ...prev, code: campus }))
+  }
+
+  const campusSelectedClass = (campus) => {
+    if (campus === 'VIEW') return 'bg-pink-400 text-black border-pink-400'
+    if (campus === 'PHARMA') return 'bg-blue-500 text-white border-blue-500'
+    return 'bg-[#03ff81] text-black border-[#03ff81]'
   }
 
   const handleSubmit = (e) => {
@@ -66,7 +95,7 @@ const Login = () => {
     const password = data.password
     localStorage.setItem("redgNo", redgNo.toUpperCase())
     localStorage.setItem("password", password.trim())
-
+    localStorage.setItem("code", data.code === "PHARMA" ? "vpharma" : data.code)
     setState(true)
     if (redgNo && password) {
       navigate("/home");
@@ -118,6 +147,22 @@ const Login = () => {
                 name='password'
                 value={data.password}
               />
+            </div>
+            <div className='flex gap-2'>
+              {['VIIT', 'VIEW', 'PHARMA'].map((campus) => (
+                <button
+                  key={campus}
+                  type='button'
+                  onClick={() => selectCode(campus)}
+                  className={`flex-1 cursor-pointer rounded py-1.5 font-bold text-xs border ${
+                    data.code === campus
+                      ? campusSelectedClass(campus)
+                      : 'bg-black text-slate-200 border-[#222528]'
+                  }`}
+                >
+                  {campus}
+                </button>
+              ))}
             </div>
             <button className='bg-[#03ff81] text-black cursor-pointer rounded py-1.5 font-bold text-sm'>Submit</button>
             <div className=' text-gray-400 text-xs text-center'>Login once, use it forever</div>

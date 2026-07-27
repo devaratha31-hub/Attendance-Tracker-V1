@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/api/render/:path*", "destination": "https://bunker-flask-api.onrender.com/:path*" },
+    { "source": "/api/vercel/:path*", "destination": "https://bunker-fast-api.vercel.app/:path*" },
+    { "source": "/api/db/:path*", "destination": "https://database-9qqy.onrender.com/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

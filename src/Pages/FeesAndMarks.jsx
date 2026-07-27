@@ -15,6 +15,7 @@ const SubjectWiseComponent = () => {
   const [server, setServer] = useState(2);
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
+  const code = (localStorage.getItem("code") || "VIIT").toLowerCase();
 
   const fetchServer = async () => {
     try {
@@ -34,13 +35,14 @@ const SubjectWiseComponent = () => {
       const temp = await fetchServer();
       const api =
         Number(temp) === 1
-          ? `${import.meta.env.VITE_RENDER_MAIN_API}/details`
-          : `${import.meta.env.VITE_DETAILS_API}/attendance`;
+          ? `${import.meta.env.VITE_VERCEL_URL}/details`
+          : `${import.meta.env.VITE_RENDER_URL}/details`;
 
       const response = await axios.get(api, {
         params: {
           student_id: redgNo,
           password: password,
+          code: code,
         },
       });
       const fee = response.data.fee_details || null;
