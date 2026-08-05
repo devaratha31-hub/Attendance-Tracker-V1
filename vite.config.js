@@ -4,11 +4,18 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
+  const proxyKey = env.PROXY_KEY || 'pavani'
+
   const makeProxy = (prefix, target) => ({
     target,
     changeOrigin: true,
     secure: true,
     rewrite: (path) => path.replace(new RegExp(`^${prefix}`), ''),
+    configure: (proxy) => {
+      proxy.on('proxyReq', (proxyReq) => {
+        proxyReq.setHeader('X-Proxy-Key', proxyKey)
+      })
+    },
   })
 
   return {

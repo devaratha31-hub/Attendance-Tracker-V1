@@ -10,7 +10,7 @@ const Year = () => {
   
   const arr = ["1", "2", "3", "4"];
   return (
-    <section className=" bg-black min-h-screen">
+    <section className="app-page">
       <Search/>
       <Add/>
       <div className=' flex justify-evenly items-center gap-5 flex-wrap bg-black'>

@@ -13,7 +13,7 @@ const Header = () => {
 
   return (
    
-    <section className='h-15 border-b border-[#222528] w-full  flex items-center justify-between bg-black px-2'>
+    <section className='fixed top-0 left-0 right-0 z-40 h-15 border-b border-[#222528] w-full flex items-center justify-between bg-black px-2'>
       <Link to='/' className='flex items-center lg:justify-center lg:gap-2 bg-gradient-to-r  py-2  '>
         <div>
           <MdArrowBack size={20} color='white' className='font-extrabold' />

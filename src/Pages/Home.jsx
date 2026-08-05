@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
-import Header from '../Components/Header'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import { BsCalendarDateFill } from "react-icons/bs"
@@ -723,9 +722,8 @@ const Home = () => {
 
   return (
     <section className='bg-black min-h-screen pb-20'>
-      <Header />
 
-      <div className='mt-5 mx-1 flex items-center justify-around'>
+      <div className='mt-2 mx-1 flex items-center justify-around'>
 
         <div className={`${totalPercentage >= targetPct ? "bg-emerald-200" : "bg-red-300"} pt-2 h-40 w-40 rounded-3xl py-1 text-sm flex justify-center items-center`}>
           {

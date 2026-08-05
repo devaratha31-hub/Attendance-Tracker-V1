@@ -4,6 +4,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { messaging, requestPermissionAndGetToken } from "./firebase";
 import { onMessage } from "firebase/messaging";
 import Navbar from './Components/Navbar';
+import Header from './Components/Header';
 
 function App() {
   const location = useLocation()
@@ -19,11 +20,14 @@ function App() {
   //   });
   // }, []);
 
+  const showShell = location.pathname !== '/'
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <main className="flex-grow">
+    <div className={`min-h-screen flex flex-col ${showShell ? 'bg-black' : ''}`}>
+      {showShell && <Header />}
+      {showShell && <Navbar />}
+      <main className={`flex-grow ${showShell ? 'pt-20 pb-15 lg:pb-0 lg:pl-20' : ''}`}>
         <Outlet />
-        {location.pathname !== '/' && <Navbar />}
       </main>
     </div>
   );
