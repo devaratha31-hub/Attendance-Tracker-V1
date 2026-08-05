@@ -1,6 +1,43 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
 import { FaRegFaceSadCry } from "react-icons/fa6";
+
+const getMonthlyAttendance = (rows) => {
+  if (!rows?.length || rows.length < 2) return null
+
+  const headers = rows[0]
+  const bodyRows = rows.slice(1)
+  const currentMonth = new Date().getMonth() + 1
+
+  const monthColIndexes = headers.reduce((acc, header, idx) => {
+    if (idx < 2) return acc
+    const parts = String(header).split('/')
+    if (parts.length !== 2) return acc
+    const month = parseInt(parts[1], 10)
+    if (month === currentMonth) acc.push(idx)
+    return acc
+  }, [])
+
+  if (monthColIndexes.length === 0) return null
+
+  let present = 0
+  let held = 0
+
+  bodyRows.forEach((row) => {
+    monthColIndexes.forEach((idx) => {
+      const cell = String(row[idx] || '').trim().toUpperCase()
+      if (cell === 'P') {
+        present++
+        held++
+      } else if (cell === 'A') {
+        held++
+      }
+    })
+  })
+
+  if (held === 0) return '0.00'
+  return ((present / held) * 100).toFixed(2)
+}
 
 const Table = () => {
   const [loading, setLoading] = useState(false);
@@ -54,6 +91,7 @@ const Table = () => {
 
   const headers = data?.[0] || [];
   const bodyRows = data?.slice(1) || [];
+  const monthlyAttendance = useMemo(() => getMonthlyAttendance(data), [data]);
 
   return (
     <section className='flex flex-col justify-start bg-black min-h-screen'>
@@ -131,6 +169,14 @@ const Table = () => {
                 </table>
               </div>
             </div>
+          </div>
+          <div className="px-4 py-4">
+            <p className="text-sm font-bold text-slate-400">
+              Monthly Attendance{' '}
+              <span className="text-[#03ff81]">
+                {monthlyAttendance != null ? `${monthlyAttendance}%` : 'N/A'}
+              </span>
+            </p>
           </div>
         </div>
       )}
