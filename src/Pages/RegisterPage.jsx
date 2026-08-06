@@ -26,11 +26,13 @@ const getMonthlyAttendance = (rows) => {
   bodyRows.forEach((row) => {
     monthColIndexes.forEach((idx) => {
       const cell = String(row[idx] || '').trim().toUpperCase()
-      if (cell === 'P') {
-        present++
-        held++
-      } else if (cell === 'A') {
-        held++
+      for (const ch of cell) {
+        if (ch === 'P') {
+          present++
+          held++
+        } else if (ch === 'A') {
+          held++
+        }
       }
     })
   })
