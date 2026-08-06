@@ -4,7 +4,31 @@ const getProxyRoutes = () => ({
   '/api/db': process.env.DATABASE_URL,
 })
 
+const getAllowedOrigins = () =>
+  (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean)
+
+const isAllowedRequest = (request) => {
+  const allowed = getAllowedOrigins()
+  if (allowed.length === 0) return false
+
+  const origin = request.headers.get('origin')
+  const referer = request.headers.get('referer')
+
+  return allowed.some((site) => {
+    if (origin === site) return true
+    if (referer?.startsWith(site)) return true
+    return false
+  })
+}
+
 export default async function middleware(request) {
+  if (!isAllowedRequest(request)) {
+    return new Response('Forbidden', { status: 403 })
+  }
+
   const proxyKey = process.env.PROXY_KEY
   if (!proxyKey) {
     return new Response('Proxy not configured', { status: 503 })
