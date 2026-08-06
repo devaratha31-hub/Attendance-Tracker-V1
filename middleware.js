@@ -1,21 +1,28 @@
-const PROXY_ROUTES = {
-  '/api/render': process.env.RENDER_URL || 'https://bunker-flask-api.onrender.com',
-  '/api/vercel': process.env.VERCEL_URL || 'https://bunker-fast-api.vercel.app',
-  '/api/db': process.env.DATABASE_URL || 'https://database-9qqy.onrender.com',
-}
-
-const PROXY_KEY = process.env.PROXY_KEY || 'pavani'
+const getProxyRoutes = () => ({
+  '/api/render': process.env.RENDER_URL,
+  '/api/vercel': process.env.ATTENDANCE_API_URL,
+  '/api/db': process.env.DATABASE_URL,
+})
 
 export default async function middleware(request) {
+  const proxyKey = process.env.PROXY_KEY
+  if (!proxyKey) {
+    return new Response('Proxy not configured', { status: 503 })
+  }
+
   const url = new URL(request.url)
 
-  for (const [prefix, target] of Object.entries(PROXY_ROUTES)) {
+  for (const [prefix, target] of Object.entries(getProxyRoutes())) {
     if (!url.pathname.startsWith(prefix)) continue
+
+    if (!target) {
+      return new Response('Proxy not configured', { status: 503 })
+    }
 
     const path = url.pathname.slice(prefix.length) || '/'
     const dest = new URL(`${path}${url.search}`, target)
     const headers = new Headers(request.headers)
-    headers.set('X-Proxy-Key', PROXY_KEY)
+    headers.set('X-Proxy-Key', proxyKey)
     headers.delete('host')
 
     return fetch(dest.toString(), {

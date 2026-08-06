@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
-  const proxyKey = env.PROXY_KEY || 'pavani'
+  const proxyKey = env.PROXY_KEY
 
   const makeProxy = (prefix, target) => ({
     target,
@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
     rewrite: (path) => path.replace(new RegExp(`^${prefix}`), ''),
     configure: (proxy) => {
       proxy.on('proxyReq', (proxyReq) => {
-        proxyReq.setHeader('X-Proxy-Key', proxyKey)
+        if (proxyKey) proxyReq.setHeader('X-Proxy-Key', proxyKey)
       })
     },
   })
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api/render': makeProxy('/api/render', env.RENDER_URL),
-        '/api/vercel': makeProxy('/api/vercel', env.VERCEL_URL),
+        '/api/vercel': makeProxy('/api/vercel', env.ATTENDANCE_API_URL),
         '/api/db': makeProxy('/api/db', env.DATABASE_URL),
       },
     },
