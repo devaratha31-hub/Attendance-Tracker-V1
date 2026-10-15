@@ -1,9 +1,3 @@
 {
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "destination": "https://www.attendancetracker.co.in/$1",
-      "permanent": true
-    }
-  ]
+  
 }
