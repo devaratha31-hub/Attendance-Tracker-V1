@@ -12,31 +12,15 @@ const SubjectWiseComponent = () => {
     const cached = localStorage.getItem("performance_past");
     return cached ? JSON.parse(cached) : null;
   });
-  const [server, setServer] = useState(2);
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
   const code = (localStorage.getItem("code") || "VIIT").toLowerCase();
 
-  const fetchServer = async () => {
-    try {
-      const api = `${import.meta.env.VITE_DATABASE_API}/getServer`
-      const response = await axios.get(api);
-      const serverValue = response.data.data.server;
-      setServer(serverValue);
-      return serverValue;
-    } catch (error) {
-      return 2;
-    }
-  };
   const fetchDetails = async () => {
     try {
       setLoading(true);
 
-      const temp = await fetchServer();
-      const api =
-        Number(temp) === 1
-          ? `${import.meta.env.VITE_VERCEL_URL}/details`
-          : `${import.meta.env.VITE_RENDER_URL}/details`;
+      const api = `${import.meta.env.VITE_RENDER_URL}/details`;
 
       const response = await axios.get(api, {
         params: {

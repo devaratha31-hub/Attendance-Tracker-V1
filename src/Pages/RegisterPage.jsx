@@ -50,27 +50,10 @@ const Table = () => {
   const redgNo = localStorage.getItem("redgNo");
   const password = localStorage.getItem("password");
   const code = (localStorage.getItem("code") || "VIIT").toLowerCase();
-  const [server, setServer] = useState(2);
-
-  const fetchServer = async () => {
-    try {
-      const api = `${import.meta.env.VITE_DATABASE_API}/getServer`
-      const response = await axios.get(api);
-      const serverValue = response.data.data.server;
-      setServer(serverValue);
-      return serverValue;
-    } catch (error) {
-      return 2;
-    }
-  };
   const fetchRegister = async () => {
     try {
       setLoading(true);
-      const temp = await fetchServer();
-      const api =
-        Number(temp) === 1
-          ? `${import.meta.env.VITE_VERCEL_URL}/register`
-          : `${import.meta.env.VITE_RENDER_URL}/register`;
+      const api = `${import.meta.env.VITE_RENDER_URL}/register`;
       const registerData = await axios.get(api, {
         params: {
           student_id: redgNo,

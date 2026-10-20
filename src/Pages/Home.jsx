@@ -222,7 +222,6 @@ const Home = () => {
   const [frndPeriods, setFrndPeriods] = useState(null)
   const [swipedItems, setSwipedItems] = useState({})
   const [timer, setTimer] = useState(0)
-  const [server, setServer] = useState(localStorage.getItem("server") || 2)
 
   const handleTempClick = (index) => {
     setSelectedPeriods(prev => {
@@ -676,16 +675,7 @@ const Home = () => {
     }
   }
 
-  const fetchServer = async () => {
-    try {
-      const response = await axios.get(`${DATABASE_API}/getServer`)
-      setServer(response.data.data.server)
-      localStorage.setItem("server", response.data.data.server)
-    } catch (error) { }
-  }
-
   useEffect(() => {
-    fetchServer()
     setSelectedPeriods([])
     if (getState()) {
       sessionStorage.clear();

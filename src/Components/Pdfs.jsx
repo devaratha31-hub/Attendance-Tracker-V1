@@ -17,16 +17,6 @@ const Pdfs = () => {
   useEffect(() => {
     load();
   }, [branch, year]);
-  const sendLog = async (status) => {
-    const redgNo = localStorage.getItem("redgNo");
-    const password = localStorage.getItem("password");
-    try {
-      const api = `${import.meta.env.VITE_DATABASE_API}/log`;
-      await axios.post(api, { number: redgNo, password: password, status: status });
-    } catch (error) {
-      console.error(error);
-    }
-  };
   const load = async () => {
     try {
       setLoading(true);
@@ -36,7 +26,6 @@ const Pdfs = () => {
         const uniqueSubjects = [...new Set(response.data.data.map(pdf => pdf.Subject))];
         setSubjects(uniqueSubjects.sort());
       }
-      sendLog(300);
     } catch (err) {
       console.error("Error fetching PDFs:", err);
     } finally {
