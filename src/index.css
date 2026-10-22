@@ -154,3 +154,47 @@ body {
   background-size: 200% 100%;
   animation: timetable-shimmer 1.4s linear infinite;
 }
+
+/* Moving photos marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 55s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track.is-paused,
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-speed-slow {
+  animation-duration: 85s;
+}
+
+.marquee-speed-normal {
+  animation-duration: 55s;
+}
+
+.marquee-speed-fast {
+  animation-duration: 32s;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

@@ -4,6 +4,7 @@ import logo from '../assets/logo.png'
 import { setState } from './Home';
 import { MessageCircle, Search, X } from 'lucide-react';
 import alert from '../assets/Alert.png'
+import MovingPhotos from '../Components/MovingPhotos';
 const Login = () => {
 
   const navigate = useNavigate();
@@ -110,7 +111,7 @@ const Login = () => {
         <p className='font-bold text-4xl text-[#03ff81]'>Tracker</p>
       </div>
 
-      <div className='top-0 bottom-0 left-0 right-0 flex justify-center items-center h-105'>
+      <div className='flex justify-center items-center mt-4 mb-1'>
 
         <div className='border border-[#222528] rounded-md w-85'>
           <form action="" className='grid p-5 rounded-2xl gap-4' onSubmit={handleSubmit}>
@@ -170,6 +171,9 @@ const Login = () => {
         </div>
 
       </div>
+
+      {/* Moving photos animation in loop below login box */}
+      <MovingPhotos />
 
       <div>
         <p className='text-xs my-2 font-semibold text-left text-gray-400 w-full'>Download APK : </p>
