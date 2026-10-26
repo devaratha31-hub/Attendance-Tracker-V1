@@ -1,6 +1,4 @@
 const getProxyRoutes = () => ({
-  '/api/render': process.env.RENDER_URL,
-  '/api/vercel': process.env.ATTENDANCE_API_URL,
   '/api/db': process.env.DATABASE_URL,
 })
 
@@ -58,5 +56,5 @@ export default async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/api/render/:path*', '/api/vercel/:path*', '/api/db/:path*'],
+  matcher: ['/api/db/:path*'],
 }

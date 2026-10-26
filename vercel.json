@@ -1,5 +1,21 @@
 {
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/api/render/:name",
+      "destination": "/api/:name"
+    },
+    {
+      "source": "/api/vercel/:name",
+      "destination": "/api/:name"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    }
+  }
 }
