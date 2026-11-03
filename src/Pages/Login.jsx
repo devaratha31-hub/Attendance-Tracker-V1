@@ -173,7 +173,7 @@ const Login = () => {
       </div>
 
       {/* Moving photos animation in loop below login box */}
-      <MovingPhotos />
+      
 
       <div>
         <p className='text-xs my-2 font-semibold text-left text-gray-400 w-full'>Download APK : </p>
