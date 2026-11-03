@@ -88,10 +88,7 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     const redgNo = data.redgNo.trim()
-    if (redgNo.length != 10) {
-      setShow(true)
-      return
-    }
+    
 
     const password = data.password
     localStorage.setItem("redgNo", redgNo.toUpperCase())
