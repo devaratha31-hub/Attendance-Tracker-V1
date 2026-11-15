@@ -25,7 +25,7 @@ function App() {
 
   return (
     <div className={`min-h-screen flex flex-col ${showShell ? 'bg-black' : ''}`}>
-      <NoticeBanner />
+     
       {showShell && <Header />}
       {showShell && <Navbar />}
       <main className={`flex-grow ${showShell ? 'pt-20 pb-15 lg:pb-0 lg:pl-20' : ''}`}>
