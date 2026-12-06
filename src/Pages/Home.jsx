@@ -362,6 +362,7 @@ const Home = () => {
         status: status,
         server: server,
         response: response,
+        code: code,
       }
       if (attendance != null && attendance !== '') {
         payload.attendance = parseFloat(attendance) || attendance
