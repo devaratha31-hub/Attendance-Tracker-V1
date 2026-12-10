@@ -14,7 +14,7 @@ import { ImPower } from "react-icons/im"
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
 import { getAttendanceTarget } from '../utils/AttendanceTarget'
-import { getPeriodsPerDay } from '../utils/periodsPerDay'
+import { getPeriodsPerDay, getPeriodsFromTimetable } from '../utils/periodsPerDay'
 
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
@@ -212,7 +212,7 @@ const Home = () => {
     return getSundays(today).map(sun => sun.getDate())
   }, [])
 
-  const periodsPerDay = getPeriodsPerDay()
+  const [periodsPerDay, setPeriodsPerDay] = useState(() => getPeriodsPerDay())
   const emptyArray = new Array(periodsPerDay).fill(null)
   const [cachedValues, setCachedValues] = useState({
     totalPercentage: 0,
@@ -706,6 +706,40 @@ const Home = () => {
       setAttendanceRaw(parsedData)
       setTodayPeriodsPosted(getAttendanceTodayArray(parsedData))
     }
+  }, [])
+
+  // Periods per day from the timetable endpoint. If the timetable is not
+  // cached yet, fetch it once in the background; on any failure keep the
+  // registration-number fallback (26L31 -> 8, others -> 7).
+  useEffect(() => {
+    const id = localStorage.getItem("redgNo")
+    const pass = localStorage.getItem("password")
+    if (!id || !pass) return
+    const owner = (localStorage.getItem("timetableOwner") || "").toUpperCase()
+    const cachedIsMine = !owner || owner === id.toUpperCase()
+    if (cachedIsMine && getPeriodsFromTimetable(localStorage.getItem("timetable"))) return
+    let cancelled = false
+    axios.get(`${import.meta.env.VITE_RENDER_URL}/timetable`, {
+      params: {
+        student_id: id,
+        password: pass,
+        code: (localStorage.getItem("code") || "VIIT").toLowerCase(),
+      },
+    })
+      .then((res) => {
+        const tt = res?.data?.timetable
+        const periods = getPeriodsFromTimetable(tt)
+        if (cancelled || !periods) return
+        localStorage.setItem("timetable", JSON.stringify(tt))
+        localStorage.setItem("timetableOwner", id.toUpperCase())
+        const allocation = res?.data?.subject_allocation
+        if (Array.isArray(allocation) && allocation.length > 0) {
+          localStorage.setItem("subject_allocation", JSON.stringify(allocation))
+        }
+        setPeriodsPerDay(periods)
+      })
+      .catch(() => { /* keep fallback */ })
+    return () => { cancelled = true }
   }, [])
 
   const totalPercentage = parseFloat(data.total_percentage || cachedValues.totalPercentage)

@@ -91,6 +91,14 @@ const Login = () => {
     
 
     const password = data.password
+    // Different student logging in without logging out: drop the previous
+    // student's cached timetable so periods/timetable are fetched fresh.
+    const previousRedgNo = (localStorage.getItem("redgNo") || "").toUpperCase()
+    if (previousRedgNo && previousRedgNo !== redgNo.toUpperCase()) {
+      localStorage.removeItem("timetable")
+      localStorage.removeItem("subject_allocation")
+      localStorage.removeItem("timetableOwner")
+    }
     localStorage.setItem("redgNo", redgNo.toUpperCase())
     localStorage.setItem("password", password.trim())
     localStorage.setItem("code", data.code === "PHARMA" ? "vpharma" : data.code)
