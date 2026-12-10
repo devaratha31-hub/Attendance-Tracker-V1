@@ -14,6 +14,7 @@ import { ImPower } from "react-icons/im"
 import RiderLoading from '../Components/RiderLoading'
 import SandLoading from '../Components/SandLoading'
 import { getAttendanceTarget } from '../utils/AttendanceTarget'
+import { getPeriodsPerDay } from '../utils/periodsPerDay'
 
 
 const DATABASE_API = import.meta.env.VITE_DATABASE_API
@@ -211,7 +212,8 @@ const Home = () => {
     return getSundays(today).map(sun => sun.getDate())
   }, [])
 
-  const emptyArray = new Array(7).fill(null)
+  const periodsPerDay = getPeriodsPerDay()
+  const emptyArray = new Array(periodsPerDay).fill(null)
   const [cachedValues, setCachedValues] = useState({
     totalPercentage: 0,
     hoursCanSkip: 0,
@@ -244,9 +246,9 @@ const Home = () => {
       data.held - cnt,
       new Date(),
       sundayArray,
-      7
+      periodsPerDay
     )
-  }, [attendanceRaw, data.leaves, data.holidays, data.present, data.held, tempCnt, cnt, sundayArray])
+  }, [attendanceRaw, data.leaves, data.holidays, data.present, data.held, tempCnt, cnt, sundayArray, periodsPerDay])
 
   const handleSwipeLeft = (item, index) => {
     const date = item.date ? new Date(item.date) : parseUTCDateString(item.day)
@@ -729,8 +731,8 @@ const Home = () => {
                     <ImPower />
                   </div>
                   <div className='mt-4 flex gap-1'>
-                    <p className='bg-green-500 text-black rounded-md p-1'>{Math.floor(hoursCanSkip / 7)} days</p>
-                    <p className='bg-black text-green-500 rounded-md p-1'>{hoursCanSkip % 7} periods</p>
+                    <p className='bg-green-500 text-black rounded-md p-1'>{Math.floor(hoursCanSkip / periodsPerDay)} days</p>
+                    <p className='bg-black text-green-500 rounded-md p-1'>{hoursCanSkip % periodsPerDay} periods</p>
                   </div>
                 </div>
               ) : (
@@ -740,8 +742,8 @@ const Home = () => {
                     <div className='text-6xl mt-6 text-black'>{hoursNeeded}</div>
                   </div>
                   <div className='mt-4 flex gap-1'>
-                    <p className='bg-red-500 rounded-md p-1'>{Math.floor(hoursNeeded / 7)} days</p>
-                    <p className='bg-black text-red-500 rounded-md p-1'>{hoursNeeded % 7} periods</p>
+                    <p className='bg-red-500 rounded-md p-1'>{Math.floor(hoursNeeded / periodsPerDay)} days</p>
+                    <p className='bg-black text-red-500 rounded-md p-1'>{hoursNeeded % periodsPerDay} periods</p>
                   </div>
                 </div>
               )
